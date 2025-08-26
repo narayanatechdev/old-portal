@@ -1,0 +1,26 @@
+.section-header {
+    margin-bottom: 20px;
+    position: relative;
+    padding-bottom: 20px; 
+}
+
+.table-responsive {
+    height: 400px;
+    overflow-y: auto;
+}
+thead th {
+    position: sticky;
+    top: 0;
+    background-color: #fff;
+    z-index: 1;
+}
+/* Define the default color for the <a> tag */
+.admission-policy a {
+    color: blue; /* Default color */
+    text-decoration: none; /* Optionally remove underline */
+}
+
+/* Define the color change when hovering over the <a> tag */
+.admission-policy a:hover {
+    color: red; /* Hover color */
+}
