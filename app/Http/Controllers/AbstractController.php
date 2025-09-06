@@ -640,7 +640,10 @@ class AbstractController extends Controller
         $subjectAreas = SubjectArea::all();
         $events = Event::where('status', 1)->orderBy('sequence', 'asc')->get();
 
-        $modes = Mode::where('status', 'active')->get(); // This fetches titles as dropdown options
+        //$modes = Mode::where('status', 'active')->get(); // This fetches titles as dropdown options
+        $modes = Mode::where('status', 'active')
+             ->orderBy('sequence', 'asc')
+             ->get();
         // Check if a subject_area_id is provided in the request
         $researchFields = [];
         if ($request->has('subject_area_id')) {
