@@ -638,7 +638,8 @@ class AbstractController extends Controller
     public function userAbstract(Request $request)
     {
         $subjectAreas = SubjectArea::all();
-        $events = Event::where('status', 1)->where('parent_id', 0)->orderBy('sequence', 'asc')->get();
+        $events = Event::where('status', 1)->orderBy('sequence', 'asc')->get();
+
         $modes = Mode::where('status', 'active')->get(); // This fetches titles as dropdown options
         // Check if a subject_area_id is provided in the request
         $researchFields = [];
