@@ -189,6 +189,8 @@
                                         <th>Present</th>
                                         <th>Topic</th>
                                         <th>Session</th>
+                                        <th>Keywords</th>
+                                        <th>Authors</th>
                                         <th>Status</th>
                                         <th>Status Date</th>
                                         <th>Sub Date</th>
@@ -285,6 +287,59 @@
                                         <td>{{ optional($abstract->topicCongress)->title ?? 'No Topic' }}</td>
                                         <td>{{ optional($abstract->theme)->title ?? 'No Theme' }}</td>
                                         <td>{{ optional($abstract->status)->name ?? 'No Status' }}</td>
+                                        <td>
+                                        @php
+                                            $keywords = json_decode($abstract->keywords, true);
+                                        @endphp
+                                        @if(isset($keywords['keywords']) && is_array($keywords['keywords']))
+                                            @foreach($keywords['keywords'] as $keyword)
+                                                <span class="badge bg-primary me-1">{{ $keyword }}</span>
+                                            @endforeach
+                                        @else
+                                            —
+                                        @endif
+                                        </td>
+                                       @php
+                                            $authorsData = json_decode($abstract->authors, true);
+                                        @endphp
+
+                                        <td>
+                                            @if(isset($authorsData['authors']) && is_array($authorsData['authors']))
+                                            <a href="#" class="text-decoration-none text-primary d-inline-flex align-items-center"
+                                                data-bs-toggle="modal" data-bs-target="#authorModal{{ $abstract->id }}">
+                                                    <i class="bi bi-person-lines-fill me-1"></i> View Author{{ count($authorsData['authors']) > 1 ? 's' : '' }}
+                                            </a>
+                                                <!-- <a href="#" data-bs-toggle="modal" data-bs-target="#authorModal{{ $abstract->id }}">
+                                                    View Author{{ count($authorsData['authors']) > 1 ? 's' : '' }}
+                                                </a> -->
+
+                                                <!-- Modal -->
+                                                <div class="modal fade" id="authorModal{{ $abstract->id }}" tabindex="-1" aria-labelledby="authorModalLabel{{ $abstract->id }}" aria-hidden="true">
+                                                    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+                                                        <div class="modal-content">
+                                                            <div class="modal-header">
+                                                                <h5 class="modal-title" id="authorModalLabel{{ $abstract->id }}">Author Details</h5>
+                                                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                            </div>
+                                                            <div class="modal-body">
+                                                                @foreach($authorsData['authors'] as $index => $author)
+                                                                    <div class="mb-4 p-3 border rounded shadow-sm bg-light">
+                                                                        <h6 class="mb-1">Author {{ $index + 1 }} @if(!empty($author['presenting']))<span class="badge bg-success">Presenting</span>@endif</h6>
+                                                                        <p class="mb-0"><strong>Name:</strong> {{ $author['first_name'] ?? '' }} {{ $author['last_name'] ?? '' }}</p>
+                                                                        <p class="mb-0"><strong>Email:</strong> {{ $author['email'] ?? 'N/A' }}</p>
+                                                                        <p class="mb-0"><strong>Affiliation:</strong> {{ implode(', ', $author['affiliations'] ?? []) }}</p>
+                                                                        <p class="mb-0"><strong>Biography:</strong></p>
+                                                                        <div class="small text-muted">{{ $author['biography'] ?? 'No biography provided.' }}</div>
+                                                                    </div>
+                                                                @endforeach
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            @else
+                                                <span class="text-muted">No authors</span>
+                                            @endif
+                                        </td>
                                         <td>{{ $abstract->statusdate }}</td>
                                         <td>{{ $abstract->created_at }}</td>
                                     </tr>

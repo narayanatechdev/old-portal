@@ -185,15 +185,12 @@
                                         
                                         <th>User Name</th>
                                         <th>Title</th>
-                                        <th>SubjectArea</th>
-                                        <th>Research Field</th>
-                                        <th>Research Directions</th>
+                                        <th>Topic</th>
+                                        <th>Session</th>
                                         <th>Present</th>
                                         <th>Abstract</th>
                                         <th>Keywords</th>
                                         <th>Authors</th>
-                                        <!-- <th>Topic</th>
-                                        <th>Session</th> -->
                                         <th>Status</th>
                                         <th>Sub Date</th>
                                     </tr>
@@ -238,10 +235,11 @@
                                       
                                         <td> {{ $abstract->user->first_name }} {{ $abstract->user->last_name }}</td>
                                         <td>{{ $abstract->abstract_title }}</td>
-                                        
-                                        <td>{{ optional($abstract->SubjectArea)->name ?? 'No SubjectArea' }}</td>
-                                        <td>{{ optional($abstract->ResearchField)->name ?? 'No ResearchField' }}</td>
-                                        <td>
+                                        <td>{{ optional($abstract->topicCongress)->title ?? 'No Topic' }}</td>
+                                        <td>{{ optional($abstract->theme)->title ?? 'No Theme' }}</td>
+                                        <!-- <td>{{ optional($abstract->SubjectArea)->name ?? 'No SubjectArea' }}</td>
+                                        <td>{{ optional($abstract->ResearchField)->name ?? 'No ResearchField' }}</td> -->
+                                        <!-- <td>
                                             @if ($abstract->researchDirections && $abstract->researchDirections->count())
                                                 <ul class="mb-0 ps-3">
                                                     @foreach ($abstract->researchDirections as $direction)
@@ -251,7 +249,7 @@
                                             @else
                                                 <span class="text-muted">No research directions</span>
                                             @endif
-                                        </td>
+                                        </td> -->
                                         <td>{{ optional($abstract->mode)->title ?? 'No Mode' }}</td>
                                        <td>
                                             @if (Str::length(strip_tags($abstract->abstract)) > 100)
@@ -330,8 +328,7 @@
                                             @endif
                                         </td>
 
-                                        <!-- <td>{{ optional($abstract->topicCongress)->title ?? 'No Topic' }}</td>
-                                        <td>{{ optional($abstract->theme)->title ?? 'No Theme' }}</td> -->
+                             
                                         <td>{{ optional($abstract->status)->name ?? 'No Status' }}</td>
                                     
                                         <td>{{ $abstract->created_at }}</td>
