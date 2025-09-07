@@ -362,7 +362,7 @@
                     <div class="form-group">
                         <label for="abstract" class="required">Abstract</label>
                         <div class="note">
-                            <p>Please enter your abstract (max 300 words). Do not include the following in this field:</p>
+                            <p>Please enter your abstract (min 300 words max 500 words). Do not include the following in this field:</p>
                             <ul>
                                 <li>Keywords</li>
                                 <li>Authors & Affiliations</li>
@@ -389,7 +389,7 @@
                         <input type="text" id="keyword2" name="keywords[1]" placeholder="Keyword 2" class="mb-2" value="{{ old('keywords.1') }}">
                         <input type="text" id="keyword3" name="keywords[2]" placeholder="Keyword 3" class="mb-2" value="{{ old('keywords.2') }}">
                         <input type="text" id="keyword4" name="keywords[3]" placeholder="Keyword 4" value="{{ old('keywords.3') }}">
-                        <input type="text" id="keyword4" name="keywords[3]" placeholder="Keyword 4" value="{{ old('keywords.4') }}">
+                        <input type="text" id="keyword5" name="keywords[4]" placeholder="Keyword 5" value="{{ old('keywords.4') }}">
                         @error('keywords')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
@@ -857,7 +857,7 @@
         });
         
         const textarea = document.getElementById('abstract');
-        const wordLimit = 300;
+        const wordLimit = 500;
 
         function getWordCount(text) {
             return text.trim().split(/\s+/).filter(Boolean).length;
