@@ -1061,37 +1061,39 @@ class AbstractController extends Controller
 
         $templateProcessor = new TemplateProcessor($templatePath);
 
+        echo "<pre>";
+        print_r($submission->abstract_title);
         // Fill text placeholders
-        $templateProcessor->setValue('title', $submission->title);
-        $templateProcessor->setValue('author', $submission->author_name);
-        $templateProcessor->setValue('affiliation', $submission->affiliation ?? '');
-        $templateProcessor->setValue('abstract', $submission->abstract_text);
-        $templateProcessor->setValue('keywords', $submission->keywords ?? '');
-        $templateProcessor->setValue('acknowledgements', $submission->acknowledgements ?? '');
+        $templateProcessor->setValue('title', $submission->abstract_title);
+        // $templateProcessor->setValue('author', $submission->author_name);
+        // $templateProcessor->setValue('affiliation', $submission->affiliation ?? '');
+        // $templateProcessor->setValue('abstract', $submission->abstract);
+        // $templateProcessor->setValue('keywords', $submission->keywords ?? '');
+        // $templateProcessor->setValue('acknowledgements', $submission->acknowledgements ?? '');
 
-        // Insert author photo
-        if ($submission->photo_path && file_exists(public_path($submission->photo_path))) {
-            $templateProcessor->setImageValue('author_photo', [
-                'path' => public_path($submission->photo_path),
-                'width' => 120,
-                'height' => 120,
-                'ratio' => true
-            ]);
-        } else {
-            $templateProcessor->setValue('author_photo', 'No photo provided');
-        }
+        // // Insert author photo
+        // if ($submission->photo_path && file_exists(public_path($submission->photo_path))) {
+        //     $templateProcessor->setImageValue('author_photo', [
+        //         'path' => public_path($submission->photo_path),
+        //         'width' => 120,
+        //         'height' => 120,
+        //         'ratio' => true
+        //     ]);
+        // } else {
+        //     $templateProcessor->setValue('author_photo', 'No photo provided');
+        // }
 
-        // Insert graphical abstract
-        if ($submission->graphical_abstract_path && file_exists(public_path($submission->graphical_abstract_path))) {
-            $templateProcessor->setImageValue('graphical_abstract', [
-                'path' => public_path($submission->graphical_abstract_path),
-                'width' => 250,
-                'height' => 150,
-                'ratio' => true
-            ]);
-        } else {
-            $templateProcessor->setValue('graphical_abstract', 'No image provided');
-        }
+        // // Insert graphical abstract
+        // if ($submission->graphical_abstract_path && file_exists(public_path($submission->graphical_abstract_path))) {
+        //     $templateProcessor->setImageValue('graphical_abstract', [
+        //         'path' => public_path($submission->graphical_abstract_path),
+        //         'width' => 250,
+        //         'height' => 150,
+        //         'ratio' => true
+        //     ]);
+        // } else {
+        //     $templateProcessor->setValue('graphical_abstract', 'No image provided');
+        // }
 
         // Save the generated file
         $fileName = 'Abstract-' . $submission->id . '.docx';
