@@ -296,7 +296,7 @@
                     <div class="form-group">
                         <label for="congress" class="required">Congress Name</label>
                         <div class="select-wrapper">
-                            <select class="form-control" id="event_id" name="event_id" required>
+                            <select class="form-control" id="event_id" name="event_id" required onchange="fetchTopics()">
                                 <option value="">Select Congress</option>
                                 @foreach($events as $event)
                                     <option value="{{ $event->id }}"
@@ -309,49 +309,25 @@
                     </div>
 
                     
-                  <div class="form-group">
-                    <label for="subject_area" class="required">Subject Area</label>
-                    <div class="select-wrapper">
-                        <select id="subject_area" name="subject_area_id" required class="@error('subject_area_id') is-invalid @enderror" onchange="getResearchFields()">
-                            <option value="">Select Subject Area</option>
-                            @foreach($subjectAreas as $subjectArea)
-                                <option value="{{ $subjectArea->id }}" 
-                                    {{ old('subject_area_id') == $subjectArea->id ? 'selected' : '' }}>
-                                    {{ $subjectArea->name }}
-                                </option>
-                            @endforeach
-                        </select>
-                    </div>
-                    @error('subject_area_id')
-                        <div class="invalid-feedback">{{ $message }}</div>
-                    @enderror
-                 </div>
-
-                    
-                    <div class="form-group">
-                        <label for="research_field" class="required">Research Field</label>
-                        <div class="select-wrapper">
-                            <select id="research_field" name="research_field_id" required class="@error('research_field_id') is-invalid @enderror">
-                                <option value="">Select Research Field</option>
-                                @foreach($researchFields as $field)
-                                    <option value="{{ $field->id }}" 
-                                        {{ old('research_field_id') == $field->id ? 'selected' : '' }}>
-                                        {{ $field->name }}
-                                    </option>
-                                @endforeach
-                            </select>
-                        </div>
-                        @error('research_field_id')
-                            <div class="invalid-feedback">{{ $message }}</div>
-                        @enderror
-                    </div>
-
-                    <div class="form-group" id="directions-container">
-                        <label for="research-directions">Research Directions</label>
-                        <div id="checkbox-container"></div>
-                    </div>
                   
-                    
+
+                 <div class="row mb-3">
+                                        <div class="col-md-6">
+                                            <label for="session" class="form-label">Congress Topic</label>
+                                            <select class="form-control" id="topic_id" name="topic_congress_id"
+                                                onchange="fetchThemes()" required>
+                                                <option value="0">Please Select Here</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="session" class="form-label">Congress Session</label>
+                                            <select class="form-control" id="theme_id" name="theme_id" required>
+                                                <option value="0">Please Select</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+    
                     <div class="form-group">
                         <label for="presentation_mode" class="required">Mode of Presentation</label>
                         <div class="select-wrapper">
@@ -408,11 +384,12 @@
                     </div>
                     
                     <div class="form-group">
-                        <label for="keywords">Keywords (max 4)</label>
+                        <label for="keywords">Keywords (max 5)</label>
                         <input type="text" id="keyword1" name="keywords[0]" placeholder="Keyword 1" class="mb-2" value="{{ old('keywords.0') }}">
                         <input type="text" id="keyword2" name="keywords[1]" placeholder="Keyword 2" class="mb-2" value="{{ old('keywords.1') }}">
                         <input type="text" id="keyword3" name="keywords[2]" placeholder="Keyword 3" class="mb-2" value="{{ old('keywords.2') }}">
                         <input type="text" id="keyword4" name="keywords[3]" placeholder="Keyword 4" value="{{ old('keywords.3') }}">
+                        <input type="text" id="keyword4" name="keywords[3]" placeholder="Keyword 4" value="{{ old('keywords.4') }}">
                         @error('keywords')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
@@ -661,6 +638,57 @@
     </div>
     
     <script>
+
+            function fetchTopics() {
+        var eventId = $('#event_id').val();
+        if (eventId) {
+            $.ajax({
+                url: "{{ route('get.topics') }}",
+                method: "POST",
+                data: {
+                    event_id: eventId,
+                    _token: '{{ csrf_token() }}'
+                },
+                success: function(data) {
+                    var $topicSelect = $('#topic_id');
+                    $topicSelect.empty(); // Clear previous options
+                    $topicSelect.append('<option value="">Select a Topic</option>');
+                    $.each(data, function(index, topic) {
+                        $topicSelect.append('<option value="' + topic.id + '">' + topic.title +
+                            '</option>');
+                    });
+                }
+            });
+        } else {
+            $('#topic_id').empty().append('<option value="">Select a topic</option>');
+            $('#theme_id').empty().append('<option value="">Select a session</option>');
+        }
+    }
+
+    function fetchThemes() {
+        var topicCongressId = $('#topic_id').val();
+        if (topicCongressId) {
+            $.ajax({
+                url: "{{ route('get.themes') }}",
+                method: "POST",
+                data: {
+                    topic_congress_id: topicCongressId,
+                    _token: '{{ csrf_token() }}'
+                },
+                success: function(data) {
+                    var $themeSelect = $('#theme_id');
+                    $themeSelect.empty(); // Clear previous options
+                    $themeSelect.append('<option value="">Select a session</option>');
+                    $.each(data, function(index, theme) {
+                        $themeSelect.append('<option value="' + theme.id + '">' + theme.title +
+                            '</option>');
+                    });
+                }
+            });
+        } else {
+            $('#theme_id').empty().append('<option value="">Select a session</option>');
+        }
+    }
        
        function updateWordCount(event, key) {
             const textArea = event.target;
@@ -987,6 +1015,8 @@
             document.getElementById('research_field').dispatchEvent(new Event('change'));
         }
     });
+
+
         
     </script>
 @endsection
