@@ -1056,7 +1056,9 @@ class AbstractController extends Controller
         $submission = AbstractSubmission::findOrFail($id);
 
         // Load the template
-        $templatePath = storage_path('public/templates/Advanced-Materials-Congress-Abstract-Template.docx');
+        //$templatePath = storage_path('public/templates/Advanced-Materials-Congress-Abstract-Template.docx');
+        $templatePath = storage_path('app/public/templates/Advanced-Materials-Congress-Abstract-Template.docx');
+
         $templateProcessor = new TemplateProcessor($templatePath);
 
         // Fill text placeholders
