@@ -26,6 +26,7 @@ use App\Models\SubjectArea;
 use App\Models\ResearchField;
 use App\Models\ResearchDirection;
 use Illuminate\Support\Facades\Auth;
+use PhpOffice\PhpWord\TemplateProcessor;
 
 class AbstractController extends Controller
 {
