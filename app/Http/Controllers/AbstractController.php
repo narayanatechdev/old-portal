@@ -657,10 +657,8 @@ class AbstractController extends Controller
     {
         $validated = $request->validate([
             'event_id' => 'required',
-            'subject_area_id' => 'required',
-            'research_field_id' => 'required',
-            'directions' => 'array|max:5',
-            'directions.*' => 'exists:research_directions,id',
+            'topic_congress_id' => 'required',
+            'theme_id' => 'required',
             'mode_id' => 'required',
             'abstract_title' => 'required|string|max:50',
             'abstract' => [
@@ -677,8 +675,8 @@ class AbstractController extends Controller
                     // Get the word count
                     $wordCount = count($words);
 
-                    if ($wordCount > 300) {
-                        $fail('The ' . $attribute . ' field must not be greater than 300 words. Currently, there are ' . $wordCount . ' words.');
+                    if ($wordCount > 500) {
+                        $fail('The ' . $attribute . ' field must not be greater than 500 words. Currently, there are ' . $wordCount . ' words.');
                     }
                 },
             ],
