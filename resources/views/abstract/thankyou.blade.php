@@ -26,7 +26,7 @@
                     <p class="thankyou">
                     Thank you for registering for the {{$name}}. Our office will contact you shortly with further details.</p>
                     <p><strong>Registration Number: {{$registernumber}}</strong></p>
-                    <a href="{{ route('user.abstract.index') }} target="_blank"><button class="btn btn-primary">Back Home</button></a>
+                    <a href="{{ route('user.abstract.index') }}" target="_blank"><button class="btn btn-primary">Back Home</button></a>
                 </div>
             </div>
           </div>
