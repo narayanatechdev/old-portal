@@ -232,7 +232,7 @@
                                                     @endif
                                                     <div class="dropdown-divider"></div>
                                                     <a class="dropdown-item" 
-                                                        href="{{ route('abstracts.export', ['id' => $abstract->id]) }}">
+                                                        href="{{ route('abstracts.exportfile', ['id' => $abstract->id]) }}">
                                                        Download Abstract File
                                                     </a>
                                                    
