@@ -1095,7 +1095,7 @@ class AbstractController extends Controller
         }
 
         // Save the generated file
-        $fileName = 'Abstract-' . $submission->id . '.docx';
+        $fileName = 'Abstract-' . $submission->registernumber . '.docx';
         $savePath = storage_path('app/public/' . $fileName);
         $templateProcessor->saveAs($savePath);
 
