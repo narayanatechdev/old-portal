@@ -221,7 +221,9 @@ Route::get('/certificate/download/{id}', [CertificateController::class, 'downloa
 Route::get('/certificate', [CertificateController::class, 'index'])->name('certificate.index');
 Route::get('/certificate-search', [CertificateController::class, 'searchCertificate'])->name('certificate.search');
 
-Route::get('/abstracts/{id}/export', [AbstractController::class, 'exportWord']);
+//Route::get('/abstracts/{id}/export', [AbstractController::class, 'exportWord']);
+
+Route::get('/abstracts/{id}/export', [AbstractController::class, 'exportWord'])->name('abstracts.export');
 
 Route::get('/set-password', [SetPasswordController::class, 'showSetPasswordForm'])->name('password.set');
 Route::post('/set-password', [SetPasswordController::class, 'setPassword'])->name('password.set.post');
