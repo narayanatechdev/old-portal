@@ -1073,7 +1073,7 @@ class AbstractController extends Controller
         // Insert author photo
         if ($submission->photo_path && file_exists(public_path($submission->photo_path))) {
             $templateProcessor->setImageValue('author_photo', [
-                'path' => public_path($submission->photo_path),
+                'path' => public_path($submission->abstract_file),
                 'width' => 120,
                 'height' => 120,
                 'ratio' => true
@@ -1083,12 +1083,12 @@ class AbstractController extends Controller
         }
 
         // Insert graphical abstract
-        if ($submission->graphical_abstract_path && file_exists(public_path($submission->graphical_abstract_path))) {
+        if ($submission->abstract_file && file_exists(storage_path('app/public/' . $submission->abstract_file))) {
             $templateProcessor->setImageValue('graphical_abstract', [
-                'path' => public_path($submission->graphical_abstract_path),
-                'width' => 250,
+                'path'   => storage_path('app/public/' . $submission->abstract_file),
+                'width'  => 250,
                 'height' => 150,
-                'ratio' => true
+                'ratio'  => true
             ]);
         } else {
             $templateProcessor->setValue('graphical_abstract', 'No image provided');
