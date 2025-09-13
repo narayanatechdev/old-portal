@@ -75,6 +75,6 @@ class AuthorSubmissionMail extends Mailable
 
     public function build()
     {
-        return $this->from($this->fromEmail, $this->fromName)->view('emails.author_submission')->bcc($this->bccEmails)->with(['author'=>$author,'regsiterurl'=>$this->regsiterurl,'emailBannerUrl'=>$this->emailBannerUrl,'eventname'=>$this->eventname,'paper_title'=>$this->paper_title,'registernumber'=>$this->registernumber,'user'=>$this->user,'footername'=>$this->footername,'footerlink'=>$this->footerlink]);           
+        return $this->from($this->fromEmail, $this->fromName)->view('emails.author_submission')->bcc($this->bccEmails)->with(['author'=>$this->author,'regsiterurl'=>$this->regsiterurl,'emailBannerUrl'=>$this->emailBannerUrl,'eventname'=>$this->eventname,'paper_title'=>$this->paper_title,'registernumber'=>$this->registernumber,'user'=>$this->user,'footername'=>$this->footername,'footerlink'=>$this->footerlink]);           
     }
 }
