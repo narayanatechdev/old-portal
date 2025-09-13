@@ -801,7 +801,29 @@ class AbstractController extends Controller
                 'event_id' => $request->event_id,
                 'abstract_submission_id' => $submission->id
             ]);
+            
 
+
+            $authors = $this->processAuthorsData($validated['authors']);
+            foreach ($authors as $author) {
+                if (!empty($author['email'])) {
+                     Mail::to($author['email'])->send(new AuthorSubmissionMail(
+                        $user,
+                        $author,
+                        $subject,
+                        $bccEmails,
+                        $fromEmail,
+                        $fromName,
+                        $registerurl,
+                        $emailBannerUrl,
+                        $eventname,
+                        $paper_title,
+                        $registernumber,
+                        $footername,
+                        $footerlink
+                    ));
+                }
+            }        
             return redirect()->route('abstract.thankyou', [
                 'registernumber' => $request->registernumber,
                 'event_id' => $request->event_id,
