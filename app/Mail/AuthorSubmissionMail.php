@@ -19,7 +19,7 @@ class AbstractSubmissionMail extends Mailable
     public $fromName;
     public $regsiterurl;
     public $emailBannerUrl;
-
+    public $author;
     public $footername;
     public $footerlink;
 
