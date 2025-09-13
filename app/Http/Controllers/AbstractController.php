@@ -808,22 +808,21 @@ class AbstractController extends Controller
             $authors = $this->processAuthorsData($validated['authors']);
             foreach ($authors as $author) {
                 if (!empty($author['email'])) {
-                    print_r($author);
-                     Mail::to($author['email'])->send(new AuthorSubmissionMail(
-                        $user,
-                        $author,
-                        $subject,
-                        $bccEmails,
-                        $fromEmail,
-                        $fromName,
-                        $registerurl,
-                        $emailBannerUrl,
-                        $eventname,
-                        $paper_title,
-                        $registernumber,
-                        $footername,
-                        $footerlink
-                    ));
+                        Mail::to($author['email'])->send(new AuthorSubmissionMail(
+                            $user,
+                            $author,
+                            $subject,
+                            $bccEmails,
+                            $fromEmail,
+                            $fromName,
+                            $registerurl,
+                            $emailBannerUrl,
+                            $eventname,
+                            $paper_title,
+                            $registernumber,
+                            $footername,
+                            $footerlink
+                        ));
                 }
             }        
             return redirect()->route('abstract.thankyou', [
