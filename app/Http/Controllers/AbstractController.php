@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Mail\AbstractSubmissionMail;
+use App\Mail\AuthorSubmissionMail;
 use App\Mail\AbstractSubmissionStatusMail;
 use App\Models\AbstractSubmission;
 use App\Models\Event;
