@@ -1176,7 +1176,7 @@ class AbstractController extends Controller
                 if (!empty($author['affiliations'])) {
                     foreach ($author['affiliations'] as $aff) {
                         // Example: "TEST" → replace with real "Affiliation, City, Postal code, Country"
-                        $sup = intToSuperscript($index + 1);
+                        $sup = $this->intToSuperscript($index + 1);
                         $affiliationsList[] = $sup . $aff;
                     }
                 }
