@@ -1120,9 +1120,9 @@ class AbstractController extends Controller
             }
         }
         if (!empty($keywordsList)) {
-            $keywordsString = 'Keywords: ' . implode('; ', $keywordsList) . '.';
+            $keywordsString = implode('; ', $keywordsList) . '.';
         } else {
-            $keywordsString = 'Keywords: (Include 3-5 Keywords)';
+            $keywordsString = '(Include 3-5 Keywords)';
         }
 
         $templateProcessor->setValue('keywords', $keywordsString);
