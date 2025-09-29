@@ -1113,31 +1113,61 @@ class AbstractController extends Controller
         // $templateProcessor->setValue('author', $authorsString);
 
 
+        // $authorsData = json_decode($submission->authors, true);
+
+        // $textRun = new TextRun();
+
+        // foreach ($authorsData['authors'] as $index => $author) {
+        //     $name = $author['first_name'] . ' ' . $author['last_name'];
+
+        //     // Add name
+        //     $textRun->addText($name);
+
+        //     // Add superscript number
+        //     $textRun->addText($index + 1, [], ['superScript' => true]);
+
+        //     // Add * if presenting
+        //     if (!empty($author['presenting']) && $author['presenting'] === true) {
+        //         $textRun->addText('*');
+        //     }
+
+        //     // Add comma if not last
+        //     if ($index < count($authorsData['authors']) - 1) {
+        //         $textRun->addText(', ');
+        //     }
+        // }
+
+        // $templateProcessor->setComplexValue('author', $textRun);
+
+       
+
+        // Build the author string from JSON stored in $submission->author_name
         $authorsData = json_decode($submission->authors, true);
+        $authorsList = [];
 
-        $textRun = new TextRun();
+        if (!empty($authorsData['authors']) && is_array($authorsData['authors'])) {
+            foreach ($authorsData['authors'] as $index => $author) {
+                $first = trim($author['first_name'] ?? '');
+                $last  = trim($author['last_name'] ?? '');
+                $name  = trim($first . ' ' . $last);
 
-        foreach ($authorsData['authors'] as $index => $author) {
-            $name = $author['first_name'] . ' ' . $author['last_name'];
+                // skip empty names
+                if ($name === '') continue;
 
-            // Add name
-            $textRun->addText($name);
+                // superscript number
+                $sup = intToSuperscript($index + 1);
 
-            // Add superscript number
-            $textRun->addText($index + 1, [], ['superScript' => true]);
+                // presenting asterisk
+                $presenting = (!empty($author['presenting']) && $author['presenting'] === true) ? '*' : '';
 
-            // Add * if presenting
-            if (!empty($author['presenting']) && $author['presenting'] === true) {
-                $textRun->addText('*');
-            }
-
-            // Add comma if not last
-            if ($index < count($authorsData['authors']) - 1) {
-                $textRun->addText(', ');
+                $authorsList[] = $name . $sup . $presenting;
             }
         }
 
-        $templateProcessor->setComplexValue('author', $textRun);
+        $authorsString = empty($authorsList) ? '' : implode(', ', $authorsList);
+
+        // set into a single placeholder ${author}
+        $templateProcessor->setValue('author', $authorsString);
 
         $templateProcessor->setValue('affiliation', $submission->affiliation ?? '');
         $templateProcessor->setValue('abstract', $submission->abstract);
@@ -1192,7 +1222,19 @@ class AbstractController extends Controller
         $templateProcessor->saveAs($savePath);
 
         // Download response
+        
         return response()->download($savePath)->deleteFileAfterSend(true);
     }
+
+
+     function intToSuperscript(int $n): string {
+            $map = ['0'=>'⁰','1'=>'¹','2'=>'²','3'=>'³','4'=>'⁴','5'=>'⁵','6'=>'⁶','7'=>'⁷','8'=>'⁸','9'=>'⁹'];
+            $s = (string)$n;
+            $out = '';
+            foreach (str_split($s) as $c) {
+                $out .= $map[$c] ?? $c;
+            }
+            return $out;
+        }
 
 }
