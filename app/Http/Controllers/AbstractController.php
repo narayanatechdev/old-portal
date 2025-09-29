@@ -28,6 +28,7 @@ use App\Models\ResearchField;
 use App\Models\ResearchDirection;
 use Illuminate\Support\Facades\Auth;
 use PhpOffice\PhpWord\TemplateProcessor;
+use PhpOffice\PhpWord\Element\TextRun;
 
 class AbstractController extends Controller
 {
@@ -1088,30 +1089,55 @@ class AbstractController extends Controller
         // Fill text placeholders
         $templateProcessor->setValue('title', $submission->abstract_title);
         //$templateProcessor->setValue('author', $submission->author_name);
+        // $authorsData = json_decode($submission->authors, true);
+
+        // $authorsList = [];
+        // if (!empty($authorsData['authors'])) {
+        //     foreach ($authorsData['authors'] as $index => $author) {
+        //         $name = $author['first_name'] . ' ' . $author['last_name'];
+
+        //         // Add superscript number
+        //         $supNumber = $index + 1;
+        //         $name .= '<sup>' . $supNumber . '</sup>';
+
+        //         // Add * if presenting
+        //         if (!empty($author['presenting']) && $author['presenting'] === true) {
+        //             $name .= '*';
+        //         }
+
+        //         $authorsList[] = $name;
+        //     }
+        // }
+
+        // $authorsString = implode(', ', $authorsList);
+        // $templateProcessor->setValue('author', $authorsString);
+
+
         $authorsData = json_decode($submission->authors, true);
 
-        $authorsList = [];
-        if (!empty($authorsData['authors'])) {
-            foreach ($authorsData['authors'] as $index => $author) {
-                $name = $author['first_name'] . ' ' . $author['last_name'];
+        $textRun = new TextRun();
 
-                // Add superscript number
-                $supNumber = $index + 1;
-                $name .= '<sup>' . $supNumber . '</sup>';
+        foreach ($authorsData['authors'] as $index => $author) {
+            $name = $author['first_name'] . ' ' . $author['last_name'];
 
-                // Add * if presenting
-                if (!empty($author['presenting']) && $author['presenting'] === true) {
-                    $name .= '*';
-                }
+            // Add name
+            $textRun->addText($name);
 
-                $authorsList[] = $name;
+            // Add superscript number
+            $textRun->addText($index + 1, [], ['superScript' => true]);
+
+            // Add * if presenting
+            if (!empty($author['presenting']) && $author['presenting'] === true) {
+                $textRun->addText('*');
+            }
+
+            // Add comma if not last
+            if ($index < count($authorsData['authors']) - 1) {
+                $textRun->addText(', ');
             }
         }
 
-        $authorsString = implode(', ', $authorsList);
-        $templateProcessor->setValue('author', $authorsString);
-
-
+        $templateProcessor->setComplexValue('author', $textRun);
 
         $templateProcessor->setValue('affiliation', $submission->affiliation ?? '');
         $templateProcessor->setValue('abstract', $submission->abstract);
