@@ -1087,9 +1087,47 @@ class AbstractController extends Controller
         
         // Fill text placeholders
         $templateProcessor->setValue('title', $submission->abstract_title);
-        $templateProcessor->setValue('author', $submission->author_name);
+        //$templateProcessor->setValue('author', $submission->author_name);
+        $authorsData = json_decode($submission->author_name, true);
+        $authorsList = [];
+        if (!empty($authorsData['authors'])) {
+            foreach ($authorsData['authors'] as $index => $author) {
+                $name = $author['first_name'] . ' ' . $author['last_name'];
+
+                // Add * for presenting author
+                if (!empty($author['presenting']) && $author['presenting'] === true) {
+                    $name .= '*';
+                }
+                $authorsList[] = $name;
+            }
+        }
+
+        // Join all authors with comma
+        $authorsString = implode(', ', $authorsList);
+        $templateProcessor->setValue('author', $authorsString);
+
+
+
         $templateProcessor->setValue('affiliation', $submission->affiliation ?? '');
         $templateProcessor->setValue('abstract', $submission->abstract);
+        $keywordsData = json_decode($submission->keywords, true);
+        $keywordsList = [];
+        if (!empty($keywordsData['keywords'])) {
+            foreach ($keywordsData['keywords'] as $keyword) {
+                if (!empty($keyword)) {
+                    $keywordsList[] = trim($keyword);
+                }
+            }
+        }
+        if (!empty($keywordsList)) {
+            $keywordsString = 'Keywords: ' . implode('; ', $keywordsList) . '.';
+        } else {
+            $keywordsString = 'Keywords: (Include 3-5 Keywords)';
+        }
+
+        $templateProcessor->setValue('keywords', $keywordsString);
+
+
         $templateProcessor->setValue('keywords', $submission->keywords ?? '');
         $templateProcessor->setValue('acknowledgements', $submission->acknowledgements ?? '');
 
