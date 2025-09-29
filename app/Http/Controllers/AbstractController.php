@@ -1155,7 +1155,7 @@ class AbstractController extends Controller
                 if ($name === '') continue;
 
                 // superscript number
-                $sup = intToSuperscript($index + 1);
+                $sup = $this->intToSuperscript($index + 1);
 
                 // presenting asterisk
                 $presenting = (!empty($author['presenting']) && $author['presenting'] === true) ? '*' : '';
