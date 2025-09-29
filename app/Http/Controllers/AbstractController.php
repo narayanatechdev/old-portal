@@ -1088,7 +1088,7 @@ class AbstractController extends Controller
         // Fill text placeholders
         $templateProcessor->setValue('title', $submission->abstract_title);
         //$templateProcessor->setValue('author', $submission->author_name);
-        $authorsData = json_decode($submission->author_name, true);
+        $authorsData = json_decode($submission->authors, true);
 
         $authorsList = [];
         if (!empty($authorsData['authors'])) {
