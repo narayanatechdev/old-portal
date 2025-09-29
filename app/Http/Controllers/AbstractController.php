@@ -1169,7 +1169,26 @@ class AbstractController extends Controller
         // set into a single placeholder ${author}
         $templateProcessor->setValue('author', $authorsString);
 
-        $templateProcessor->setValue('affiliation', $submission->affiliation ?? '');
+        $affiliationsList = [];
+
+        if (!empty($authorsData['authors'])) {
+            foreach ($authorsData['authors'] as $index => $author) {
+                if (!empty($author['affiliations'])) {
+                    foreach ($author['affiliations'] as $aff) {
+                        // Example: "TEST" → replace with real "Affiliation, City, Postal code, Country"
+                        $sup = intToSuperscript($index + 1);
+                        $affiliationsList[] = $sup . $aff;
+                    }
+                }
+            }
+        }
+
+        $affiliationsString = implode("\n", $affiliationsList);
+
+        // Put into Word template
+        $templateProcessor->setValue('affiliation', $affiliationsString);
+
+        // $templateProcessor->setValue('affiliation', $submission->affiliation ?? '');
         $templateProcessor->setValue('abstract', $submission->abstract);
         $keywordsData = json_decode($submission->keywords, true);
         $keywordsList = [];
