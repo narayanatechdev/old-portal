@@ -1088,21 +1088,26 @@ class AbstractController extends Controller
         // Fill text placeholders
         $templateProcessor->setValue('title', $submission->abstract_title);
         //$templateProcessor->setValue('author', $submission->author_name);
-        $authorsData = json_decode($submission->authors, true);
+        $authorsData = json_decode($submission->author_name, true);
+
         $authorsList = [];
         if (!empty($authorsData['authors'])) {
             foreach ($authorsData['authors'] as $index => $author) {
                 $name = $author['first_name'] . ' ' . $author['last_name'];
 
-                // Add * for presenting author
+                // Add superscript number
+                $supNumber = $index + 1;
+                $name .= '<sup>' . $supNumber . '</sup>';
+
+                // Add * if presenting
                 if (!empty($author['presenting']) && $author['presenting'] === true) {
                     $name .= '*';
                 }
+
                 $authorsList[] = $name;
             }
         }
 
-        // Join all authors with comma
         $authorsString = implode(', ', $authorsList);
         $templateProcessor->setValue('author', $authorsString);
 
