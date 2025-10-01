@@ -227,5 +227,6 @@ Route::get('/abstracts/{id}/export', [AbstractController::class, 'exportWord'])-
 
 Route::get('/set-password', [SetPasswordController::class, 'showSetPasswordForm'])->name('password.set');
 Route::post('/set-password', [SetPasswordController::class, 'setPassword'])->name('password.set.post');
+Route::put('/abstracts/{id}/revoke', [AbstractController::class, 'revoke'])->name('abstract.revoke');
 
 require __DIR__.'/auth.php';

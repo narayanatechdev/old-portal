@@ -1256,4 +1256,13 @@ class AbstractController extends Controller
             return $out;
         }
 
+
+    function revoke($id)
+    {
+        $abstract = AbstractSubmission::findOrFail($id);
+        $abstract->status_id = 24; // Or use your status ID like 3
+        $abstract->save();
+        return redirect()->back()->with('success', 'Submission revoked successfully.');
+    } 
+
 }

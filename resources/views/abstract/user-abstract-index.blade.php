@@ -197,6 +197,12 @@
                                 </thead>
                                 <tbody>
                                     @foreach ($abstracts as $abstract)
+                                    <form id="revoke-form-{{ $abstract->id }}"
+                                        action="{{ route('abstract.revoke', $abstract->id) }}"
+                                        method="POST" style="display: none;">
+                                        @csrf
+                                        @method('PUT')
+                                    </form>
                                     <tr>
                                         <td>
                                             <div class="btn-group">
@@ -223,6 +229,11 @@
                                                     @endif
                                                     <div class="dropdown-divider"></div>
 
+                                                     <!-- Revoke Submission -->
+                                                    <a href="javascript:void(0)" class="dropdown-item text-danger"
+                                                    onclick="confirmRevoke({{ $abstract->id }})">
+                                                        Revoke Submission
+                                                    </a>
 
                                                 </div>
                                             </div>
@@ -349,4 +360,12 @@
         </div>
     </section>
 </div>
+
 @endsection
+<script>
+function confirmRevoke(abstractId) {
+    if (confirm("Are you sure you want to revoke this submission?")) {
+        document.getElementById('revoke-form-' + abstractId).submit();
+    }
+}
+</script>
