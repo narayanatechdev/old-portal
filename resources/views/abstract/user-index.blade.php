@@ -500,17 +500,7 @@
                                         @endif
                                     </div>
 
-                                    <script>
-                                        // toggle photo upload only for selected presenting author
-                                        document.querySelectorAll('input[name="presenting_author"]').forEach(radio => {
-                                            radio.addEventListener('change', function () {
-                                                document.querySelectorAll('.presenting-photo').forEach(div => div.style.display = 'none');
-                                                const selectedKey = this.value;
-                                                const photoDiv = document.getElementById('photo-container-' + selectedKey);
-                                                if (photoDiv) photoDiv.style.display = '';
-                                            });
-                                        });
-                                    </script>
+                                  
                                     
                                     @if (isset($author['affiliations']) && count($author['affiliations']) > 1)
                                         @foreach (array_slice($author['affiliations'], 1) as $affKey => $affiliation)
@@ -1044,6 +1034,16 @@
     });
 
 
-        
+     
+    // toggle photo upload only for selected presenting author
+    document.querySelectorAll('input[name="presenting_author"]').forEach(radio => {
+        radio.addEventListener('change', function () {
+            document.querySelectorAll('.presenting-photo').forEach(div => div.style.display = 'none');
+            const selectedKey = this.value;
+            const photoDiv = document.getElementById('photo-container-' + selectedKey);
+            if (photoDiv) photoDiv.style.display = '';
+        });
+    });
+                                 
     </script>
 @endsection
