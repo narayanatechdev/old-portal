@@ -471,19 +471,46 @@
                                         <div class="form-group">
                                             <label for="authors[{{ $key }}][presenting]">Presenting Author</label>
                                             <div class="checkbox-container">
-                                                <input type="checkbox" id="authors[{{ $key }}][presenting]" name="authors[{{ $key }}][presenting]" {{ isset($author['presenting']) ? 'checked' : '' }}>
+                                                <input type="radio" id="authors[{{ $key }}][presenting]" name="authors[{{ $key }}][presenting]" {{ isset($author['presenting']) ? 'checked' : '' }}>
                                                 <label for="authors[{{ $key }}][presenting]">This author will present at the conference</label>
                                             </div>
                                         </div>
                                     </div>
                                     
                                     <div class="form-group">
-                                        <label for="authors[{{ $key }}][affiliations][0]" class="required">Affiliation 1</label>
-                                        <input type="text" id="authors[{{ $key }}][affiliations][0]" name="authors[{{ $key }}][affiliations][0]" required placeholder="Institution/Organization, Department, City, Country" value="{{ $author['affiliations'][0] ?? '' }}" class="@error('authors.'.$key.'.affiliations.0') is-invalid @enderror">
-                                        @error('authors.'.$key.'.affiliations.0')
-                                            <div class="invalid-feedback">{{ $message }}</div>
-                                        @enderror
+                                        <label for="authors[{{ $key }}][presenting]">Presenting Author</label>
+                                        <div class="checkbox-container">
+                                            <input type="radio" 
+                                                id="authors_presenting_{{ $key }}" 
+                                                name="presenting_author" 
+                                                value="{{ $key }}" 
+                                                {{ isset($author['presenting']) && $author['presenting'] ? 'checked' : '' }}>
+                                            <label for="authors_presenting_{{ $key }}">This author will present at the conference</label>
+                                        </div>
                                     </div>
+
+                                 
+                                    <div class="form-group presenting-photo" id="photo-container-{{ $key }}" 
+                                        style="{{ isset($author['presenting']) && $author['presenting'] ? '' : 'display:none;' }}">
+                                        <label for="authors[{{ $key }}][photo]">Upload Photo (Optional)</label>
+                                        <input type="file" id="authors[{{ $key }}][photo]" name="authors[{{ $key }}][photo]" accept="image/*">
+                                        
+                                        @if(!empty($author['photo_url']))
+                                            <p>Existing: <a href="{{ $author['photo_url'] }}" target="_blank">View Photo</a></p>
+                                        @endif
+                                    </div>
+
+                                    <script>
+                                        // toggle photo upload only for selected presenting author
+                                        document.querySelectorAll('input[name="presenting_author"]').forEach(radio => {
+                                            radio.addEventListener('change', function () {
+                                                document.querySelectorAll('.presenting-photo').forEach(div => div.style.display = 'none');
+                                                const selectedKey = this.value;
+                                                const photoDiv = document.getElementById('photo-container-' + selectedKey);
+                                                if (photoDiv) photoDiv.style.display = '';
+                                            });
+                                        });
+                                    </script>
                                     
                                     @if (isset($author['affiliations']) && count($author['affiliations']) > 1)
                                         @foreach (array_slice($author['affiliations'], 1) as $affKey => $affiliation)

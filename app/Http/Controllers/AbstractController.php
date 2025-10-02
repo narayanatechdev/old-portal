@@ -1013,7 +1013,7 @@ class AbstractController extends Controller
      * @param array $authors
      * @return array
      */
-  private function processAuthorsData(array $authors)
+  private function processAuthorsDataold(array $authors)
     {
         $processedAuthors = [];
 
@@ -1031,6 +1031,37 @@ class AbstractController extends Controller
 
         return $processedAuthors;
     }
+
+    private function processAuthorsData(array $authors, Request $request)
+    {
+        $processedAuthors = [];
+        $presentingIndex = $request->input('presenting_author'); // only one index
+
+        foreach ($authors as $index => $author) {
+            $photoUrl = null;
+
+            // If this author is the presenting one, handle photo upload
+            if ((string)$index === (string)$presentingIndex && $request->hasFile("authors.$index.photo")) {
+                $file = $request->file("authors.$index.photo");
+                $path = $file->store('authors/photos', 's3'); // save to S3
+                $photoUrl = Storage::disk('s3')->url($path);
+            }
+
+            $processedAuthors[] = [
+                'name'        => trim(($author['first_name'] ?? '') . ' ' . ($author['last_name'] ?? '')),
+                'first_name'  => $author['first_name'] ?? '',
+                'last_name'   => $author['last_name'] ?? '',
+                'email'       => $author['email'] ?? '',
+                'presenting'  => (string)$index === (string)$presentingIndex, // only one true
+                'affiliations'=> $author['affiliations'] ?? [],
+                'biography'   => $author['biography'] ?? '',
+                'photo_url'   => $photoUrl ?? ($author['photo_url'] ?? null) // keep old if exists
+            ];
+        }
+
+        return $processedAuthors;
+    }
+
 
     
     /**
@@ -1075,6 +1106,132 @@ class AbstractController extends Controller
     }
 
     public function exportWord($id)
+    {
+        // Fetch the abstract submission
+        $submission = AbstractSubmission::findOrFail($id);
+
+        // Load template
+        $templatePath = storage_path('app/public/templates/Advanced-Materials-Congress-Abstract-Template.docx');
+        $templateProcessor = new \PhpOffice\PhpWord\TemplateProcessor($templatePath);
+
+        // Title
+        $templateProcessor->setValue('title', $submission->abstract_title);
+
+        // Decode authors JSON
+        $authorsData = json_decode($submission->authors, true);
+        $authorsList = [];
+        $affiliationsList = [];
+        $presentingPhoto = null;
+
+        if (!empty($authorsData['authors']) && is_array($authorsData['authors'])) {
+            foreach ($authorsData['authors'] as $index => $author) {
+                $first = trim($author['first_name'] ?? '');
+                $last  = trim($author['last_name'] ?? '');
+                $name  = trim($first . ' ' . $last);
+
+                if ($name === '') {
+                    continue;
+                }
+
+                // superscript number
+                $sup = $this->intToSuperscript($index + 1);
+
+                // check presenting author
+                $presenting = (!empty($author['presenting']) && $author['presenting'] === true) ? '*' : '';
+
+                // If presenting and has photo, store the path for later
+                if (!empty($author['presenting']) && $author['presenting'] === true && !empty($author['photo'])) {
+                    $presentingPhoto = $author['photo']; // S3 URL or local path
+                }
+
+                // Build author string
+                $authorsList[] = $name . $sup . $presenting;
+
+                // Affiliations
+                if (!empty($author['affiliations']) && is_array($author['affiliations'])) {
+                    foreach ($author['affiliations'] as $aff) {
+                        if (!empty($aff)) {
+                            $affiliationsList[] = $sup . $aff;
+                        }
+                    }
+                }
+            }
+        }
+
+        // Author string
+        $authorsString = empty($authorsList) ? '' : implode(', ', $authorsList);
+        $templateProcessor->setValue('author', $authorsString);
+
+        // Affiliations string
+        $affiliationsString = implode("\n", $affiliationsList);
+        $templateProcessor->setValue('affiliation', $affiliationsString);
+
+        // Abstract
+        $templateProcessor->setValue('abstract', $submission->abstract);
+
+        // Keywords
+        $keywordsData = json_decode($submission->keywords, true);
+        $keywordsList = [];
+        if (!empty($keywordsData['keywords'])) {
+            foreach ($keywordsData['keywords'] as $keyword) {
+                if (!empty($keyword)) {
+                    $keywordsList[] = trim($keyword);
+                }
+            }
+        }
+        $keywordsString = !empty($keywordsList) ? implode('; ', $keywordsList) . '.' : '(Include 3-5 Keywords)';
+        $templateProcessor->setValue('keywords', $keywordsString);
+
+        // Acknowledgements
+        $templateProcessor->setValue('acknowledgements', $submission->acknowledgements ?? '');
+
+        // Insert presenting author photo (if available)
+        if ($presentingPhoto) {
+            if (filter_var($presentingPhoto, FILTER_VALIDATE_URL)) {
+                // S3 URL → download to temp file
+                $tmpPath = storage_path('app/public/tmp_presenting_photo.jpg');
+                file_put_contents($tmpPath, file_get_contents($presentingPhoto));
+                $templateProcessor->setImageValue('author_photo', [
+                    'path' => $tmpPath,
+                    'width' => 120,
+                    'height' => 120,
+                    'ratio' => true,
+                ]);
+            } elseif (file_exists(storage_path('app/public/' . $presentingPhoto))) {
+                // Local storage
+                $templateProcessor->setImageValue('author_photo', [
+                    'path' => storage_path('app/public/' . $presentingPhoto),
+                    'width' => 120,
+                    'height' => 120,
+                    'ratio' => true,
+                ]);
+            }
+        } else {
+            $templateProcessor->setValue('author_photo', 'No photo provided');
+        }
+
+        // Insert graphical abstract
+        if ($submission->abstract_file && file_exists(storage_path('app/public/' . $submission->abstract_file))) {
+            $templateProcessor->setImageValue('graphical_abstract', [
+                'path'   => storage_path('app/public/' . $submission->abstract_file),
+                'width'  => 250,
+                'height' => 150,
+                'ratio'  => true,
+            ]);
+        } else {
+            $templateProcessor->setValue('graphical_abstract', 'No image provided');
+        }
+
+        // Save the generated file
+        $fileName = 'Abstract-' . $submission->registernumber . '.docx';
+        $savePath = storage_path('app/public/' . $fileName);
+        $templateProcessor->saveAs($savePath);
+
+        return response()->download($savePath)->deleteFileAfterSend(true);
+    }
+
+
+    public function exportWordold($id)
     {
         // Fetch the abstract submission
         $submission = AbstractSubmission::findOrFail($id);
