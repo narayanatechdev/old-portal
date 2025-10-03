@@ -468,16 +468,14 @@
                                             @enderror
                                         </div>
                                         
-                                        <div class="form-group">
+                                        <!-- <div class="form-group">
                                             <label for="authors[{{ $key }}][presenting]">Presenting Author</label>
                                             <div class="checkbox-container">
                                                 <input type="radio" id="authors[{{ $key }}][presenting]" name="authors[{{ $key }}][presenting]" {{ isset($author['presenting']) ? 'checked' : '' }}>
                                                 <label for="authors[{{ $key }}][presenting]">This author will present at the conference</label>
                                             </div>
-                                        </div>
-                                    </div>
-                                    
-                                    <div class="form-group">
+                                        </div> -->
+                                        <div class="form-group">
                                         <label for="authors[{{ $key }}][presenting]">Presenting Author</label>
                                         <div class="checkbox-container">
                                             <input type="radio" 
@@ -488,6 +486,9 @@
                                             <label for="authors_presenting_{{ $key }}">This author will present at the conference</label>
                                         </div>
                                     </div>
+                                    </div>
+                                    
+                                    
 
                                  
                                     <div class="form-group presenting-photo" id="photo-container-{{ $key }}" 
