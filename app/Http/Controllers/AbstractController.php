@@ -755,7 +755,7 @@ class AbstractController extends Controller
             'abstract' => $request->abstract,
             'keywords' => json_encode(['keywords' => $validated['keywords'] ?? []]),
             'authors' => json_encode([
-                'authors' => $this->processAuthorsData($validated['authors'])
+                'authors' => $this->processAuthorsData($validated['authors'],$request)
             ]),
             'abstract_file' => $abstractFile,
             'status_id' => $request->status,
@@ -806,7 +806,7 @@ class AbstractController extends Controller
             
 
 
-            $authors = $this->processAuthorsData($validated['authors']);
+            $authors = $this->processAuthorsData($validated['authors'],$request);
             foreach ($authors as $author) {
                 if (!empty($author['email'])) {
                         Mail::to($author['email'])->send(new AuthorSubmissionMail(
