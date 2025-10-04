@@ -905,12 +905,12 @@
         //     }
         // });
 
-     window.addEventListener('load', function() {
-        const fieldId = document.getElementById('research_field').value;
-        if (fieldId) {
-            document.getElementById('research_field').dispatchEvent(new Event('change'));
-        }
-    });
+    //  window.addEventListener('load', function() {
+    //     const fieldId = document.getElementById('research_field').value;
+    //     if (fieldId) {
+    //         document.getElementById('research_field').dispatchEvent(new Event('change'));
+    //     }
+    // });
 
 
      
