@@ -29,6 +29,7 @@ use App\Models\ResearchDirection;
 use Illuminate\Support\Facades\Auth;
 use PhpOffice\PhpWord\TemplateProcessor;
 use PhpOffice\PhpWord\Element\TextRun;
+use Illuminate\Support\Str;
 
 class AbstractController extends Controller
 {
@@ -1217,7 +1218,7 @@ class AbstractController extends Controller
         // Insert presenting author photo (if available)
         if (!empty($presentingPhoto)) {
             // Remove leading /storage/ if present
-            $relativePath = ltrim($presentingPhoto, '/storage/');
+            $relativePath = Str::replaceFirst('/storage/', '', $presentingPhoto);
             $localPath = storage_path('app/public/' . $relativePath);
 
             \Log::info('Processing presenting author photo', [
