@@ -1216,7 +1216,9 @@ class AbstractController extends Controller
 
         // Insert presenting author photo (if available)
         if (!empty($presentingPhoto)) {
-            $localPath = storage_path('app/public/' . $presentingPhoto);
+            // Remove leading /storage/ if present
+            $relativePath = ltrim($presentingPhoto, '/storage/');
+            $localPath = storage_path('app/public/' . $relativePath);
 
             \Log::info('Processing presenting author photo', [
                 'presentingPhoto' => $presentingPhoto,
@@ -1225,14 +1227,12 @@ class AbstractController extends Controller
             ]);
 
             if (file_exists($localPath)) {
-                // Local storage
                 $templateProcessor->setImageValue('author_photo', [
                     'path' => $localPath,
                     'width' => 120,
                     'height' => 120,
                     'ratio' => true,
                 ]);
-
                 \Log::info('Author photo set in template', [
                     'author_index' => $index ?? null,
                     'localPath' => $localPath,
@@ -1250,6 +1250,7 @@ class AbstractController extends Controller
                 'author_index' => $index ?? null,
             ]);
         }
+
 
 
         // Insert graphical abstract
