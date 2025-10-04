@@ -1232,8 +1232,8 @@ class AbstractController extends Controller
             if (file_exists($localPath)) {
                 $templateProcessor->setImageValue('author_photo', [
                     'path' => $localPath,
-                    'width' => 120,
-                    'height' => 120,
+                    'width' => 200,
+                    'height' => 250,
                     'ratio' => true,
                 ]);
                 \Log::info('Author photo set in template', [
