@@ -1045,6 +1045,15 @@ class AbstractController extends Controller
             $file = $request->file("authors.$index.photo");
 
             try {
+                // Log before upload attempt
+                \Log::info('Attempting to upload author photo', [
+                    'author_index' => $index,
+                    'file_name' => $file->getClientOriginalName(),
+                    'path' => $file->getPathname(),
+                    'is_readable' => is_readable($file->getPathname()),
+                    'size' => $file->getSize(),
+                ]);
+
                 // Upload to S3 with public visibility
                 $path = Storage::disk('s3')->putFile('authors/photos', $file, 'public');
 
@@ -1055,15 +1064,25 @@ class AbstractController extends Controller
 
                 // Get public URL
                 $photoUrl = Storage::disk('s3')->url($path);
-            } catch (\Exception $e) {
-               \Log::info('Uploading author photo', [
-                'path' => $file->getPathname(),
-                'is_readable' => is_readable($file->getPathname()),
-                'size' => $file->getSize(),
+
+                \Log::info('S3 upload successful', [
+                    'author_index' => $index,
+                    's3_path' => $path,
+                    'url' => $photoUrl
                 ]);
-                
+
+            } catch (\Throwable $e) { // catch Throwable instead of Exception to catch everything
+                \Log::error('Failed to upload author photo to S3', [
+                    'author_index' => $index,
+                    'file_name' => $file->getClientOriginalName(),
+                    'path' => $file->getPathname(),
+                    'error' => $e->getMessage(),
+                    'trace' => $e->getTraceAsString(),
+                ]);
+
                 $photoUrl = null; // fallback if upload failed
             }
+
         }
 
 
