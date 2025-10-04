@@ -1215,8 +1215,14 @@ class AbstractController extends Controller
         $templateProcessor->setValue('acknowledgements', $submission->acknowledgements ?? '');
 
         // Insert presenting author photo (if available)
-       if (!empty($presentingPhoto)) {
+        if (!empty($presentingPhoto)) {
             $localPath = storage_path('app/public/' . $presentingPhoto);
+
+            \Log::info('Processing presenting author photo', [
+                'presentingPhoto' => $presentingPhoto,
+                'localPath' => $localPath,
+                'file_exists' => file_exists($localPath),
+            ]);
 
             if (file_exists($localPath)) {
                 // Local storage
@@ -1226,12 +1232,25 @@ class AbstractController extends Controller
                     'height' => 120,
                     'ratio' => true,
                 ]);
+
+                \Log::info('Author photo set in template', [
+                    'author_index' => $index ?? null,
+                    'localPath' => $localPath,
+                ]);
             } else {
                 $templateProcessor->setValue('author_photo', 'Photo file not found');
+                \Log::warning('Author photo file not found', [
+                    'author_index' => $index ?? null,
+                    'expected_path' => $localPath,
+                ]);
             }
         } else {
             $templateProcessor->setValue('author_photo', 'No photo provided');
+            \Log::info('No presenting author photo provided', [
+                'author_index' => $index ?? null,
+            ]);
         }
+
 
         // Insert graphical abstract
         if ($submission->abstract_file && file_exists(storage_path('app/public/' . $submission->abstract_file))) {
@@ -1252,179 +1271,6 @@ class AbstractController extends Controller
 
         return response()->download($savePath)->deleteFileAfterSend(true);
     }
-
-
-    public function exportWordold($id)
-    {
-        // Fetch the abstract submission
-        $submission = AbstractSubmission::findOrFail($id);
-
-        // Load the template
-        //$templatePath = storage_path('public/templates/Advanced-Materials-Congress-Abstract-Template.docx');
-        $templatePath = storage_path('app/public/templates/Advanced-Materials-Congress-Abstract-Template.docx');
-
-        $templateProcessor = new TemplateProcessor($templatePath);
-
-        
-        // Fill text placeholders
-        $templateProcessor->setValue('title', $submission->abstract_title);
-        //$templateProcessor->setValue('author', $submission->author_name);
-        // $authorsData = json_decode($submission->authors, true);
-
-        // $authorsList = [];
-        // if (!empty($authorsData['authors'])) {
-        //     foreach ($authorsData['authors'] as $index => $author) {
-        //         $name = $author['first_name'] . ' ' . $author['last_name'];
-
-        //         // Add superscript number
-        //         $supNumber = $index + 1;
-        //         $name .= '<sup>' . $supNumber . '</sup>';
-
-        //         // Add * if presenting
-        //         if (!empty($author['presenting']) && $author['presenting'] === true) {
-        //             $name .= '*';
-        //         }
-
-        //         $authorsList[] = $name;
-        //     }
-        // }
-
-        // $authorsString = implode(', ', $authorsList);
-        // $templateProcessor->setValue('author', $authorsString);
-
-
-        // $authorsData = json_decode($submission->authors, true);
-
-        // $textRun = new TextRun();
-
-        // foreach ($authorsData['authors'] as $index => $author) {
-        //     $name = $author['first_name'] . ' ' . $author['last_name'];
-
-        //     // Add name
-        //     $textRun->addText($name);
-
-        //     // Add superscript number
-        //     $textRun->addText($index + 1, [], ['superScript' => true]);
-
-        //     // Add * if presenting
-        //     if (!empty($author['presenting']) && $author['presenting'] === true) {
-        //         $textRun->addText('*');
-        //     }
-
-        //     // Add comma if not last
-        //     if ($index < count($authorsData['authors']) - 1) {
-        //         $textRun->addText(', ');
-        //     }
-        // }
-
-        // $templateProcessor->setComplexValue('author', $textRun);
-
-       
-
-        // Build the author string from JSON stored in $submission->author_name
-        $authorsData = json_decode($submission->authors, true);
-        $authorsList = [];
-
-        if (!empty($authorsData['authors']) && is_array($authorsData['authors'])) {
-            foreach ($authorsData['authors'] as $index => $author) {
-                $first = trim($author['first_name'] ?? '');
-                $last  = trim($author['last_name'] ?? '');
-                $name  = trim($first . ' ' . $last);
-
-                // skip empty names
-                if ($name === '') continue;
-
-                // superscript number
-                $sup = $this->intToSuperscript($index + 1);
-
-                // presenting asterisk
-                $presenting = (!empty($author['presenting']) && $author['presenting'] === true) ? '*' : '';
-
-                $authorsList[] = $name . $sup . $presenting;
-            }
-        }
-
-        $authorsString = empty($authorsList) ? '' : implode(', ', $authorsList);
-
-        // set into a single placeholder ${author}
-        $templateProcessor->setValue('author', $authorsString);
-
-        $affiliationsList = [];
-
-        if (!empty($authorsData['authors'])) {
-            foreach ($authorsData['authors'] as $index => $author) {
-                if (!empty($author['affiliations'])) {
-                    foreach ($author['affiliations'] as $aff) {
-                        // Example: "TEST" → replace with real "Affiliation, City, Postal code, Country"
-                        $sup = $this->intToSuperscript($index + 1);
-                        $affiliationsList[] = $sup . $aff;
-                    }
-                }
-            }
-        }
-
-        $affiliationsString = implode("\n", $affiliationsList);
-
-        // Put into Word template
-        $templateProcessor->setValue('affiliation', $affiliationsString);
-
-        // $templateProcessor->setValue('affiliation', $submission->affiliation ?? '');
-        $templateProcessor->setValue('abstract', $submission->abstract);
-        $keywordsData = json_decode($submission->keywords, true);
-        $keywordsList = [];
-        if (!empty($keywordsData['keywords'])) {
-            foreach ($keywordsData['keywords'] as $keyword) {
-                if (!empty($keyword)) {
-                    $keywordsList[] = trim($keyword);
-                }
-            }
-        }
-        if (!empty($keywordsList)) {
-            $keywordsString = implode('; ', $keywordsList) . '.';
-        } else {
-            $keywordsString = '(Include 3-5 Keywords)';
-        }
-
-        $templateProcessor->setValue('keywords', $keywordsString);
-
-
-        $templateProcessor->setValue('keywords', $submission->keywords ?? '');
-        $templateProcessor->setValue('acknowledgements', $submission->acknowledgements ?? '');
-
-        // Insert author photo
-        if ($submission->photo_path && file_exists(public_path($submission->photo_path))) {
-            $templateProcessor->setImageValue('author_photo', [
-                'path' => public_path($submission->abstract_file),
-                'width' => 120,
-                'height' => 120,
-                'ratio' => true
-            ]);
-        } else {
-            $templateProcessor->setValue('author_photo', 'No photo provided');
-        }
-
-        // Insert graphical abstract
-        if ($submission->abstract_file && file_exists(storage_path('app/public/' . $submission->abstract_file))) {
-            $templateProcessor->setImageValue('graphical_abstract', [
-                'path'   => storage_path('app/public/' . $submission->abstract_file),
-                'width'  => 250,
-                'height' => 150,
-                'ratio'  => true
-            ]);
-        } else {
-            $templateProcessor->setValue('graphical_abstract', 'No image provided');
-        }
-
-        // Save the generated file
-        $fileName = 'Abstract-' . $submission->registernumber . '.docx';
-        $savePath = storage_path('app/public/' . $fileName);
-        $templateProcessor->saveAs($savePath);
-
-        // Download response
-        
-        return response()->download($savePath)->deleteFileAfterSend(true);
-    }
-
 
      function intToSuperscript(int $n): string {
             $map = ['0'=>'⁰','1'=>'¹','2'=>'²','3'=>'³','4'=>'⁴','5'=>'⁵','6'=>'⁶','7'=>'⁷','8'=>'⁸','9'=>'⁹'];
