@@ -1039,7 +1039,8 @@ class AbstractController extends Controller
     $presentingIndex = $request->input('presenting_author'); // only one index
 
     foreach ($authors as $index => $author) {
-        $photoUrl = $author['photo_url'] ?? null; // keep old photo if exists
+        // Keep old relative path if exists (not URL)
+        $photoPath = $author['photo_path'] ?? null;
 
         // If this author is the presenting one and has uploaded a photo
         if ((string)$index === (string)$presentingIndex && $request->hasFile("authors.$index.photo")) {
@@ -1054,40 +1055,41 @@ class AbstractController extends Controller
                 'size' => $file->getSize(),
             ]);
 
-    // Store the file locally in storage/app/public/authors/photos
-            $path = $file->store('authors/photos', 'public');
+            // Store the file locally in storage/app/public/authors/photos
+            $path = $file->store('authors/photos', 'public'); // relative path
 
             if ($path) {
-                $photoUrl = Storage::url($path); // public URL to use in views
+                $photoPath = $path; // store relative path
                 \Log::info('Author photo stored locally', [
                     'author_index' => $index,
-                    'local_path' => $path,
-                    'url' => $photoUrl
+                    'relative_path' => $photoPath,
+                    'public_url' => Storage::url($photoPath),
                 ]);
             } else {
                 \Log::error('Failed to store author photo locally', [
                     'author_index' => $index,
                     'file_name' => $file->getClientOriginalName(),
                 ]);
-                $photoUrl = null;
+                $photoPath = null;
             }
         }
 
-
         $processedAuthors[] = [
-            'name'        => trim(($author['first_name'] ?? '') . ' ' . ($author['last_name'] ?? '')),
-            'first_name'  => $author['first_name'] ?? '',
-            'last_name'   => $author['last_name'] ?? '',
-            'email'       => $author['email'] ?? '',
-            'presenting'  => (string)$index === (string)$presentingIndex, // only one true
-            'affiliations'=> $author['affiliations'] ?? [],
-            'biography'   => $author['biography'] ?? '',
-            'photo_url'   => $photoUrl
+            'name'         => trim(($author['first_name'] ?? '') . ' ' . ($author['last_name'] ?? '')),
+            'first_name'   => $author['first_name'] ?? '',
+            'last_name'    => $author['last_name'] ?? '',
+            'email'        => $author['email'] ?? '',
+            'presenting'   => (string)$index === (string)$presentingIndex, // only one true
+            'affiliations' => $author['affiliations'] ?? [],
+            'biography'    => $author['biography'] ?? '',
+            'photo_path'   => $photoPath,           // relative path for template usage
+            'photo_url'    => $photoPath ? Storage::url($photoPath) : null, // public URL for front-end
         ];
     }
 
     return $processedAuthors;
 }
+
 
 
 
@@ -1217,9 +1219,8 @@ class AbstractController extends Controller
 
         // Insert presenting author photo (if available)
         if (!empty($presentingPhoto)) {
-            // Remove leading /storage/ if present
-            $relativePath = Str::replaceFirst('/storage/', '', $presentingPhoto);
-            $localPath = storage_path('app/public/' . $relativePath);
+            // $presentingPhoto is now relative to storage/app/public
+            $localPath = storage_path('app/public/' . $presentingPhoto);
 
             \Log::info('Processing presenting author photo', [
                 'presentingPhoto' => $presentingPhoto,
@@ -1251,9 +1252,7 @@ class AbstractController extends Controller
                 'author_index' => $index ?? null,
             ]);
         }
-
-
-
+        
         // Insert graphical abstract
         if ($submission->abstract_file && file_exists(storage_path('app/public/' . $submission->abstract_file))) {
             $templateProcessor->setImageValue('graphical_abstract', [
