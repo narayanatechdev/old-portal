@@ -1219,7 +1219,9 @@ class AbstractController extends Controller
         // Insert presenting author photo (if available)
         if (!empty($presentingPhoto)) {
             // $presentingPhoto is now relative to storage/app/public
-            $localPath = storage_path('app/public/' . $presentingPhoto);
+            $relativePath = Str::replaceFirst('/storage/', '', $presentingPhoto);
+            $localPath = storage_path('app/public/' . $relativePath);
+            //$localPath = storage_path('app/public/' . $presentingPhoto);
 
             \Log::info('Processing presenting author photo', [
                 'presentingPhoto' => $presentingPhoto,
