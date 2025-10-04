@@ -1044,13 +1044,13 @@ class AbstractController extends Controller
         if ((string)$index === (string)$presentingIndex && $request->hasFile("authors.$index.photo")) {
             $file = $request->file("authors.$index.photo");
 
-            // Save file to S3 with public visibility
-            $path = $file->store('authors/photos', 's3');
-            Storage::disk('s3')->setVisibility($path, 'public');
+            // Upload to S3 public folder
+            $path = Storage::disk('s3')->putFile('authors/photos', $file, 'public');
 
             // Get public URL
             $photoUrl = Storage::disk('s3')->url($path);
         }
+
 
         $processedAuthors[] = [
             'name'        => trim(($author['first_name'] ?? '') . ' ' . ($author['last_name'] ?? '')),
