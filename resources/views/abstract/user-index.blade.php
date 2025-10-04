@@ -878,32 +878,32 @@
         });
 
 
-        document.getElementById('research_field').addEventListener('change', function() {
-            const fieldId = this.value;
-            if (fieldId) {
-                fetch(`/research-directions/${fieldId}`)
-                    .then(response => response.json())
-                    .then(data => {
-                        const directionsContainer = document.querySelector('#checkbox-container');
-                        directionsContainer.innerHTML = ''; // Clear previous directions
+        // document.getElementById('research_field').addEventListener('change', function() {
+        //     const fieldId = this.value;
+        //     if (fieldId) {
+        //         fetch(`/research-directions/${fieldId}`)
+        //             .then(response => response.json())
+        //             .then(data => {
+        //                 const directionsContainer = document.querySelector('#checkbox-container');
+        //                 directionsContainer.innerHTML = ''; // Clear previous directions
 
-                        // Get the old selected directions from the server-side (blade template)
-                        const selectedDirections = @json(old('directions', [])); // Pass old values to JavaScript
+        //                 // Get the old selected directions from the server-side (blade template)
+        //                 const selectedDirections = @json(old('directions', [])); // Pass old values to JavaScript
 
-                        // Add new directions as checkboxes
-                        data.directions.forEach((direction, index) => {
-                            const isChecked = selectedDirections.includes(direction.id.toString());
-                            const checkboxHTML = `
-                                <div class="checkbox-container">
-                                    <input type="checkbox" id="direction${index + 1}" name="directions[]" value="${direction.id}" ${isChecked ? 'checked' : ''}>
-                                    <label for="direction${index + 1}">${direction.name}</label>
-                                </div>
-                            `;
-                            directionsContainer.innerHTML += checkboxHTML;
-                        });
-                    });
-            }
-        });
+        //                 // Add new directions as checkboxes
+        //                 data.directions.forEach((direction, index) => {
+        //                     const isChecked = selectedDirections.includes(direction.id.toString());
+        //                     const checkboxHTML = `
+        //                         <div class="checkbox-container">
+        //                             <input type="checkbox" id="direction${index + 1}" name="directions[]" value="${direction.id}" ${isChecked ? 'checked' : ''}>
+        //                             <label for="direction${index + 1}">${direction.name}</label>
+        //                         </div>
+        //                     `;
+        //                     directionsContainer.innerHTML += checkboxHTML;
+        //                 });
+        //             });
+        //     }
+        // });
 
      window.addEventListener('load', function() {
         const fieldId = document.getElementById('research_field').value;
