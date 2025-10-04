@@ -1166,9 +1166,11 @@ class AbstractController extends Controller
                 // check presenting author
                 $presenting = (!empty($author['presenting']) && $author['presenting'] === true) ? '*' : '';
 
-                // If presenting and has photo, store the path for later
+                 // If presenting and has photo, store the local path
                 if (!empty($author['presenting']) && $author['presenting'] === true && !empty($author['photo'])) {
-                    $presentingPhoto = $author['photo']; // S3 URL or local path
+                    // For local storage, $author['photo'] is already the storage path
+                    // Convert to public URL if needed
+                    $presentingPhoto = Storage::url($author['photo']);
                 }
 
                 // Build author string
@@ -1213,25 +1215,19 @@ class AbstractController extends Controller
         $templateProcessor->setValue('acknowledgements', $submission->acknowledgements ?? '');
 
         // Insert presenting author photo (if available)
-        if ($presentingPhoto) {
-            if (filter_var($presentingPhoto, FILTER_VALIDATE_URL)) {
-                // S3 URL → download to temp file
-                $tmpPath = storage_path('app/public/tmp_presenting_photo.jpg');
-                file_put_contents($tmpPath, file_get_contents($presentingPhoto));
-                $templateProcessor->setImageValue('author_photo', [
-                    'path' => $tmpPath,
-                    'width' => 120,
-                    'height' => 120,
-                    'ratio' => true,
-                ]);
-            } elseif (file_exists(storage_path('app/public/' . $presentingPhoto))) {
+       if (!empty($presentingPhoto)) {
+            $localPath = storage_path('app/public/' . $presentingPhoto);
+
+            if (file_exists($localPath)) {
                 // Local storage
                 $templateProcessor->setImageValue('author_photo', [
-                    'path' => storage_path('app/public/' . $presentingPhoto),
+                    'path' => $localPath,
                     'width' => 120,
                     'height' => 120,
                     'ratio' => true,
                 ]);
+            } else {
+                $templateProcessor->setValue('author_photo', 'Photo file not found');
             }
         } else {
             $templateProcessor->setValue('author_photo', 'No photo provided');
