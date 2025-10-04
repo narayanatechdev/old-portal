@@ -1056,12 +1056,12 @@ class AbstractController extends Controller
                 // Get public URL
                 $photoUrl = Storage::disk('s3')->url($path);
             } catch (\Exception $e) {
-                \Log::error("Failed to upload author photo to S3", [
-                    'author_index' => $index,
-                    'file_name' => $file->getClientOriginalName(),
-                    'error' => $e->getMessage(),
+               \Log::info('Uploading author photo', [
+                'path' => $file->getPathname(),
+                'is_readable' => is_readable($file->getPathname()),
+                'size' => $file->getSize(),
                 ]);
-
+                
                 $photoUrl = null; // fallback if upload failed
             }
         }
