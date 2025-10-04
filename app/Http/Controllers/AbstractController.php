@@ -1033,34 +1033,40 @@ class AbstractController extends Controller
     }
 
     private function processAuthorsData(array $authors, Request $request)
-    {
-        $processedAuthors = [];
-        $presentingIndex = $request->input('presenting_author'); // only one index
+{
+    $processedAuthors = [];
+    $presentingIndex = $request->input('presenting_author'); // only one index
 
-        foreach ($authors as $index => $author) {
-            $photoUrl = null;
+    foreach ($authors as $index => $author) {
+        $photoUrl = $author['photo_url'] ?? null; // keep old photo if exists
 
-            // If this author is the presenting one, handle photo upload
-            if ((string)$index === (string)$presentingIndex && $request->hasFile("authors.$index.photo")) {
-                $file = $request->file("authors.$index.photo");
-                $path = $file->store('authors/photos', 's3'); // save to S3
-                $photoUrl = Storage::disk('s3')->url($path);
-            }
+        // If this author is the presenting one and has uploaded a photo
+        if ((string)$index === (string)$presentingIndex && $request->hasFile("authors.$index.photo")) {
+            $file = $request->file("authors.$index.photo");
 
-            $processedAuthors[] = [
-                'name'        => trim(($author['first_name'] ?? '') . ' ' . ($author['last_name'] ?? '')),
-                'first_name'  => $author['first_name'] ?? '',
-                'last_name'   => $author['last_name'] ?? '',
-                'email'       => $author['email'] ?? '',
-                'presenting'  => (string)$index === (string)$presentingIndex, // only one true
-                'affiliations'=> $author['affiliations'] ?? [],
-                'biography'   => $author['biography'] ?? '',
-                'photo_url'   => $photoUrl ?? ($author['photo_url'] ?? null) // keep old if exists
-            ];
+            // Save file to S3 with public visibility
+            $path = $file->store('authors/photos', 's3');
+            Storage::disk('s3')->setVisibility($path, 'public');
+
+            // Get public URL
+            $photoUrl = Storage::disk('s3')->url($path);
         }
 
-        return $processedAuthors;
+        $processedAuthors[] = [
+            'name'        => trim(($author['first_name'] ?? '') . ' ' . ($author['last_name'] ?? '')),
+            'first_name'  => $author['first_name'] ?? '',
+            'last_name'   => $author['last_name'] ?? '',
+            'email'       => $author['email'] ?? '',
+            'presenting'  => (string)$index === (string)$presentingIndex, // only one true
+            'affiliations'=> $author['affiliations'] ?? [],
+            'biography'   => $author['biography'] ?? '',
+            'photo_url'   => $photoUrl
+        ];
     }
+
+    return $processedAuthors;
+}
+
 
 
     
