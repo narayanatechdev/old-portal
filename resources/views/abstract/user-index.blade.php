@@ -423,178 +423,75 @@
                     </div>
                 </div>
                 
-                <div class="form-section">
-                    <h2>Authors Information</h2>
-                    
-                    <div class="note">
-                        <p>You MUST enter the names of ALL authors here - including yourself if you are an author - in the order in which you wish them to appear in the printed text. Names omitted here will NOT be printed in the author index or the final program.</p>
-                        <p>Please enter names in the format: First/Given Name - John, Last/Family Name - Smith</p>
-                        <p>Please include the email addresses for each author (do not use one email address for all authors). This will allow us to identify if authors are also co-authors on other pieces of work at the conference.</p>
+                <div class="container mt-4">
+                <h4 class="mb-4">Authors</h4>
+
+                <div id="authors-container">
+                @php
+                $oldAuthors = old('authors', [['first_name' => '', 'last_name' => '', 'email' => '', 'affiliations' => [''], 'biography' => '']]);
+                @endphp
+
+                @foreach ($oldAuthors as $index => $author)
+                <div class="author-container border rounded p-3 mb-4" id="author-{{ $index }}">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5>Author {{ $index + 1 }}</h5>
+                    @if ($index > 0)
+                        <button type="button" class="btn btn-danger btn-sm" onclick="removeAuthor({{ $index }})">Remove</button>
+                    @endif
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-4">
+                        <label>First Name</label>
+                        <input type="text" name="authors[{{ $index }}][first_name]" value="{{ $author['first_name'] }}" class="form-control" required>
                     </div>
-                    
-                    <div id="authors-container">
-                        @if (old('authors') && count(old('authors')) > 0)
-                            @foreach (old('authors') as $key => $author)
-                                <div class="author-container" id="author-{{ $key + 1 }}">
-                                    <div class="author-header">
-                                        <h3>Author {{ $key + 1 }}</h3>
-                                        @if ($key > 0)
-                                            <button type="button" class="btn btn-secondary" onclick="removeAuthor({{ $key + 1 }})">Remove</button>
-                                        @endif
-                                    </div>
-                                    
-                                    <div class="author-fields">
-                                        <div class="form-group">
-                                            <label for="authors[{{ $key }}][first_name]" class="required">First Name</label>
-                                            <input type="text" id="authors[{{ $key }}][first_name]" name="authors[{{ $key }}][first_name]" required value="{{ $author['first_name'] ?? '' }}" class="@error('authors.'.$key.'.first_name') is-invalid @enderror">
-                                            @error('authors.'.$key.'.first_name')
-                                                <div class="invalid-feedback">{{ $message }}</div>
-                                            @enderror
-                                        </div>
-                                        
-                                        <div class="form-group">
-                                            <label for="authors[{{ $key }}][last_name]" class="required">Last Name</label>
-                                            <input type="text" id="authors[{{ $key }}][last_name]" name="authors[{{ $key }}][last_name]" required value="{{ $author['last_name'] ?? '' }}" class="@error('authors.'.$key.'.last_name') is-invalid @enderror">
-                                            @error('authors.'.$key.'.last_name')
-                                                <div class="invalid-feedback">{{ $message }}</div>
-                                            @enderror
-                                        </div>
-                                        
-                                        <div class="form-group">
-                                            <label for="authors[{{ $key }}][email]" class="required">Email</label>
-                                            <input type="email" id="authors[{{ $key }}][email]" name="authors[{{ $key }}][email]" required value="{{ $author['email'] ?? '' }}" class="@error('authors.'.$key.'.email') is-invalid @enderror">
-                                            @error('authors.'.$key.'.email')
-                                                <div class="invalid-feedback">{{ $message }}</div>
-                                            @enderror
-                                        </div>
-                                        
-                                        <!-- <div class="form-group">
-                                            <label for="authors[{{ $key }}][presenting]">Presenting Author</label>
-                                            <div class="checkbox-container">
-                                                <input type="radio" id="authors[{{ $key }}][presenting]" name="authors[{{ $key }}][presenting]" {{ isset($author['presenting']) ? 'checked' : '' }}>
-                                                <label for="authors[{{ $key }}][presenting]">This author will present at the conference</label>
-                                            </div>
-                                        </div> -->
-                                        <div class="form-group">
-                                        <label for="authors[{{ $key }}][presenting]">Presenting Author</label>
-                                        <div class="checkbox-container">
-                                            <input type="radio" 
-                                                id="authors_presenting_{{ $key }}" 
-                                                name="presenting_author" 
-                                                value="{{ $key }}" 
-                                                {{ isset($author['presenting']) && $author['presenting'] ? 'checked' : '' }}>
-                                            <label for="authors_presenting_{{ $key }}">This author will present at the conference</label>
-                                        </div>
-                                    </div>
-                                    </div>
-                                    
-                                    
+                    <div class="col-md-4">
+                        <label>Last Name</label>
+                        <input type="text" name="authors[{{ $index }}][last_name]" value="{{ $author['last_name'] }}" class="form-control" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label>Email</label>
+                        <input type="email" name="authors[{{ $index }}][email]" value="{{ $author['email'] }}" class="form-control" required>
+                    </div>
+                </div>
 
-                                 
-                                    <div class="form-group presenting-photo" id="photo-container-{{ $key }}" 
-                                        style="{{ isset($author['presenting']) && $author['presenting'] ? '' : 'display:none;' }}">
-                                        <label for="authors[{{ $key }}][photo]">Upload Photo (Optional)</label>
-                                        <input type="file" id="authors[{{ $key }}][photo]" name="authors[{{ $key }}][photo]" accept="image/*">
-                                        
-                                        @if(!empty($author['photo_url']))
-                                            <p>Existing: <a href="{{ $author['photo_url'] }}" target="_blank">View Photo</a></p>
-                                        @endif
-                                    </div>
+                <div class="mb-3">
+                    <label>Presenting Author</label><br>
+                    <input type="radio" name="presenting_author" value="{{ $index }}" {{ old('presenting_author') == $index ? 'checked' : '' }}>
+                    <span class="ms-2">Mark as Presenting Author</span>
+                </div>
 
-                                  
-                                    
-                                    @if (isset($author['affiliations']) && count($author['affiliations']) > 1)
-                                        @foreach (array_slice($author['affiliations'], 1) as $affKey => $affiliation)
-                                            <div class="form-group">
-                                                <label for="authors[{{ $key }}][affiliations][{{ $affKey + 1 }}]">Affiliation {{ $affKey + 2 }}</label>
-                                                <div class="affiliation-row">
-                                                    <input type="text" id="authors[{{ $key }}][affiliations][{{ $affKey + 1 }}]" name="authors[{{ $key }}][affiliations][{{ $affKey + 1 }}]" placeholder="Institution/Organization, Department, City, Country" value="{{ $affiliation }}">
-                                                    <button type="button" class="btn btn-secondary" onclick="this.parentElement.parentElement.remove()">Remove</button>
-                                                </div>
-                                            </div>
-                                        @endforeach
-                                    @endif
-                                    
-                                    <button type="button" class="btn btn-add" onclick="addAffiliation({{ $key + 1 }})">+ Add Another Affiliation</button>
-                                    
-                                    <!-- Biography Field -->
-                                    <div class="form-group">
-                                        <label for="authors[{{ $key }}][biography]" class="required">Biography</label>
-                                        <textarea id="authors[{{ $key }}][biography]" name="authors[{{ $key }}][biography]" required placeholder="Enter author biography (100-400 words)" class="@error('authors.'.$key.'.biography') is-invalid @enderror" oninput="updateWordCount(event, {{ $key }})">{{ $author['biography'] ?? '' }}</textarea>
-                                        <!-- <span class="word-count">{{ old('authors.'.$key.'.biography') ? str_word_count(old('authors.'.$key.'.biography')) : '0' }}/400 (min 100 words)</span> -->
-                                        <span id="word-count-{{ $key }}" class="word-count">{{ old('authors.'.$key.'.biography') ? str_word_count(old('authors.'.$key.'.biography')) : '0' }}/400 (min 100 words)</span>
-                                        <p class="biography-note">For presenting authors, this biography will be used in conference materials. Please write in third person.</p>
-                                        @error('authors.'.$key.'.biography')
-                                            <div class="invalid-feedback">{{ $message }}</div>
-                                        @enderror
-                                    </div>
-                                </div>
-                            @endforeach
-                        @else
-                            <div class="author-container" id="author-1">
-                                <div class="author-header">
-                                    <h3>Author 1</h3>
-                                </div>
-                                
-                                <div class="author-fields">
-                                    <div class="form-group">
-                                        <label for="authors[0][first_name]" class="required">First Name</label>
-                                        <input type="text" id="authors[0][first_name]" name="authors[0][first_name]" required class="@error('authors.0.first_name') is-invalid @enderror">
-                                        @error('authors.0.first_name')
-                                            <div class="invalid-feedback">{{ $message }}</div>
-                                        @enderror
-                                    </div>
-                                    
-                                    <div class="form-group">
-                                        <label for="authors[0][last_name]" class="required">Last Name</label>
-                                        <input type="text" id="authors[0][last_name]" name="authors[0][last_name]" required class="@error('authors.0.last_name') is-invalid @enderror">
-                                        @error('authors.0.last_name')
-                                            <div class="invalid-feedback">{{ $message }}</div>
-                                        @enderror
-                                    </div>
-                                    
-                                    <div class="form-group">
-                                        <label for="authors[0][email]" class="required">Email</label>
-                                        <input type="email" id="authors[0][email]" name="authors[0][email]" required class="@error('authors.0.email') is-invalid @enderror">
-                                        @error('authors.0.email')
-                                            <div class="invalid-feedback">{{ $message }}</div>
-                                        @enderror
-                                    </div>
-                                    
-                                    <div class="form-group">
-                                        <label for="authors[0][presenting]">Presenting Author</label>
-                                        <div class="checkbox-container">
-                                            <input type="checkbox" id="authors[0][presenting]" name="authors[0][presenting]">
-                                            <label for="authors[0][presenting]">This author will present at the conference</label>
-                                        </div>
-                                    </div>
-                                </div>
-                                
-                                <div class="form-group">
-                                    <label for="authors[0][affiliations][0]" class="required">Affiliation 1</label>
-                                    <input type="text" id="authors[0][affiliations][0]" name="authors[0][affiliations][0]" required placeholder="Institution/Organization, Department, City, Country" class="@error('authors.0.affiliations.0') is-invalid @enderror">
-                                    @error('authors.0.affiliations.0')
-                                        <div class="invalid-feedback">{{ $message }}</div>
-                                    @enderror
-                                </div>
-                                
-                                <button type="button" class="btn btn-add" onclick="addAffiliation(1)">+ Add Another Affiliation</button>
-                                
-                                <!-- Biography Field -->
-                                <div class="form-group">
-                                    <label for="authors[0][biography]" class="required">Biography</label>
-                                    <textarea id="authors[0][biography]" name="authors[0][biography]" required placeholder="Enter author biography (100-400 words)" class="@error('authors.0.biography') is-invalid @enderror" oninput="updateWordCount(event,0)"></textarea>
-                                     <span id="word-count-0" class="word-count">{{ old('authors.0.biography') ? str_word_count(old('authors.0.biography')) : '0' }}/400 (min 100 words)</span>
-                                    <p class="biography-note">For presenting authors, this biography will be used in conference materials. Please write in third person.</p>
-                                    @error('authors.0.biography')
-                                        <div class="invalid-feedback">{{ $message }}</div>
-                                    @enderror
-                                </div>
+          
+                <div class="mb-3">
+                    <label>Upload Image</label>
+                    <input type="file" name="authors[{{ $index }}][photo]" class="form-control" accept="image/*">
+                </div>
+
+                <div class="affiliations-section mb-3">
+                    <label>Affiliations</label>
+                    <div id="affiliations-{{ $index }}">
+                        @foreach ($author['affiliations'] as $affIndex => $affiliation)
+                            <div class="input-group mb-2">
+                                <input type="text" name="authors[{{ $index }}][affiliations][]" value="{{ $affiliation }}" class="form-control" required>
+                                @if ($affIndex > 0)
+                                    <button type="button" class="btn btn-danger" onclick="this.parentNode.remove()">Remove</button>
+                                @endif
                             </div>
-                        @endif
+                        @endforeach
                     </div>
-                    
-                    <button type="button" class="btn btn-add" onclick="addAuthor()" style="margin-top: 20px;">+ Add Another Author</button>
+                    <button type="button" class="btn btn-primary btn-sm" onclick="addAffiliation({{ $index }})">Add Affiliation</button>
+                </div>
+
+                <div class="mb-3">
+                    <label>Biography (100–400 words)</label>
+                    <textarea name="authors[{{ $index }}][biography]" class="form-control biography-text" rows="4" oninput="updateWordCount(event, {{ $index }})">{{ $author['biography'] }}</textarea>
+                    <small id="bio-count-{{ $index }}">Word count: 0</small>
+                </div>
+                </div>
+                @endforeach
+                </div>
+
+                    <button type="button" id="add-author-btn" class="btn btn-success">Add Author</button>
                 </div>
                 
                 <div class="form-section">
@@ -654,8 +551,95 @@
             </form>
         </div>
     </div>
-    
+
     <script>
+        let authorIndex = {{ count($oldAuthors) - 1 }};
+
+        // ✅ Add new author dynamically (with image field included)
+        function addAuthor() {
+            authorIndex++;
+            const container = document.getElementById('authors-container');
+
+            const authorHTML = `
+            <div class="author-container border rounded p-3 mb-4" id="author-${authorIndex}">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5>Author ${authorIndex + 1}</h5>
+                    <button type="button" class="btn btn-danger btn-sm" onclick="removeAuthor(${authorIndex})">Remove</button>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-4">
+                        <label>First Name</label>
+                        <input type="text" name="authors[${authorIndex}][first_name]" class="form-control" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label>Last Name</label>
+                        <input type="text" name="authors[${authorIndex}][last_name]" class="form-control" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label>Email</label>
+                        <input type="email" name="authors[${authorIndex}][email]" class="form-control" required>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label>Presenting Author</label><br>
+                    <input type="radio" name="presenting_author" value="${authorIndex}">
+                    <span class="ms-2">Mark as Presenting Author</span>
+                </div>
+
+                <div class="mb-3">
+                    <label>Upload Image</label>
+                    <input type="file" name="authors[${authorIndex}][photo]" class="form-control" accept="image/*">
+                </div>
+
+                <div class="affiliations-section mb-3">
+                    <label>Affiliations</label>
+                    <div id="affiliations-${authorIndex}">
+                        <div class="input-group mb-2">
+                            <input type="text" name="authors[${authorIndex}][affiliations][]" class="form-control" required>
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-primary btn-sm" onclick="addAffiliation(${authorIndex})">Add Affiliation</button>
+                </div>
+
+                <div class="mb-3">
+                    <label>Biography (100–400 words)</label>
+                    <textarea name="authors[${authorIndex}][biography]" class="form-control biography-text" rows="4" oninput="updateWordCount(event, ${authorIndex})"></textarea>
+                    <small id="bio-count-${authorIndex}">Word count: 0</small>
+                </div>
+            </div>`;
+
+            container.insertAdjacentHTML('beforeend', authorHTML);
+        }
+
+        // Remove author
+        function removeAuthor(index) {
+            const element = document.getElementById(`author-${index}`);
+            if (element) element.remove();
+        }
+
+        // Add affiliation
+        function addAffiliation(index) {
+            const affContainer = document.getElementById(`affiliations-${index}`);
+            const affHTML = `
+                <div class="input-group mb-2">
+                    <input type="text" name="authors[${index}][affiliations][]" class="form-control" required>
+                    <button type="button" class="btn btn-danger" onclick="this.parentNode.remove()">Remove</button>
+                </div>`;
+            affContainer.insertAdjacentHTML('beforeend', affHTML);
+        }
+
+        // Update biography word count
+        function updateWordCount(event, index) {
+            const words = event.target.value.trim().split(/\s+/).filter(w => w.length > 0);
+            document.getElementById(`bio-count-${index}`).textContent = `Word count: ${words.length}`;
+        }
+
+        // Add author button
+        document.getElementById('add-author-btn').addEventListener('click', addAuthor);
+   
+
 
             function fetchTopics() {
         var eventId = $('#event_id').val();
@@ -761,112 +745,6 @@
         function getWordCount(text) {
             return text.trim().split(/\s+/).filter(Boolean).length;
         }
-
-
-        // Function to add another author
-        function addAuthor() {
-            const authorsContainer = document.getElementById('authors-container');
-            const authorCount = authorsContainer.children.length + 1;
-            
-            const authorDiv = document.createElement('div');
-            authorDiv.className = 'author-container';
-            authorDiv.id = `author-${authorCount}`;
-            
-            authorDiv.innerHTML = `
-                <div class="author-header">
-                    <h3>Author ${authorCount}</h3>
-                    <button type="button" class="btn btn-secondary" onclick="removeAuthor(${authorCount})">Remove</button>
-                </div>
-                
-                <div class="author-fields">
-                    <div class="form-group">
-                        <label for="authors[${authorCount-1}][first_name]" class="required">First Name</label>
-                        <input type="text" id="authors[${authorCount-1}][first_name]" name="authors[${authorCount-1}][first_name]" required>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="authors[${authorCount-1}][last_name]" class="required">Last Name</label>
-                        <input type="text" id="authors[${authorCount-1}][last_name]" name="authors[${authorCount-1}][last_name]" required>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="authors[${authorCount-1}][email]" class="required">Email</label>
-                        <input type="email" id="authors[${authorCount-1}][email]" name="authors[${authorCount-1}][email]" required>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="authors[${authorCount-1}][presenting]">Presenting Author</label>
-                        <div class="checkbox-container">
-                            <input type="checkbox" id="authors[${authorCount-1}][presenting]" name="authors[${authorCount-1}][presenting]">
-                            <label for="authors[${authorCount-1}][presenting]">This author will present at the conference</label>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="form-group">
-                    <label for="authors[${authorCount-1}][affiliations][0]" class="required">Affiliation 1</label>
-                    <input type="text" id="authors[${authorCount-1}][affiliations][0]" name="authors[${authorCount-1}][affiliations][0]" required placeholder="Institution/Organization, Department, City, Country">
-                </div>
-                
-                <button type="button" class="btn btn-add" onclick="addAffiliation(${authorCount})">+ Add Another Affiliation</button>
-                
-                <div class="form-group">
-                    <label for="authors[${authorCount-1}][biography]" class="required">Biography</label>
-                    <textarea id="authors[${authorCount-1}][biography]" name="authors[${authorCount-1}][biography]" required placeholder="Enter author biography (100-400 words)" oninput="updateWordCount(event, ${authorCount-1})"></textarea>
-                    <span id="word-count-${authorCount-1}" class="word-count">0/400 (min 100 words)</span>
-                    <p class="biography-note">For presenting authors, this biography will be used in conference materials. Please write in third person.</p>
-                </div>
-            `;
-            
-            authorsContainer.appendChild(authorDiv);
-        }
-        
-        // Function to remove an author
-        function removeAuthor(authorId) {
-            const authorDiv = document.getElementById(`author-${authorId}`);
-            authorDiv.remove();
-            
-            // Renumber remaining authors
-            const authorsContainer = document.getElementById('authors-container');
-            const authorDivs = authorsContainer.getElementsByClassName('author-container');
-            
-            for (let i = 0; i < authorDivs.length; i++) {
-                const currentId = i + 1;
-                authorDivs[i].id = `author-${currentId}`;
-                
-                const header = authorDivs[i].getElementsByTagName('h3')[0];
-                header.textContent = `Author ${currentId}`;
-                
-                if (currentId > 1) {
-                    const removeButton = authorDivs[i].querySelector('.btn-secondary');
-                    removeButton.setAttribute('onclick', `removeAuthor(${currentId})`);
-                }
-            }
-        }
-        
-        // Function to add another affiliation
-        function addAffiliation(authorId) {
-            const authorDiv = document.getElementById(`author-${authorId}`);
-            
-            // Get current affiliation count by counting inputs for this author
-            const existingAffiliations = authorDiv.querySelectorAll(`input[name^="authors[${authorId - 1}][affiliations]"]`);
-            const newIndex = existingAffiliations.length;
-
-            const formGroup = document.createElement('div');
-            formGroup.className = 'form-group';
-
-            formGroup.innerHTML = `
-                <label for="authors[${authorId - 1}][affiliations][${newIndex}]">Affiliation ${newIndex + 1}</label>
-                <div class="affiliation-row">
-                    <input type="text" id="authors[${authorId - 1}][affiliations][${newIndex}]" name="authors[${authorId - 1}][affiliations][${newIndex}]" placeholder="Institution/Organization, Department, City, Country">
-                    <button type="button" class="btn btn-secondary" onclick="this.parentElement.parentElement.remove()">Remove</button>
-                </div>
-            `;
-
-            const addButton = authorDiv.querySelector('.btn-add');
-            authorDiv.insertBefore(formGroup, addButton);
-        }
-
         
         // Update word counts
         document.getElementById('title').addEventListener('input', function() {
