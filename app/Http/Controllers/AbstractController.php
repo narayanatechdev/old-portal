@@ -1044,11 +1044,26 @@ class AbstractController extends Controller
         if ((string)$index === (string)$presentingIndex && $request->hasFile("authors.$index.photo")) {
             $file = $request->file("authors.$index.photo");
 
-            // Upload to S3 public folder
-            $path = Storage::disk('s3')->putFile('authors/photos', $file, 'public');
+            try {
+                // Upload to S3 with public visibility
+                $path = Storage::disk('s3')->putFile('authors/photos', $file, 'public');
 
-            // Get public URL
-            $photoUrl = Storage::disk('s3')->url($path);
+                // Check if $path was returned
+                if (!$path) {
+                    throw new \Exception("S3 upload returned false");
+                }
+
+                // Get public URL
+                $photoUrl = Storage::disk('s3')->url($path);
+            } catch (\Exception $e) {
+                \Log::error("Failed to upload author photo to S3", [
+                    'author_index' => $index,
+                    'file_name' => $file->getClientOriginalName(),
+                    'error' => $e->getMessage(),
+                ]);
+
+                $photoUrl = null; // fallback if upload failed
+            }
         }
 
 
