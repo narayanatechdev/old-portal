@@ -1044,45 +1044,32 @@ class AbstractController extends Controller
         if ((string)$index === (string)$presentingIndex && $request->hasFile("authors.$index.photo")) {
             $file = $request->file("authors.$index.photo");
 
-            try {
-                // Log before upload attempt
-                \Log::info('Attempting to upload author photo', [
+            // Log file details before storing
+            \Log::info('Storing author photo locally', [
+                'author_index' => $index,
+                'file_name' => $file->getClientOriginalName(),
+                'path' => $file->getPathname(),
+                'is_readable' => is_readable($file->getPathname()),
+                'size' => $file->getSize(),
+            ]);
+
+    // Store the file locally in storage/app/public/authors/photos
+            $path = $file->store('authors/photos', 'public');
+
+            if ($path) {
+                $photoUrl = Storage::url($path); // public URL to use in views
+                \Log::info('Author photo stored locally', [
                     'author_index' => $index,
-                    'file_name' => $file->getClientOriginalName(),
-                    'path' => $file->getPathname(),
-                    'is_readable' => is_readable($file->getPathname()),
-                    'size' => $file->getSize(),
-                ]);
-
-                // Upload to S3 with public visibility
-                $path = Storage::disk('s3')->putFile('authors/photos', $file, 'public');
-
-                // Check if $path was returned
-                if (!$path) {
-                    throw new \Exception("S3 upload returned false");
-                }
-
-                // Get public URL
-                $photoUrl = Storage::disk('s3')->url($path);
-
-                \Log::info('S3 upload successful', [
-                    'author_index' => $index,
-                    's3_path' => $path,
+                    'local_path' => $path,
                     'url' => $photoUrl
                 ]);
-
-            } catch (\Throwable $e) { // catch Throwable instead of Exception to catch everything
-                \Log::error('Failed to upload author photo to S3', [
+            } else {
+                \Log::error('Failed to store author photo locally', [
                     'author_index' => $index,
                     'file_name' => $file->getClientOriginalName(),
-                    'path' => $file->getPathname(),
-                    'error' => $e->getMessage(),
-                    'trace' => $e->getTraceAsString(),
                 ]);
-
-                $photoUrl = null; // fallback if upload failed
+                $photoUrl = null;
             }
-
         }
 
 
