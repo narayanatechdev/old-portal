@@ -553,94 +553,94 @@
     </div>
 
     <script>
-        let authorIndex = {{ count($oldAuthors) - 1 }};
 
-        // ✅ Add new author dynamically (with image field included)
-        function addAuthor() {
-            authorIndex++;
-            const container = document.getElementById('authors-container');
+        document.addEventListener('DOMContentLoaded', function() {
+            let authorIndex = {{ count($oldAuthors) - 1 }};
 
-            const authorHTML = `
-            <div class="author-container border rounded p-3 mb-4" id="author-${authorIndex}">
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h5>Author ${authorIndex + 1}</h5>
-                    <button type="button" class="btn btn-danger btn-sm" onclick="removeAuthor(${authorIndex})">Remove</button>
-                </div>
-
-                <div class="row mb-3">
-                    <div class="col-md-4">
-                        <label>First Name</label>
-                        <input type="text" name="authors[${authorIndex}][first_name]" class="form-control" required>
-                    </div>
-                    <div class="col-md-4">
-                        <label>Last Name</label>
-                        <input type="text" name="authors[${authorIndex}][last_name]" class="form-control" required>
-                    </div>
-                    <div class="col-md-4">
-                        <label>Email</label>
-                        <input type="email" name="authors[${authorIndex}][email]" class="form-control" required>
-                    </div>
-                </div>
-
-                <div class="mb-3">
-                    <label>Presenting Author</label><br>
-                    <input type="radio" name="presenting_author" value="${authorIndex}">
-                    <span class="ms-2">Mark as Presenting Author</span>
-                </div>
-
-                <div class="mb-3">
-                    <label>Upload Image</label>
-                    <input type="file" name="authors[${authorIndex}][photo]" class="form-control" accept="image/*">
-                </div>
-
-                <div class="affiliations-section mb-3">
-                    <label>Affiliations</label>
-                    <div id="affiliations-${authorIndex}">
-                        <div class="input-group mb-2">
-                            <input type="text" name="authors[${authorIndex}][affiliations][]" class="form-control" required>
+            // ✅ Add new author dynamically (with image field included)
+            function addAuthor() {
+                authorIndex++;
+                const container = document.getElementById('authors-container');
+                const authorHTML = `
+                    <div class="author-container border rounded p-3 mb-4" id="author-${authorIndex}">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5>Author ${authorIndex + 1}</h5>
+                            <button type="button" class="btn btn-danger btn-sm" onclick="removeAuthor(${authorIndex})">Remove</button>
                         </div>
-                    </div>
-                    <button type="button" class="btn btn-primary btn-sm" onclick="addAffiliation(${authorIndex})">Add Affiliation</button>
-                </div>
 
-                <div class="mb-3">
-                    <label>Biography (100–400 words)</label>
-                    <textarea name="authors[${authorIndex}][biography]" class="form-control biography-text" rows="4" oninput="updateWordCount(event, ${authorIndex})"></textarea>
-                    <small id="bio-count-${authorIndex}">Word count: 0</small>
-                </div>
-            </div>`;
+                        <div class="row mb-3">
+                            <div class="col-md-4">
+                                <label>First Name</label>
+                                <input type="text" name="authors[${authorIndex}][first_name]" class="form-control" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label>Last Name</label>
+                                <input type="text" name="authors[${authorIndex}][last_name]" class="form-control" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label>Email</label>
+                                <input type="email" name="authors[${authorIndex}][email]" class="form-control" required>
+                            </div>
+                        </div>
 
-            container.insertAdjacentHTML('beforeend', authorHTML);
-        }
+                        <div class="mb-3">
+                            <label>Presenting Author</label><br>
+                            <input type="radio" name="presenting_author" value="${authorIndex}">
+                            <span class="ms-2">Mark as Presenting Author</span>
+                        </div>
 
-        // Remove author
-        function removeAuthor(index) {
-            const element = document.getElementById(`author-${index}`);
-            if (element) element.remove();
-        }
+                        <div class="mb-3">
+                            <label>Upload Image</label>
+                            <input type="file" name="authors[${authorIndex}][photo]" class="form-control" accept="image/*">
+                        </div>
 
-        // Add affiliation
-        function addAffiliation(index) {
-            const affContainer = document.getElementById(`affiliations-${index}`);
-            const affHTML = `
-                <div class="input-group mb-2">
-                    <input type="text" name="authors[${index}][affiliations][]" class="form-control" required>
-                    <button type="button" class="btn btn-danger" onclick="this.parentNode.remove()">Remove</button>
-                </div>`;
-            affContainer.insertAdjacentHTML('beforeend', affHTML);
-        }
+                        <div class="affiliations-section mb-3">
+                            <label>Affiliations</label>
+                            <div id="affiliations-${authorIndex}">
+                                <div class="input-group mb-2">
+                                    <input type="text" name="authors[${authorIndex}][affiliations][]" class="form-control" required>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-primary btn-sm" onclick="addAffiliation(${authorIndex})">Add Affiliation</button>
+                        </div>
 
-        // Update biography word count
-        function updateWordCount(event, index) {
-            const words = event.target.value.trim().split(/\s+/).filter(w => w.length > 0);
-            document.getElementById(`bio-count-${index}`).textContent = `Word count: ${words.length}`;
-        }
+                        <div class="mb-3">
+                            <label>Biography (100–400 words)</label>
+                            <textarea name="authors[${authorIndex}][biography]" class="form-control biography-text" rows="4" oninput="updateWordCount(event, ${authorIndex})"></textarea>
+                            <small id="bio-count-${authorIndex}">Word count: 0</small>
+                        </div>
+                    </div>`;
 
-        // Add author button
-        document.getElementById('add-author-btn').addEventListener('click', addAuthor);
-   
+                container.insertAdjacentHTML('beforeend', authorHTML);
+            }
 
+            // Remove author
+            window.removeAuthor = function(index) {
+                const element = document.getElementById(`author-${index}`);
+                if (element) element.remove();
+            }
 
+            // Add affiliation
+            window.addAffiliation = function(index) {
+                const affContainer = document.getElementById(`affiliations-${index}`);
+                const affHTML = `
+                    <div class="input-group mb-2">
+                        <input type="text" name="authors[${index}][affiliations][]" class="form-control" required>
+                        <button type="button" class="btn btn-danger" onclick="this.parentNode.remove()">Remove</button>
+                    </div>`;
+                affContainer.insertAdjacentHTML('beforeend', affHTML);
+            }
+
+            // Update biography word count
+            window.updateWordCount = function(event, index) {
+                const words = event.target.value.trim().split(/\s+/).filter(w => w.length > 0);
+                document.getElementById(`bio-count-${index}`).textContent = `Word count: ${words.length}`;
+            }
+
+            // ✅ Attach event listener safely
+            document.getElementById('add-author-btn').addEventListener('click', addAuthor);
+        });
+       
             function fetchTopics() {
         var eventId = $('#event_id').val();
         if (eventId) {
