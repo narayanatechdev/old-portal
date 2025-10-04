@@ -1040,7 +1040,7 @@ class AbstractController extends Controller
 
     foreach ($authors as $index => $author) {
         // Keep old relative path if exists (not URL)
-        $photoPath = $author['photo_path'] ?? null;
+        $photoPath = $author['photo_url'] ?? null;
 
         // If this author is the presenting one and has uploaded a photo
         if ((string)$index === (string)$presentingIndex && $request->hasFile("authors.$index.photo")) {
@@ -1081,9 +1081,8 @@ class AbstractController extends Controller
             'email'        => $author['email'] ?? '',
             'presenting'   => (string)$index === (string)$presentingIndex, // only one true
             'affiliations' => $author['affiliations'] ?? [],
-            'biography'    => $author['biography'] ?? '',
-            'photo_path'   => $photoPath,           // relative path for template usage
-            'photo_url'    => $photoPath ? Storage::url($photoPath) : null, // public URL for front-end
+            'biography'    => $author['biography'] ?? '',     // relative path for template usage
+            'photo_url'    => $photoPath
         ];
     }
 
