@@ -1167,10 +1167,10 @@ class AbstractController extends Controller
                 $presenting = (!empty($author['presenting']) && $author['presenting'] === true) ? '*' : '';
 
                  // If presenting and has photo, store the local path
-                if (!empty($author['presenting']) && $author['presenting'] === true && !empty($author['photo'])) {
+                if (!empty($author['presenting']) && $author['presenting'] === true && !empty($author['photo_url'])) {
                     // For local storage, $author['photo'] is already the storage path
                     // Convert to public URL if needed
-                    $presentingPhoto = Storage::url($author['photo']);
+                    $presentingPhoto = Storage::url($author['photo_url']);
                 }
 
                 // Build author string
