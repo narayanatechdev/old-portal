@@ -1151,6 +1151,7 @@ class AbstractController extends Controller
         $authorsList = [];
         $affiliationsList = [];
         $presentingPhoto = null;
+        $biography="";
 
         if (!empty($authorsData['authors']) && is_array($authorsData['authors'])) {
             foreach ($authorsData['authors'] as $index => $author) {
@@ -1173,6 +1174,7 @@ class AbstractController extends Controller
                     // For local storage, $author['photo'] is already the storage path
                     // Convert to public URL if needed
                     $presentingPhoto = Storage::url($author['photo_url']);
+                    $biography=$author['biography'];
                 }
 
                 // Build author string
@@ -1192,13 +1194,15 @@ class AbstractController extends Controller
         // Author string
         $authorsString = empty($authorsList) ? '' : implode(', ', $authorsList);
         $templateProcessor->setValue('author', $authorsString);
+        $templateProcessor->setValue('biography',$biography);
 
         // Affiliations string
         $affiliationsString = implode("\n", $affiliationsList);
         $templateProcessor->setValue('affiliation', $affiliationsString);
 
         // Abstract
-        $templateProcessor->setValue('abstract', $submission->abstract);
+        //$templateProcessor->setValue('abstract', $submission->abstract);
+        $templateProcessor->setValue('abstract', nl2br(htmlspecialchars($submission->abstract)));
 
         // Keywords
         $keywordsData = json_decode($submission->keywords, true);
