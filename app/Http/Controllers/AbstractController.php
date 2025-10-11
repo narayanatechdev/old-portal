@@ -809,7 +809,7 @@ class AbstractController extends Controller
 
             $authors = $this->processAuthorsData($validated['authors'],$request);
             foreach ($authors as $author) {
-                if (!empty($author['email'])) {
+                if (!empty($author['email']) && $author['email']!=1) {
                         Mail::to($author['email'])->send(new AuthorSubmissionMail(
                             $user,
                             $author,
