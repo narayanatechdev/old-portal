@@ -1201,8 +1201,8 @@ class AbstractController extends Controller
         $templateProcessor->setValue('affiliation', $affiliationsString);
 
         // Abstract
-        //$templateProcessor->setValue('abstract', $submission->abstract);
-        $templateProcessor->setValue('abstract', nl2br(htmlspecialchars($submission->abstract)));
+        $templateProcessor->setValue('abstract', $submission->abstract);
+        //$templateProcessor->setValue('abstract', nl2br(htmlspecialchars($submission->abstract)));
 
         // Keywords
         $keywordsData = json_decode($submission->keywords, true);
