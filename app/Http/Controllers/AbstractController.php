@@ -1298,7 +1298,7 @@ class AbstractController extends Controller
     } 
 
 
-    public function editAbstract($id)
+     public function userAbstractEdit($id)
 {
     $submission = AbstractSubmission::findOrFail($id);
 
@@ -1312,13 +1312,16 @@ class AbstractController extends Controller
     // Decode keywords if needed
     $oldKeywords = json_decode($submission->keywords, true)['keywords'] ?? [];
 
+    $researchFields = ResearchField::where('subject_area_id', $submission->subject_area_id)->get();
+
     return view('abstract.edit', compact(
         'submission',
         'subjectAreas',
         'events',
         'modes',
         'oldAuthors',
-        'oldKeywords'
+        'oldKeywords',
+        'researchFields'
     ));
 }
 
