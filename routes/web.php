@@ -213,7 +213,7 @@ Route::get('/user-abstract', [AbstractController::class, 'userAbstract'])->middl
 Route::post('/user-abstract-store', [AbstractController::class, 'userAbstractStore'])->middleware(['auth', 'verified'])->name('user.abstract.store');
 
 
-Route::get('abstract/edit/{id}', [AbstractController::class, 'userAbstractEdit'])->name('abstract.edit');
+Route::get('/abstract/edit/{id}', [AbstractController::class, 'userAbstractEdit'])->name('abstract.edit');
 
 Route::post('/abstract/{id}/update', [AbstractController::class, 'userAbstractUpdate'])->name('abstract.update');
 
