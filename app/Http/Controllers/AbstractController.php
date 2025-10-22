@@ -1314,7 +1314,7 @@ class AbstractController extends Controller
 
     $researchFields = ResearchField::where('subject_area_id', $submission->subject_area_id)->get();
 
-    return view('abstract.edit', compact(
+    return view('abstract.user-edit', compact(
         'submission',
         'subjectAreas',
         'events',
