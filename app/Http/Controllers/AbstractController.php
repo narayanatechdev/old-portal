@@ -1298,23 +1298,30 @@ class AbstractController extends Controller
     } 
 
 
-    public function userAbstractEdit($id)
-    {
-        $submission = AbstractSubmission::where('id', $id)
-            ->where('user_id', Auth::id())
-            ->firstOrFail();
+    public function editAbstract($id)
+{
+    $submission = AbstractSubmission::findOrFail($id);
 
-        $subjectAreas = SubjectArea::all();
-        $events = Event::where('status', 1)->orderBy('sequence', 'asc')->get();
-        $modes = Mode::where('status', 'active')->orderBy('sequence', 'asc')->get();
-        $researchFields = ResearchField::where('subject_area_id', $submission->subject_area_id)->get();
+    $subjectAreas = SubjectArea::all();
+    $events = Event::where('status', 1)->orderBy('sequence', 'asc')->get();
+    $modes = Mode::where('status', 'active')->orderBy('sequence', 'asc')->get();
 
-        // decode stored JSON for easy use in blade
-        $submission->decoded_authors = json_decode($submission->authors, true)['authors'] ?? [];
-        $submission->keywords_array = json_decode($submission->keywords, true)['keywords'] ?? [];
+    // Decode authors JSON safely
+    $oldAuthors = json_decode($submission->authors, true)['authors'] ?? [];
 
-        return view('abstract.user-edit', compact('submission','subjectAreas','events','modes','researchFields'));
-    }
+    // Decode keywords if needed
+    $oldKeywords = json_decode($submission->keywords, true)['keywords'] ?? [];
+
+    return view('abstract.edit', compact(
+        'submission',
+        'subjectAreas',
+        'events',
+        'modes',
+        'oldAuthors',
+        'oldKeywords'
+    ));
+}
+
 
     // Update submission
     public function userAbstractUpdate(Request $request, $id)
