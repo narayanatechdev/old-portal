@@ -474,7 +474,8 @@
     <script>
 
         document.addEventListener('DOMContentLoaded', function() {
-            let authorIndex = {{ count($oldAuthors) - 1 }};
+             let authorIndex = {{ is_array($oldAuthors) ? max(count($oldAuthors) - 1, 0) : 0 }};
+            //let authorIndex = {{ count($oldAuthors) - 1 }};
 
             // ✅ Add new author dynamically (with image field included)
             function addAuthor() {
