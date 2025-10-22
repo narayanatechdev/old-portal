@@ -212,6 +212,9 @@
                                                     <span class="sr-only">Toggle Dropdown</span>
                                                 </button>
                                                 <div class="dropdown-menu" role="menu">
+                                                     <a class="dropdown-item" href="{{ route('abstract.edit', $abstract->id) }}">Edit Submission
+                                                     </a>
+                                                    <div class="dropdown-divider"></div>
                                                     @if ($abstract->abstract_file)
                                                     <a class="dropdown-item"
                                                         href="{{ route('download.file', ['type' => 'abstract', 'id' => $abstract->id]) }}">Download

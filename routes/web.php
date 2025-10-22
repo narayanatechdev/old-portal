@@ -212,6 +212,9 @@ Route::get('/user-abstracts-index', [AbstractController::class,'userAbstractInde
 Route::get('/user-abstract', [AbstractController::class, 'userAbstract'])->middleware(['auth', 'verified'])->name('user.abstract.submission');
 Route::post('/user-abstract-store', [AbstractController::class, 'userAbstractStore'])->middleware(['auth', 'verified'])->name('user.abstract.store');
 
+Route::get('/abstract/{id}/edit', [AbstractController::class, 'userAbstractEdit'])->name('abstract.edit');
+Route::post('/abstract/{id}/update', [AbstractController::class, 'userAbstractUpdate'])->name('abstract.update');
+
 Route::get('/congress-registration', [RegistrationController::class, 'congressRagistration'])->middleware(['auth', 'verified'])->name('user.congress.index');
 Route::post('/congress-registration-store', [RegistrationController::class, 'congressRegistrationStore'])->middleware(['auth', 'verified'])->name('user.congress.store');
 Route::get('/research-fields/{subjectAreaId}', [AbstractController::class, 'getResearchFields']);

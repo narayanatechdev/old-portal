@@ -1297,4 +1297,157 @@ class AbstractController extends Controller
         return redirect()->back()->with('success', 'Submission revoked successfully.');
     } 
 
+
+    public function userAbstractEdit($id)
+    {
+        $submission = AbstractSubmission::where('id', $id)
+            ->where('user_id', Auth::id())
+            ->firstOrFail();
+
+        $subjectAreas = SubjectArea::all();
+        $events = Event::where('status', 1)->orderBy('sequence', 'asc')->get();
+        $modes = Mode::where('status', 'active')->orderBy('sequence', 'asc')->get();
+        $researchFields = ResearchField::where('subject_area_id', $submission->subject_area_id)->get();
+
+        // decode stored JSON for easy use in blade
+        $submission->decoded_authors = json_decode($submission->authors, true)['authors'] ?? [];
+        $submission->keywords_array = json_decode($submission->keywords, true)['keywords'] ?? [];
+
+        return view('abstract.user-edit', compact('submission','subjectAreas','events','modes','researchFields'));
+    }
+
+    // Update submission
+    public function userAbstractUpdate(Request $request, $id)
+    {
+        $submission = AbstractSubmission::where('id', $id)
+            ->where('user_id', Auth::id())
+            ->firstOrFail();
+
+        $validated = $request->validate([
+            'event_id' => 'required',
+            'topic_congress_id' => 'required',
+            'theme_id' => 'required',
+            'mode_id' => 'required',
+            'abstract_title' => 'required|string|max:50',
+            'abstract' => [
+                'required',
+                'string',
+                function ($attribute, $value, $fail) {
+                    $value = preg_replace('/[\r\n]+/', ' ', trim($value));
+                    $value = preg_replace('/\s+/', ' ', $value);
+                    $words = preg_split('/\s+/', $value);
+                    $wordCount = count($words);
+                    if ($wordCount > 500) {
+                        $fail('The ' . $attribute . ' field must not be greater than 500 words. Currently, there are ' . $wordCount . ' words.');
+                    }
+                },
+            ],
+            'keywords' => 'nullable|array',
+            'abstract_file' => 'nullable|file|image|max:10240',
+            'authors' => 'required|array|min:1',
+            'authors.*.first_name' => 'required|string',
+            'authors.*.last_name' => 'required|string',
+            'authors.*.email' => 'required|email',
+            'authors.*.presenting' => 'nullable',
+            'authors.*.affiliations' => 'required|array|min:1',
+            'authors.*.affiliations.*' => 'required|string',
+            'authors.*.biography' => 'required|string',
+            'author_approval' => 'required|accepted',
+            'copyright' => 'required|accepted',
+            'author_attend' => 'required|accepted',
+            'data_protection' => 'nullable'
+        ]);
+
+        // File upload: if new file provided, delete old and store new
+        if ($request->hasFile('abstract_file')) {
+            if ($submission->abstract_file && Storage::disk('public')->exists($submission->abstract_file)) {
+                Storage::disk('public')->delete($submission->abstract_file);
+            }
+            $abstractFile = $request->file('abstract_file')->store('abstracts', 'public');
+        } else {
+            $abstractFile = $submission->abstract_file;
+        }
+
+        // Process authors array and handle optional author photos
+        $processedAuthors = $this->processAuthorsData($validated['authors'], $request);
+
+        // Update the submission (keep the same registernumber)
+        $submission->update([
+            'event_id' => $request->event_id,
+            'subject_area_id' => $request->subject_area_id ?? $submission->subject_area_id,
+            'research_field_id' => $request->research_field_id ?? $submission->research_field_id,
+            'mode_id' => $request->mode_id,
+            'abstract_title' => $request->abstract_title,
+            'abstract' => $request->abstract,
+            'keywords' => json_encode(['keywords' => $validated['keywords'] ?? []]),
+            'authors' => json_encode(['authors' => $processedAuthors]),
+            'abstract_file' => $abstractFile,
+            // Reset status to pending review (we chose to reset after edit)
+            'status_id' => 1,
+            'copyright' => $request->copyright,
+            'author_attend' => $request->author_attend,
+            'data_protection' => $request->data_protection
+        ]);
+
+        // Sync research directions if the relationship exists and directions supplied
+        $directions = $request->input('directions', []);
+        if (method_exists($submission, 'researchDirections')) {
+            $submission->researchDirections()->sync($directions);
+        }
+
+        // Resend emails to submitting user + all authors
+        $user = Auth::user();
+        $events = Event::where('id', $request->event_id)->first();
+        $eventname = $events->name ?? '';
+        $subject = "Updated Abstract Submission - " . $eventname;
+        $bccEmails = [env('MAIL_BCC', 'iaamsweden20@gmail.com')];
+        $fromEmail = env('MAIL_FROM_EMAIL', 'support@iaamonline.org');
+        $fromName = env('MAIL_FROM_NAME', 'IAAM Delegates Portal');
+        $registerurl = $events->url ?? '';
+        $paper_title = $request->abstract_title;
+        $registernumber = $submission->registernumber;
+        $emailBannerUrl = isset($events->emailbannerurl) ? "https://register.iaamonline.org/storage/" . $events->emailbannerurl : null;
+        $footername = 'Program Manager';
+        $footerlink = $events->url ?? '';
+
+        // Send updated submission mail to submitting user
+        Mail::to($user->email)->send(new AbstractSubmissionMail(
+            $user,
+            $subject,
+            $bccEmails,
+            $fromEmail,
+            $fromName,
+            $registerurl,
+            $emailBannerUrl,
+            $eventname,
+            $paper_title,
+            $registernumber,
+            $footername,
+            $footerlink
+        ));
+
+        // Send email to each author
+        foreach ($processedAuthors as $author) {
+            if (!empty($author['email']) && filter_var($author['email'], FILTER_VALIDATE_EMAIL)) {
+                Mail::to($author['email'])->send(new AuthorSubmissionMail(
+                    $user,
+                    $author,
+                    $subject,
+                    $bccEmails,
+                    $fromEmail,
+                    $fromName,
+                    $registerurl,
+                    $emailBannerUrl,
+                    $eventname,
+                    $paper_title,
+                    $registernumber,
+                    $footername,
+                    $footerlink
+                ));
+            }
+        }
+
+        return redirect()->route('abstract.manage')->with('success', 'Abstract updated and confirmation emails sent.');
+    }
+
 }
