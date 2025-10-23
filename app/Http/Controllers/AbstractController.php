@@ -1305,6 +1305,7 @@ class AbstractController extends Controller
     $subjectAreas = SubjectArea::all();
     $events = Event::where('status', 1)->orderBy('sequence', 'asc')->get();
     $modes = Mode::where('status', 'active')->orderBy('sequence', 'asc')->get();
+    $topics = TopicCongress::where('event_id', $submission->event_id)->where('status', 1)->get();
 
     // Decode authors JSON safely
     $oldAuthors = json_decode($submission->authors, true)['authors'] ?? [];
@@ -1321,7 +1322,8 @@ class AbstractController extends Controller
         'modes',
         'oldAuthors',
         'oldKeywords',
-        'researchFields'
+        'researchFields',
+        'topics'
     ));
 }
 
