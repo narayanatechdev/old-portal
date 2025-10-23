@@ -372,7 +372,7 @@
                 <div class="container mt-4">
                     <h4>Authors</h4>
                     <div id="authors-container">
-                        @php $authors = old('authors', $submission->decoded_authors) @endphp
+                        @php $authors = old('authors', $oldAuthors); @endphp
                         @foreach($authors as $index => $author)
                             <div class="author-container border rounded p-3 mb-4" id="author-{{ $index }}">
                                 <div class="d-flex justify-content-between align-items-center mb-3">
