@@ -419,21 +419,41 @@
                 </div>
 
                 {{-- Graphical abstract --}}
+
                 <div class="form-section">
                     <h2>Graphical Abstract</h2>
-
-                    <div class="form-group">
-                        <label>Current File</label>
-                        @if($submission->abstract_file)
-                            <div><a target="_blank" href="{{ asset('storage/'.$submission->abstract_file) }}">View current graphical abstract</a></div>
-                        @else
-                            <div class="text-muted">No file uploaded</div>
-                        @endif
-
-                        <label>Replace File (optional)</label>
-                        <input type="file" name="abstract_file" accept="image/*" class="form-control">
+                    
+                    <div class="note">
+                        <p>Upload a graphical abstract to visually represent your research. This is optional.</p>
                     </div>
+                    
+                    <div class="form-group">
+                        <label for="abstract_file">Graphical Abstract Image</label>
+                        <input type="file" id="abstract_file" name="abstract_file" accept="image/*" class="form-control">
+                        <small class="text-muted">Accepted formats: JPG, PNG, TIFF. Maximum file size: 10 MB.</small>
+                        @error('abstract_file')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                    </div>
+                    
+                    <div class="note">
+                        <p>Tips for creating an effective graphical abstract:</p>
+                        <ul>
+                            <li>Clearly illustrate the key findings of your research</li>
+                            <li>Use high-resolution images</li>
+                            <li>Include concise text and visual elements</li>
+                            <li>Ensure all text is legible</li>
+                        </ul>
+                    </div>
+                    <label>Current File</label>
+                    @if($submission->abstract_file)
+                        <div><a target="_blank" href="{{ asset('storage/'.$submission->abstract_file) }}">View current graphical abstract</a></div>
+                    @else
+                        <div class="text-muted">No file uploaded</div>
+                    @endif
                 </div>
+                
+          
 
                 {{-- Authors (pre-populated) --}}
                 <div class="container mt-4">
