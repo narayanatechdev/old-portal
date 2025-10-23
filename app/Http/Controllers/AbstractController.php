@@ -1388,6 +1388,8 @@ class AbstractController extends Controller
             'event_id' => $request->event_id,
             'subject_area_id' => $request->subject_area_id ?? $submission->subject_area_id,
             'research_field_id' => $request->research_field_id ?? $submission->research_field_id,
+            'topic_congress_id' => $request->topic_congress_id ?? $submission->topic_congress_id,
+            'theme_id'=>$request->theme_id ?? $submission->theme_id,
             'mode_id' => $request->mode_id,
             'abstract_title' => $request->abstract_title,
             'abstract' => $request->abstract,
