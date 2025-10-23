@@ -285,16 +285,18 @@
                 <div class="form-section">
                     <h2>Congress Information</h2>
 
-                    <div class="form-group">
-                        <label class="required">Congress Name</label>
-                        <select name="event_id" id="event_id" class="form-control" required onchange="fetchTopics()">
-                            <option value="">Select Congress</option>
-                            @foreach($events as $event)
-                                <option value="{{ $event->id }}" {{ old('event_id', $submission->event_id) == $event->id ? 'selected' : '' }}>
-                                    {{ $event->name }}
-                                </option>
-                            @endforeach
-                        </select>
+                     <div class="form-group">
+                        <label for="congress" class="required">Congress Name</label>
+                        <div class="select-wrapper">
+                            <select class="form-control" id="event_id" name="event_id" required onchange="fetchTopics()">
+                                <option value="">Select Congress</option>
+                                @foreach($events as $event)
+                                    <option value="{{ $event->id }}" {{ old('event_id', $submission->event_id) == $event->id ? 'selected' : '' }}>
+                                        {{ $event->name }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
                     </div>
 
                     <div class="row mb-3">
