@@ -375,13 +375,47 @@
                         <textarea name="abstract" rows="10" class="form-control" required>{{ old('abstract', $submission->abstract) }}</textarea>
                     </div> -->
 
-                    <div class="form-group">
-                        <label>Keywords (max 5)</label>
-                        @php $keywords = old('keywords', $submission->keywords_array ?? []) @endphp
-                        @for($i=0;$i<5;$i++)
-                            <input type="text" name="keywords[]" value="{{ $keywords[$i] ?? '' }}" class="form-control mb-2">
-                        @endfor
-                    </div>
+                @php
+                    // Get old() or DB JSON
+                    $raw = old('keywords', $submission->keywords);
+
+                    // If string from DB, decode
+                    if (is_string($raw)) {
+                        $decoded = json_decode($raw, true); // ['keywords'=>[...] ]
+                        $keywords = $decoded['keywords'] ?? [];
+                    } else {
+                        // old() brings an array already
+                        $keywords = $raw;
+                    }
+                @endphp
+
+                <div class="form-group">
+                    <label for="keywords">Keywords (max 5)</label>
+
+                    <input type="text" id="keyword1" name="keywords[0]" placeholder="Keyword 1"
+                        class="form-control mb-2"
+                        value="{{ $keywords[0] ?? '' }}">
+
+                    <input type="text" id="keyword2" name="keywords[1]" placeholder="Keyword 2"
+                        class="form-control mb-2"
+                        value="{{ $keywords[1] ?? '' }}">
+
+                    <input type="text" id="keyword3" name="keywords[2]" placeholder="Keyword 3"
+                        class="form-control mb-2"
+                        value="{{ $keywords[2] ?? '' }}">
+
+                    <input type="text" id="keyword4" name="keywords[3]" placeholder="Keyword 4"
+                        class="form-control mb-2"
+                        value="{{ $keywords[3] ?? '' }}">
+
+                    <input type="text" id="keyword5" name="keywords[4]" placeholder="Keyword 5"
+                        class="form-control mb-2"
+                        value="{{ $keywords[4] ?? '' }}">
+
+                    @error('keywords')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
+                </div>
                 </div>
 
                 {{-- Graphical abstract --}}
