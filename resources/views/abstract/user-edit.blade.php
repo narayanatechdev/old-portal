@@ -528,26 +528,52 @@
                 {{-- Agreements --}}
                 <div class="form-section">
                     <h2>Agreements & Confirmations</h2>
-
+                    
                     <div class="form-group">
+                        <label for="author_approval" class="required">Author Approval</label>
                         <div class="checkbox-container">
-                            <input type="checkbox" id="author_approval" name="author_approval" value="1" {{ old('author_approval', $submission->author_approval) ? 'checked' : '' }} required>
-                            <label for="author_approval">I confirm that this submission has been approved by all authors...</label>
+                            <input type="checkbox" id="author_approval" name="author_approval" required {{ old('author_approval') ? 'checked' : '' }} class="@error('author_approval') is-invalid @enderror" value="1">
+                            <label for="author_approval">I confirm that this submission has been approved by all authors. I have informed my co-authors that I am submitting their email address to IAAM and that IAAM may contact them to invite them to register for this event.</label>
+                        </div>
+                        @error('author_approval')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="copyright" class="required">Copyright</label>
+                        <div class="checkbox-container">
+                            <input type="checkbox" id="copyright" name="copyright" required {{ old('copyright') ? 'checked' : '' }} class="@error('copyright') is-invalid @enderror" value="1">
+                            <label for="copyright">I confirm that I have copyright permission to use any images included within this submission, including the abstract and any subsequent paper, poster or presentation.</label>
+                        </div>
+                        @error('copyright')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="author_attend" class="required">Author Attendance</label>
+                        <div class="checkbox-container">
+                            <input type="checkbox" id="author_attend" name="author_attend" required {{ old('author_attend') ? 'checked' : '' }} class="@error('author_attend') is-invalid @enderror" value="1">
+                            <label for="author_attend">I confirm that at least one author will register in full to attend and present the paper at the Conference.</label>
+                        </div>
+                        @error('author_attend')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="data_protection">Data Protection</label>
+                        <div class="checkbox-container">
+                            <input type="checkbox" id="data_protection" name="data_protection" {{ old('data_protection') ? 'checked' : '' }} value="1">
+                            <label for="data_protection">IAAM may send you updates, offers and other information about relevant products, services and events. If you do not wish to receive such messages, please tick this box.</label>
                         </div>
                     </div>
-
-                    <div class="form-group">
-                        <div class="checkbox-container">
-                            <input type="checkbox" id="copyright" name="copyright" value="1" {{ old('copyright', $submission->copyright) ? 'checked' : '' }} required>
-                            <label for="copyright">I confirm that I have copyright permission...</label>
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <div class="checkbox-container">
-                            <input type="checkbox" id="author_attend" name="author_attend" value="1" {{ old('author_attend', $submission->author_attend) ? 'checked' : '' }} required>
-                            <label for="author_attend">I confirm that at least one author will register...</label>
-                        </div>
+                    
+                    <div class="note">
+                        <h4>Acknowledgement</h4>
+                        <p>After you click 'Submit' you will receive an acknowledgement email with a reference number for the submission. Please note this email may sometimes get filtered to the spam/junk folder or be blocked entirely by your organization's firewall.</p>
+                        <p>Automated acknowledgement emails will be sent for both incomplete as well as complete submissions. Please read the acknowledgement email carefully to check if any mandatory questions have been left unanswered. If this is the case, please log back into the submissions form and complete all mandatory fields.</p>
                     </div>
                 </div>
 
