@@ -363,7 +363,7 @@
                             <button type="button" title="Subscript">X₂</button>
                             <button type="button" title="Superscript">X²</button>
                         </div>
-                        <textarea id="abstract" name="abstract" required placeholder="Enter your abstract here..." class="@error('abstract') is-invalid @enderror">{{ old('abstract') }}</textarea>
+                        <textarea id="abstract" name="abstract" required placeholder="Enter your abstract here..." class="@error('abstract') is-invalid @enderror">{{ old('abstract',$submission->abstract) }}</textarea>
                         <span class="word-count">{{ old('abstract') ? str_word_count(old('abstract')) : '0' }}/300</span>
                         @error('abstract')
                             <div class="invalid-feedback">{{ $message }}</div>
