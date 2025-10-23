@@ -313,6 +313,7 @@
                                  <option value="{{ $sub->id }}" {{ $sub->id == $selectedtopics ? 'selected' : '' }}>
                                  {{ $sub->title }}
                                 </option>
+                                @endforeach
                             </select>
                         </div>
                         <div class="col-md-6">
