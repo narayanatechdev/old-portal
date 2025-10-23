@@ -301,48 +301,79 @@
 
                     <div class="row mb-3">
                         <div class="col-md-6">
-                            <label>Congress Topic</label>
-                            <select name="topic_congress_id" id="topic_id" class="form-control" required onchange="fetchThemes()">
-                                <option value="">Select Topic</option>
-                                {{-- You can pre-populate if you store topic id; otherwise fetch via AJAX on load --}}
+                            <label for="session" class="form-label">Congress Topic</label>
+                            <select class="form-control" id="topic_id" name="topic_congress_id"
+                                onchange="fetchThemes()" required>
+                                <option value="0">Please Select Here</option>
                             </select>
                         </div>
                         <div class="col-md-6">
-                            <label>Congress Session</label>
-                            <select name="theme_id" id="theme_id" class="form-control" required>
-                                <option value="">Select Session</option>
+                            <label for="session" class="form-label">Congress Session</label>
+                            <select class="form-control" id="theme_id" name="theme_id" required>
+                                <option value="0">Please Select</option>
                             </select>
                         </div>
                     </div>
 
                     <div class="form-group">
-                        <label class="required">Mode of Presentation</label>
-                        <select name="mode_id" class="form-control" required>
-                            <option value="">Select Mode</option>
-                            @foreach($modes as $mode)
-                                <option value="{{ $mode->id }}" {{ old('mode_id', $submission->mode_id) == $mode->id ? 'selected' : '' }}>
-                                    {{ $mode->title }}
-                                </option>
-                            @endforeach
-                        </select>
+                        <label for="presentation_mode" class="required">Mode of Presentation</label>
+                        <div class="select-wrapper">
+                            <select class="form-control" id="mode_id" name="mode_id" required class="@error('mode_id') is-invalid @enderror">
+                                    <option value="">Please Select</option>
+                                    @foreach($modes as $mode)
+                                        <option value="{{ $mode->id }}" {{ old('mode_id', $submission->mode_id) == $mode->id ? 'selected' : '' }}>
+                                        {{ $mode->title }}
+                                        </option>
+                                    @endforeach
+                             </select>
+                        </div>
+                        @error('mode_id')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
                     </div>
                 </div>
 
                 {{-- Abstract Information --}}
                 <div class="form-section">
                     <h2>Abstract Information</h2>
-
+                    
                     <div class="form-group">
-                        <label class="required">Title</label>
-                        <input type="text" name="abstract_title" maxlength="50"
-                               value="{{ old('abstract_title', $submission->abstract_title) }}"
-                               class="form-control" required>
+                        <label for="title" class="required">Title</label>
+                        <input type="text" id="title" name="abstract_title" required maxlength="50" placeholder="Enter the full title of your abstract. Capitalize only the first letter of the first word." value="{{ old('abstract_title',$submission->abstract_title) }}" class="@error('title') is-invalid @enderror">
+                        <span class="word-count">{{ old('abstract_title') ? strlen(old('abstract_title')) : '0' }}/50</span>
+                        @error('abstract_title')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
                     </div>
 
                     <div class="form-group">
+                        <label for="abstract" class="required">Abstract</label>
+                        <div class="note">
+                            <p>Please enter your abstract (min 300 words max 500 words). Do not include the following in this field:</p>
+                            <ul>
+                                <li>Keywords</li>
+                                <li>Authors & Affiliations</li>
+                                <li>The heading "Abstract"</li>
+                            </ul>
+                        </div>
+                        <div class="toolbar">
+                            <button type="button" title="Bold"><strong>B</strong></button>
+                            <button type="button" title="Italic"><em>I</em></button>
+                            <button type="button" title="Underline"><u>U</u></button>
+                            <button type="button" title="Subscript">X₂</button>
+                            <button type="button" title="Superscript">X²</button>
+                        </div>
+                        <textarea id="abstract" name="abstract" required placeholder="Enter your abstract here..." class="@error('abstract') is-invalid @enderror">{{ old('abstract') }}</textarea>
+                        <span class="word-count">{{ old('abstract') ? str_word_count(old('abstract')) : '0' }}/300</span>
+                        @error('abstract')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                    </div>
+                    
+                    <!-- <div class="form-group">
                         <label class="required">Abstract</label>
                         <textarea name="abstract" rows="10" class="form-control" required>{{ old('abstract', $submission->abstract) }}</textarea>
-                    </div>
+                    </div> -->
 
                     <div class="form-group">
                         <label>Keywords (max 5)</label>
