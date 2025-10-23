@@ -322,7 +322,7 @@
                                 <option value="0">Please Select</option>
                                 @foreach($themes as $themval)
                                  <option value="{{ $themval->id }}" {{ $themval->id == $selectedthemes ? 'selected' : '' }}>
-                                 {{ $selectedthemes->title }}
+                                 {{ $themval->title }}
                                 </option>
                                 @endforeach
                             </select>
