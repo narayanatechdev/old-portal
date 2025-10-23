@@ -1458,7 +1458,11 @@ class AbstractController extends Controller
                 ));
             }
         }
-        return redirect()->route('user-abstracts-index')->with('success', 'Abstract updated and confirmation emails sent.');
+         return redirect()->route('abstract.thankyou', [
+                'registernumber' => $request->registernumber,
+                'event_id' => $request->event_id,
+            ])->with('success', 'Abstract updated successfully');
+        //return redirect()->route('user-abstracts-index')->with('success', 'Abstract updated and confirmation emails sent.');
 
         //return redirect()->route('abstract.manage')->with('success', 'Abstract updated and confirmation emails sent.');
     }
