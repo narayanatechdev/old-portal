@@ -462,7 +462,7 @@
                     <label>Current File</label>
                     @if ($submission->abstract_file)
                     <a class="dropdown-item"
-                        href="{{ route('download.file', ['type' => 'abstract', 'id' => $abstract->id]) }}">Download
+                        href="{{ route('download.file', ['type' => 'abstract', 'id' => $submission->id]) }}">Download
                         Graphical Abstract</a>
                     @else
                     <a class="dropdown-item disabled">No Graphical Abstract File</a>
