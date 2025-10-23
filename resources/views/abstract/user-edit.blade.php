@@ -456,7 +456,7 @@
           
 
                 {{-- Authors (pre-populated) --}}
-                <div class="container mt-4">
+                <div>
                     <h4>Authors</h4>
                     <div id="authors-container">
                         @php $authors = old('authors', $oldAuthors); @endphp
