@@ -460,10 +460,12 @@
                         </ul>
                     </div>
                     <label>Current File</label>
-                    @if($submission->abstract_file)
-                        <div><a target="_blank" href="{{ asset('storage/'.$submission->abstract_file) }}">View current graphical abstract</a></div>
+                    @if ($submission->abstract_file)
+                    <a class="dropdown-item"
+                        href="{{ route('download.file', ['type' => 'abstract', 'id' => $abstract->id]) }}">Download
+                        Graphical Abstract</a>
                     @else
-                        <div class="text-muted">No file uploaded</div>
+                    <a class="dropdown-item disabled">No Graphical Abstract File</a>
                     @endif
                 </div>
                 
