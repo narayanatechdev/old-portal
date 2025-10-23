@@ -1314,6 +1314,7 @@ class AbstractController extends Controller
     $oldKeywords = json_decode($submission->keywords, true)['keywords'] ?? [];
 
     $researchFields = ResearchField::where('subject_area_id', $submission->subject_area_id)->get();
+    $themes = Theme::where('topic_congress_id', $request->topic_congress_id)->where('status', 1)->get();
 
     return view('abstract.user-edit', compact(
         'submission',
@@ -1323,7 +1324,8 @@ class AbstractController extends Controller
         'oldAuthors',
         'oldKeywords',
         'researchFields',
-        'topics'
+        'topics',
+        'themes'
     ));
 }
 

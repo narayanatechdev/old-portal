@@ -301,7 +301,7 @@
 
                     @php
                         $selectedtopics= $submission->topic_congress_id;
-                       
+                        $selectedthemes= $submission->theme_id;
                     @endphp
                     <div class="row mb-3">
                         <div class="col-md-6">
@@ -320,6 +320,11 @@
                             <label for="session" class="form-label">Congress Session</label>
                             <select class="form-control" id="theme_id" name="theme_id" required>
                                 <option value="0">Please Select</option>
+                                @foreach($themes as $themval)
+                                 <option value="{{ $themval->id }}" {{ $themval->id == $selectedthemes ? 'selected' : '' }}>
+                                 {{ $selectedthemes->title }}
+                                </option>
+                                @endforeach
                             </select>
                         </div>
                     </div>
