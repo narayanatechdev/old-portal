@@ -592,7 +592,7 @@
                 </div>
 
                 <div class="form-group text-center mt-4">
-                    <button type="submit" class="btn btn-submit">Save Changes & Resend Emails</button>
+                    <button type="submit" class="btn btn-submit">Save Changes</button>
                 </div>
             </form>
         </div>
