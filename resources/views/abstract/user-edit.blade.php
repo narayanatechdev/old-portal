@@ -299,12 +299,20 @@
                         </div>
                     </div>
 
+                    @php
+                        $selectedtopics= $submission->topic_congress_id;
+                       
+                    @endphp
                     <div class="row mb-3">
                         <div class="col-md-6">
                             <label for="session" class="form-label">Congress Topic</label>
                             <select class="form-control" id="topic_id" name="topic_congress_id"
                                 onchange="fetchThemes()" required>
                                 <option value="0">Please Select Here</option>
+                                @foreach($topics as $sub)
+                                 <option value="{{ $sub->id }}" {{ $sub->id == $selectedtopics ? 'selected' : '' }}>
+                                 {{ $sub->title }}
+                                </option>
                             </select>
                         </div>
                         <div class="col-md-6">
