@@ -981,14 +981,15 @@
         });
     });
 
-CKEDITOR.ClassicEditor.create(document.querySelector('#abstract_title'), {
-    toolbar: [
-        'undo', 'redo',
-        'bold','italic','underline',
-        'superscript','subscript',
-        'bulletedList','numberedList',
-        'link'
-    ]
-}).catch(error => console.error(error));
+    CKEDITOR.ClassicEditor.create(document.querySelector('#abstract_title'), {
+        toolbar: [
+            'undo', 'redo',
+            'bold','italic','underline',
+            'superscript','subscript',
+            'bulletedList','numberedList',
+            'link'
+        ]
+    }).catch(error => console.error(error));
+
 </script>         
 @endsection
