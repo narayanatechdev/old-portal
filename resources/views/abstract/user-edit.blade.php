@@ -1,7 +1,7 @@
 @extends('layouts.afterlogin')
 
 @section('content')
-<script src="https://cdn.ckeditor.com/4.21.0/standard/ckeditor.js"></script>
+<script src="https://cdn.ckeditor.com/4.25.1/standard/ckeditor.js"></script>
     <title>Edit Abstract Submission</title>
 
      <style>
