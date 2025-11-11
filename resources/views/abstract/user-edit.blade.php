@@ -2,8 +2,7 @@
 
 @section('content')
 <!-- CDN (recommended for quick upgrade) -->
-<script src="https://cdn.ckeditor.com/4.22.1/standard/ckeditor.js"></script>
-
+<script src="https://cdn.ckeditor.com/ckeditor5/41.2.0/classic/ckeditor.js"></script>
 
     <title>Edit Abstract Submission</title>
 
@@ -981,18 +980,15 @@
         });
     });
 
-CKEDITOR.replace('abstract_title', {
+ClassicEditor.create(document.querySelector('#abstract_title'), {
     toolbar: [
-        { name: 'clipboard', items: ['Undo','Redo'] },
-        { name: 'basicstyles', items: ['Bold','Italic','Underline','Strike','Superscript','Subscript'] },
-        { name: 'paragraph', items: ['NumberedList','BulletedList','-','Outdent','Indent'] },
-        { name: 'insert', items: ['Link','Unlink'] },
-        { name: 'styles', items: ['Format'] },
-        { name: 'tools', items: ['Maximize'] }
-    ],
-    removePlugins: 'elementspath',
-    resize_enabled: false,
-    height: 120
-});
+        'undo', 'redo',
+        'bold','italic','underline',
+        'superscript','subscript',
+        'bulletedList','numberedList',
+        'link'
+    ]
+}).catch(error => console.error(error));
+
 </script>          
 @endsection
