@@ -1,6 +1,7 @@
 @extends('layouts.afterlogin')
 
 @section('content')
+<script src="https://cdn.ckeditor.com/4.21.0/standard/ckeditor.js"></script>
     <title>Edit Abstract Submission</title>
 
      <style>
@@ -353,7 +354,11 @@
                     
                     <div class="form-group">
                         <label for="title" class="required">Title</label>
-                        <input type="text" id="title" name="abstract_title" required maxlength="120" placeholder="Enter the full title of your abstract. Capitalize only the first letter of the first word." value="{{ old('abstract_title',$submission->abstract_title) }}" class="@error('title') is-invalid @enderror">
+                        <!-- <input type="text" id="title" name="abstract_title" required maxlength="120" placeholder="Enter the full title of your abstract. Capitalize only the first letter of the first word." value="{{ old('abstract_title',$submission->abstract_title) }}" class="@error('title') is-invalid @enderror"> -->
+                        <textarea id="title" name="abstract_title" required maxlength="120" 
+    placeholder="Enter the full title of your abstract. Capitalize only the first letter of the first word."
+    class="@error('abstract_title') is-invalid @enderror">{{ old('abstract_title',$submission->abstract_title) }}</textarea>
+
                         <span class="word-count">{{ old('abstract_title') ? strlen(old('abstract_title')) : '0' }}/120</span>
                         @error('abstract_title')
                             <div class="invalid-feedback">{{ $message }}</div>
@@ -972,6 +977,18 @@
             if (photoDiv) photoDiv.style.display = '';
         });
     });
-                                 
-    </script>
+
+CKEDITOR.replace('abstract_title', {
+    toolbar: [
+        { name: 'basicstyles', items: ['Bold', 'Italic', 'Underline', 'Superscript', 'Subscript'] },
+        { name: 'paragraph', items: ['NumberedList', 'BulletedList'] },
+        { name: 'links', items: ['Link', 'Unlink'] },
+        { name: 'clipboard', items: ['Undo', 'Redo'] },
+        { name: 'editing', items: ['Scayt'] }
+    ],
+    removePlugins: 'elementspath',
+    resize_enabled: false,
+    height: 120
+});
+</script>          
 @endsection
