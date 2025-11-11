@@ -352,7 +352,13 @@
                     
                     <div class="form-group">
                         <label for="title" class="required">Title</label>
-                        <input type="text" id="title" name="abstract_title" required maxlength="120" placeholder="Enter the full title of your abstract. Capitalize only the first letter of the first word." value="{{ old('abstract_title') }}" class="@error('title') is-invalid @enderror">
+    <!-- <input type="text" id="title" name="abstract_title" required maxlength="120" placeholder="Enter the full title of your abstract. Capitalize only the first letter of the first word." value="{{ old('abstract_title') }}" class="@error('title') is-invalid @enderror"> -->
+
+                        <textarea id="title" name="abstract_title" required maxlength="120" 
+    placeholder="Enter the full title of your abstract. Capitalize only the first letter of the first word."
+    class="@error('abstract_title') is-invalid @enderror">{{ old('abstract_title') }}</textarea>
+
+
                         <span class="word-count">{{ old('abstract_title') ? strlen(old('abstract_title')) : '0' }}/120</span>
                         @error('abstract_title')
                             <div class="invalid-feedback">{{ $message }}</div>
