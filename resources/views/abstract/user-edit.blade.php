@@ -2,7 +2,8 @@
 
 @section('content')
 <!-- CDN (recommended for quick upgrade) -->
-<script src="https://cdn.ckeditor.com/ckeditor5/41.2.0/classic/ckeditor.js"></script>
+<script src="https://cdn.ckeditor.com/ckeditor5/41.2.0/super/ckeditor.js"></script>
+
 
     <title>Edit Abstract Submission</title>
 
@@ -980,7 +981,7 @@
         });
     });
 
-ClassicEditor.create(document.querySelector('#abstract_title'), {
+CKEDITOR.ClassicEditor.create(document.querySelector('#abstract_title'), {
     toolbar: [
         'undo', 'redo',
         'bold','italic','underline',
@@ -989,6 +990,5 @@ ClassicEditor.create(document.querySelector('#abstract_title'), {
         'link'
     ]
 }).catch(error => console.error(error));
-
-</script>          
+</script>         
 @endsection
