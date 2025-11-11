@@ -371,4 +371,5 @@ function confirmRevoke(abstractId) {
         document.getElementById('revoke-form-' + abstractId).submit();
     }
 }
+
 </script>

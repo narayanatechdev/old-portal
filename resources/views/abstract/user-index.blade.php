@@ -1,5 +1,5 @@
 @extends('layouts.afterlogin')
-
+<script src="https://cdn.ckeditor.com/4.22.1/standard/ckeditor.js"></script>
 @section('content')
     <title>IAAM Abstract Submission Form</title>
     <style>
@@ -929,6 +929,20 @@
             if (photoDiv) photoDiv.style.display = '';
         });
     });
-                                 
+     
+      CKEDITOR.replace('abstract_title', {
+        toolbar: [
+            { name: 'clipboard', items: ['Undo','Redo'] },
+            { name: 'basicstyles', items: ['Bold','Italic','Underline','Strike','Superscript','Subscript'] },
+            { name: 'paragraph', items: ['NumberedList','BulletedList','-','Outdent','Indent'] },
+            { name: 'insert', items: ['Link','Unlink'] },
+            { name: 'styles', items: ['Format'] },
+            { name: 'tools', items: ['Maximize'] }
+        ],
+        removePlugins: 'elementspath',
+        resize_enabled: false,
+        height: 120
+    });
+    
     </script>
 @endsection
