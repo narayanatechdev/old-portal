@@ -992,6 +992,19 @@
         resize_enabled: false,
         height: 120
     });
-    
+
+    CKEDITOR.replace('abstract', {
+        toolbar: [
+            { name: 'clipboard', items: ['Undo','Redo'] },
+            { name: 'basicstyles', items: ['Bold','Italic','Underline','Strike','Superscript','Subscript'] },
+            { name: 'paragraph', items: ['NumberedList','BulletedList','-','Outdent','Indent'] },
+            { name: 'insert', items: ['Link','Unlink'] },
+            { name: 'styles', items: ['Format'] },
+            { name: 'tools', items: ['Maximize'] }
+        ],
+        removePlugins: 'elementspath',
+        resize_enabled: false,
+        height: 120
+    });
 </script>          
 @endsection
