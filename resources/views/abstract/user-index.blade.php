@@ -375,13 +375,7 @@
                                 <li>The heading "Abstract"</li>
                             </ul>
                         </div>
-                        <div class="toolbar">
-                            <button type="button" title="Bold"><strong>B</strong></button>
-                            <button type="button" title="Italic"><em>I</em></button>
-                            <button type="button" title="Underline"><u>U</u></button>
-                            <button type="button" title="Subscript">X₂</button>
-                            <button type="button" title="Superscript">X²</button>
-                        </div>
+                       
                         <textarea id="abstract" name="abstract" required placeholder="Enter your abstract here..." class="@error('abstract') is-invalid @enderror">{{ old('abstract') }}</textarea>
                         <span class="word-count">{{ old('abstract') ? str_word_count(old('abstract')) : '0' }}/300</span>
                         @error('abstract')
@@ -931,6 +925,20 @@
     });
      
       CKEDITOR.replace('abstract_title', {
+        toolbar: [
+            { name: 'clipboard', items: ['Undo','Redo'] },
+            { name: 'basicstyles', items: ['Bold','Italic','Underline','Strike','Superscript','Subscript'] },
+            { name: 'paragraph', items: ['NumberedList','BulletedList','-','Outdent','Indent'] },
+            { name: 'insert', items: ['Link','Unlink'] },
+            { name: 'styles', items: ['Format'] },
+            { name: 'tools', items: ['Maximize'] }
+        ],
+        removePlugins: 'elementspath',
+        resize_enabled: false,
+        height: 120
+    });
+
+     CKEDITOR.replace('abstract', {
         toolbar: [
             { name: 'clipboard', items: ['Undo','Redo'] },
             { name: 'basicstyles', items: ['Bold','Italic','Underline','Strike','Superscript','Subscript'] },
