@@ -1174,5 +1174,124 @@ $(document).ready(function() {
     loadFromLocalStorage();
 });
 
+
+// Configuration and Constants
+
+const REGISTRATION_PRICES = {
+    registrationType: {
+        academic: 950,
+        member: 850,
+        student: 750,
+        company: 1100,
+    },
+    cabinType: {
+        shared: {
+            economy: 100,
+            inside: 150,
+            seaside: 250,
+        },
+        single: {
+            economy: 250,
+            inside: 350,
+            seaside: 450,
+            premium: 550,
+            suite: 700,
+        },
+        family: {
+            economy: 250,
+            inside: 350,
+            seaside: 450,
+            premium: 550,
+            suite: 700,
+        },
+    },
+    familyCabinSupplement: 200,
+    cabinAccompanyingSupplement: {
+        1: 250,
+        2: 300,
+        3: 350,
+    },
+    addons: {
+        dinner: 75,
+        helsinkiTour: 50,
+        stockholmTour: 50,
+    },
+    hotel: {
+        beforeEvent: 150,
+        afterEvent: 150,
+    },
+    transfer: {
+        toPort: 40,
+        fromPort: 40,
+    },
+    accompanyingPerson: {
+        registration: 500,
+        dinner: 75,
+        helsinkiTour: 75,
+        stockholmTour: 75,
+    },
+};
+
+const REGISTRATION_TYPE_LABELS = {
+    academic: 'Academic Participant',
+    member: 'IAAM Member',
+    student: 'Student Participant',
+    company: 'Company Participant',
+};
+
+const CABIN_OPTIONS = {
+    shared: [
+        { id: 'economy', name: 'Economy Cabin', perNight: true },
+        { id: 'inside', name: 'Inside Cabin', perNight: true },
+        { id: 'seaside', name: 'Seaside Cabin', perNight: true },
+    ],
+    single: [
+        { id: 'economy', name: 'Economy Cabin', perNight: true },
+        { id: 'inside', name: 'Inside Cabin', perNight: true },
+        { id: 'seaside', name: 'Seaside Cabin', perNight: true },
+        { id: 'premium', name: 'Premium Cabin', perNight: true },
+        { id: 'suite', name: 'Suite', perNight: true },
+    ],
+    family: [
+        { id: 'economy', name: 'Economy Cabin', perNight: true },
+        { id: 'inside', name: 'Inside Cabin', perNight: true },
+        { id: 'seaside', name: 'Seaside Cabin', perNight: true },
+        { id: 'premium', name: 'Premium Cabin', perNight: true },
+        { id: 'suite', name: 'Suite', perNight: true },
+    ],
+};
+
+const NATIONALITIES = [
+    { value: 'sweden', label: 'Sweden' },
+    { value: 'finland', label: 'Finland' },
+    { value: 'norway', label: 'Norway' },
+    { value: 'denmark', label: 'Denmark' },
+    { value: 'germany', label: 'Germany' },
+    { value: 'uk', label: 'United Kingdom' },
+    { value: 'usa', label: 'United States' },
+    { value: 'other', label: 'Other' },
+];
+
+const MEAL_OPTIONS = [
+    { value: 'vegetarian', label: 'Vegetarian' },
+    { value: 'chicken', label: 'Chicken' },
+    { value: 'red-meat', label: 'Red Meat' },
+];
+
+const GENDERS = [
+    { value: 'male', label: 'Male' },
+    { value: 'female', label: 'Female' },
+    { value: 'other', label: 'Other' },
+    { value: 'prefer-not-to-say', label: 'Prefer not to say' },
+];
+
+const STEPS = [
+    { number: 1, title: 'Personal Information' },
+    { number: 2, title: 'Organization' },
+    { number: 3, title: 'Congress Registration' },
+    { number: 4, title: 'Accommodation' },
+    { number: 5, title: 'Review & Payment' },
+];
+
 </script>
 @endsection
