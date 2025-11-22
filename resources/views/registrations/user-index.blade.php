@@ -1,3 +1,4 @@
+
 @extends('layouts.afterlogin')
 
 @section('content')
@@ -7,38 +8,92 @@
     <h4 class="text-center fw-semibold mb-1">IAAM Conference Registration</h4>
     <p class="text-center text-muted mb-4">Complete your registration in 5 simple steps</p>
 
-    <!-- Step Indicators -->
-    <div class="d-flex justify-content-center mb-4" style="gap: 0px;">
+    <!-- Stepper Wrapper -->
+<div class="container mt-5">
+    <div class="stepper d-flex justify-content-between align-items-center">
 
-        <div class="step-wrapper text-center">
-            <div class="step-circle" data-step="1">1</div>
+        <!-- Step 1 -->
+        <div class="step-item active">
+            <div class="step-circle">1</div>
+            <div class="step-label">Personal<br>Information</div>
         </div>
 
         <div class="step-line"></div>
 
-        <div class="step-wrapper text-center">
-            <div class="step-circle" data-step="2">2</div>
+        <!-- Step 2 -->
+        <div class="step-item">
+            <div class="step-circle">2</div>
+            <div class="step-label">Organization</div>
         </div>
 
         <div class="step-line"></div>
 
-        <div class="step-wrapper text-center">
-            <div class="step-circle" data-step="3">3</div>
+        <!-- Step 3 -->
+        <div class="step-item">
+            <div class="step-circle">3</div>
+            <div class="step-label">Congress<br>Registration</div>
         </div>
 
         <div class="step-line"></div>
 
-        <div class="step-wrapper text-center">
-            <div class="step-circle" data-step="4">4</div>
+        <!-- Step 4 -->
+        <div class="step-item">
+            <div class="step-circle">4</div>
+            <div class="step-label">Accommodation</div>
         </div>
 
         <div class="step-line"></div>
 
-        <div class="step-wrapper text-center">
-            <div class="step-circle" data-step="5">5</div>
+        <!-- Step 5 -->
+        <div class="step-item">
+            <div class="step-circle">5</div>
+            <div class="step-label">Review & Payment</div>
         </div>
 
     </div>
+</div>
+
+<style>
+/* Circle Base */
+.step-circle {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    border: 2px solid #c8d4e3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 600;
+    color: #c8d4e3;
+    background-color: transparent;
+}
+
+/* Active Circle */
+.step-item.active .step-circle {
+    background-color: #143f60;
+    color: #fff;
+    border-color: #143f60;
+}
+
+/* Labels */
+.step-label {
+    text-align: center;
+    color: #7a8a9c;
+    font-size: 14px;
+    margin-top: 6px;
+    line-height: 1.2;
+}
+
+/* Line Between Steps */
+.step-line {
+    flex: 1;
+    height: 2px;
+    background-color: #dfe7f1;
+    margin: 0 10px;
+}
+</style>
+
 
     <div class="card shadow-sm" style="border-radius:10px;">
         <div class="card-body p-4">
@@ -198,20 +253,6 @@
 </div>
 
 <style>
-.step-wrapper {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-}
-
-.step-wrapper .step-line {
-    flex: 1;
-    height: 2px;
-    background: #d0d8de;
-    margin: 0 10px;
-}
-
 .step-circle {
     width: 48px;
     height: 48px;
@@ -222,16 +263,13 @@
     justify-content: center;
     align-items: center;
     font-weight: 600;
+    margin: auto;
     font-size: 18px;
-    position: relative;
-    z-index: 5;
 }
-
 .step-circle.active {
     background: #0d4c73;
-    color: white;
+    color: #fff;
 }
-
 </style>
 
 <script>
