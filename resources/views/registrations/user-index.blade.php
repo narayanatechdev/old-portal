@@ -22,6 +22,10 @@
         color: #fff;
         transform: scale(1.08);
     }
+    .step-circle.completed {
+        background: #0d6efd;
+        color: #fff;
+    }
 
     /* Step Line */
     .step-line {
@@ -310,6 +314,11 @@
                         <span class="float-end summary-acctype-txt">—</span>
                     </li>
 
+                    <li class="list-group-item bg-light">
+                        <strong>Total Amount:</strong>
+                        <span class="float-end summary-total-txt fw-semibold">—</span>
+                    </li>
+
                 </ul>
 
             </div>
@@ -324,55 +333,41 @@
 
 
 <!-- ================================
-            STYLES
-================================ -->
-<!-- <style>
-.step-circle {
-    width: 54px;
-    height: 54px;
-    border-radius: 50%;
-    border: 2px solid #c8d4e3;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 20px;
-    font-weight: 600;
-    color: #c8d4e3;
-    margin: auto;
-}
-
-.step-circle.active {
-    background-color: #143f60;
-    color: #fff;
-    border-color: #143f60;
-}
-
-.step-line {
-    width: 60px;
-    height: 2px;
-    background: #dfe7f1;
-    margin: 0 10px;
-}
-</style> -->
-
-
-
-<!-- ================================
             SCRIPT
 ================================ -->
 <script>
 let currentStep = 1;
 
 function showStep(step) {
+    
     document.querySelectorAll('.step').forEach(s => s.classList.add('d-none'));
     document.querySelector(`#step${step}`).classList.remove('d-none');
 
-    document.querySelectorAll('.step-circle').forEach((circle, index) => {
-        circle.classList.toggle('active', (index + 1) === step);
+    let circles = document.querySelectorAll('.step-circle');
+    let lines = document.querySelectorAll('.step-line');
+
+    circles.forEach((circle, index) => {
+        let s = index + 1;
+        if (s < step) {
+            circle.classList.add('completed');
+            circle.classList.remove('active');
+        } else if (s === step) {
+            circle.classList.add('active');
+            circle.classList.remove('completed');
+        } else {
+            circle.classList.remove('active', 'completed');
+        }
     });
 
-    // show summary only step 3 & 4
-    if (step === 3 || step === 4 || step === 5) {
+    lines.forEach((line, index) => {
+        if (index < step - 1) {
+            line.classList.add('active');
+        } else {
+            line.classList.remove('active');
+        }
+    });
+
+    if (step >= 3) {
         document.getElementById('summaryCard').classList.remove('d-none');
     } else {
         document.getElementById('summaryCard').classList.add('d-none');
@@ -383,19 +378,32 @@ function showStep(step) {
 
 
 function updateSummary() {
-    document.querySelector('.summary-event-txt').innerText = document.querySelector('.summary-event').value || '—';
+    document.querySelector('.summary-event-txt').innerText =
+        document.querySelector('.summary-event').value || '—';
 
     const fn = document.querySelector('.summary-first').value;
     const ln = document.querySelector('.summary-last').value;
     document.querySelector('.summary-name-txt').innerText = fn + " " + ln;
 
-    document.querySelector('.summary-gender-txt').innerText = document.querySelector('.summary-gender').value;
-    document.querySelector('.summary-org-txt').innerText = document.querySelector('.summary-org').value;
-    document.querySelector('.summary-regtype-txt').innerText = document.querySelector('.summary-regtype').value;
-    document.querySelector('.summary-price-txt').innerText = document.querySelector('.summary-price').value;
-    document.querySelector('.summary-acctype-txt').innerText = document.querySelector('.summary-acctype').value;
-}
+    document.querySelector('.summary-gender-txt').innerText =
+        document.querySelector('.summary-gender').value;
 
+    document.querySelector('.summary-org-txt').innerText =
+        document.querySelector('.summary-org').value;
+
+    document.querySelector('.summary-regtype-txt').innerText =
+        document.querySelector('.summary-regtype').value;
+
+    let price = parseFloat(document.querySelector('.summary-price').value) || 0;
+    document.querySelector('.summary-price-txt').innerText = price;
+
+    let accPrice = parseFloat(document.querySelector('.summary-accprice').value) || 0;
+    document.querySelector('.summary-acctype-txt').innerText =
+        document.querySelector('.summary-acctype').value;
+
+    let total = price + accPrice;
+    document.querySelector('.summary-total-txt').innerText = total || '—';
+}
 
 document.querySelectorAll('.next-btn').forEach(btn => {
     btn.addEventListener('click', () => {
