@@ -40,7 +40,8 @@
     <div class="card shadow-sm" style="border-radius:10px;">
         <div class="card-body p-4">
 
-            <form id="regForm" method="POST" action="{{ route('registration.submit') }}">
+        
+            <form method="POST" action="{{ route('user.congress.store') }}" id="regForm" >
                 @csrf
 
                 <!-- STEP 1 -->
