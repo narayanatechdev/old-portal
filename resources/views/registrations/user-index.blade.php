@@ -1,7 +1,52 @@
 @extends('layouts.afterlogin')
 
 @section('content')
+<style>
+    /* Step Circle */
+    .step-circle {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: #e0e0e0;
+        color: #555;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        font-size: 18px;
+        margin: auto;
+        transition: 0.3s ease-in-out;
+    }
+    .step-circle.active {
+        background: #0d6efd;
+        color: #fff;
+        transform: scale(1.08);
+    }
 
+    /* Step Line */
+    .step-line {
+        width: 80px;
+        height: 4px;
+        background: #cfcfcf;
+        margin-top: 22px;
+        transition: background 0.3s ease;
+    }
+    .step-line.active {
+        background: #0d6efd;
+    }
+
+    /* Step Content */
+    .step-content { display: none; }
+    .step-content.active { display: block; }
+
+    /* Right Side Summary Panel */
+    .summary-box {
+        background: #f8f9fa;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+</style>
 <div class="container py-5">
 
     <h4 class="text-center fw-semibold mb-1">IAAM Conference Registration</h4>
