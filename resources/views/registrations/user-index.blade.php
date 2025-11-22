@@ -31,23 +31,23 @@ $(document).ready(function() {
 });
 
 // Export functions to global scope for onclick handlers
-window.nextStep = nextStep;
-window.previousStep = previousStep;
-window.goToStep = goToStep;
-window.submitRegistration = submitRegistration;
-window.resetRegistration = resetRegistration;
-window.updatePersonalInfo = updatePersonalInfo;
-window.updateOrganizationInfo = updateOrganizationInfo;
-window.updateCongressRegistration = updateCongressRegistration;
-window.updateAccommodation = updateAccommodation;
-window.updateAccompanyingPerson = updateAccompanyingPerson;
-window.addAccompanyingPerson = addAccompanyingPerson;
-window.removeAccompanyingPerson = removeAccompanyingPerson;
-window.renderStep1 = renderStep1;
-window.renderStep2 = renderStep2;
-window.renderStep3 = renderStep3;
-window.renderStep4 = renderStep4;
-window.renderStep5 = renderStep5;
+// window.nextStep = nextStep;
+// window.previousStep = previousStep;
+// window.goToStep = goToStep;
+// window.submitRegistration = submitRegistration;
+// window.resetRegistration = resetRegistration;
+// window.updatePersonalInfo = updatePersonalInfo;
+// window.updateOrganizationInfo = updateOrganizationInfo;
+// window.updateCongressRegistration = updateCongressRegistration;
+// window.updateAccommodation = updateAccommodation;
+// window.updateAccompanyingPerson = updateAccompanyingPerson;
+// window.addAccompanyingPerson = addAccompanyingPerson;
+// window.removeAccompanyingPerson = removeAccompanyingPerson;
+// window.renderStep1 = renderStep1;
+// window.renderStep2 = renderStep2;
+// window.renderStep3 = renderStep3;
+// window.renderStep4 = renderStep4;
+// window.renderStep5 = renderStep5;
 // Render Current Step
 function renderCurrentStep() {
     // Hide all steps
