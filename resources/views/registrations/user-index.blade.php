@@ -12,7 +12,8 @@
 $(document).ready(function() {
     // Load saved data
     //loadFromLocalStorage();
-    
+    currentStep = 1;
+    showErrors = false;
     // Render initial state
     renderCurrentStep();
     
