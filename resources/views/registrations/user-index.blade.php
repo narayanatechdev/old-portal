@@ -1,4 +1,3 @@
-
 @extends('layouts.afterlogin')
 
 @section('content')
@@ -8,98 +7,81 @@
     <h4 class="text-center fw-semibold mb-1">IAAM Conference Registration</h4>
     <p class="text-center text-muted mb-4">Complete your registration in 5 simple steps</p>
 
-    <!-- Stepper Wrapper -->
-<div class="container mt-5">
-    <div class="stepper d-flex justify-content-between align-items-center">
+    <!-- TOP STEPPER -->
+    <div class="d-flex justify-content-center gap-4 mb-5 align-items-center">
 
         <!-- Step 1 -->
-        <div class="step-item active">
-            <div class="step-circle">1</div>
-            <div class="step-label">Personal<br>Information</div>
+        <div class="text-center">
+            <div class="step-circle active" data-step="1">1</div>
+            <small class="text-muted d-block mt-1">Personal<br>Information</small>
         </div>
 
         <div class="step-line"></div>
 
         <!-- Step 2 -->
-        <div class="step-item">
-            <div class="step-circle">2</div>
-            <div class="step-label">Organization</div>
+        <div class="text-center">
+            <div class="step-circle" data-step="2">2</div>
+            <small class="text-muted d-block mt-1">Organization</small>
         </div>
 
         <div class="step-line"></div>
 
         <!-- Step 3 -->
-        <div class="step-item">
-            <div class="step-circle">3</div>
-            <div class="step-label">Congress<br>Registration</div>
+        <div class="text-center">
+            <div class="step-circle" data-step="3">3</div>
+            <small class="text-muted d-block mt-1">Congress<br>Registration</small>
         </div>
 
         <div class="step-line"></div>
 
         <!-- Step 4 -->
-        <div class="step-item">
-            <div class="step-circle">4</div>
-            <div class="step-label">Accommodation</div>
+        <div class="text-center">
+            <div class="step-circle" data-step="4">4</div>
+            <small class="text-muted d-block mt-1">Accommodation</small>
         </div>
 
         <div class="step-line"></div>
 
         <!-- Step 5 -->
-        <div class="step-item">
-            <div class="step-circle">5</div>
-            <div class="step-label">Review & Payment</div>
+        <div class="text-center">
+            <div class="step-circle" data-step="5">5</div>
+            <small class="text-muted d-block mt-1">Review & Payment</small>
         </div>
 
     </div>
-</div>
 
-<style>
-/* Circle Base */
-.step-circle {
-    width: 54px;
-    height: 54px;
-    border-radius: 50%;
-    border: 2px solid #c8d4e3;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 20px;
-    font-weight: 600;
-    color: #c8d4e3;
-    background-color: transparent;
-}
+    <!-- STEPPER CSS -->
+    <style>
+        .step-circle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid #c8d4e3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 600;
+            color: #c8d4e3;
+            background: transparent;
+        }
+        .step-circle.active {
+            background: #143f60;
+            border-color: #143f60;
+            color: #fff;
+        }
+        .step-line {
+            width: 70px;
+            height: 2px;
+            background: #dfe7f1;
+        }
+    </style>
 
-/* Active Circle */
-.step-item.active .step-circle {
-    background-color: #143f60;
-    color: #fff;
-    border-color: #143f60;
-}
-
-/* Labels */
-.step-label {
-    text-align: center;
-    color: #7a8a9c;
-    font-size: 14px;
-    margin-top: 6px;
-    line-height: 1.2;
-}
-
-/* Line Between Steps */
-.step-line {
-    flex: 1;
-    height: 2px;
-    background-color: #dfe7f1;
-    margin: 0 10px;
-}
-</style>
-
-
+    <!-- FORM CARD -->
     <div class="card shadow-sm" style="border-radius:10px;">
         <div class="card-body p-4">
 
-        
-            <form method="POST" action="{{ route('user.congress.store') }}" id="regForm" >
+            <form method="POST" action="{{ route('user.congress.store') }}" id="regForm">
                 @csrf
 
                 <!-- STEP 1 -->
@@ -108,7 +90,7 @@
 
                     <div class="mb-3">
                         <label class="form-label">Name of the Congress/Event</label>
-                        <input type="text" name="event_name" placeholder="e.g., IAAM Annual Conference 2025" class="form-control">
+                        <input type="text" name="event_name" class="form-control" placeholder="e.g., IAAM Annual Conference 2025">
                     </div>
 
                     <div class="row">
@@ -157,11 +139,10 @@
 
                     <div class="mb-3">
                         <label class="form-label">Dietary Requirements (Optional)</label>
-                        <textarea name="dietary" class="form-control" rows="2"
-                                  placeholder="Please specify any dietary restrictions or allergies"></textarea>
+                        <textarea name="dietary" class="form-control" rows="2" placeholder="Please specify any dietary restrictions or allergies"></textarea>
                     </div>
 
-                    <button type="button" class="btn btn-primary float-end next-btn mt-3">Next</button>
+                    <button type="button" class="btn btn-primary float-end next-btn">Next</button>
                 </div>
 
                 <!-- STEP 2 -->
@@ -178,8 +159,8 @@
                         <input type="text" name="designation" class="form-control">
                     </div>
 
-                    <div class="d-flex justify-content-between mt-4">
-                        <button type="button" class="btn btn-secondary prev-btn">Previous</button>
+                    <div class="d-flex justify-content-between">
+                        <button type="button" class="btn btn-secondary prev-btn">Back</button>
                         <button type="button" class="btn btn-primary next-btn">Next</button>
                     </div>
                 </div>
@@ -202,8 +183,8 @@
                         <input type="number" name="price" class="form-control">
                     </div>
 
-                    <div class="d-flex justify-content-between mt-4">
-                        <button type="button" class="btn btn-secondary prev-btn">Previous</button>
+                    <div class="d-flex justify-content-between">
+                        <button type="button" class="btn btn-secondary prev-btn">Back</button>
                         <button type="button" class="btn btn-primary next-btn">Next</button>
                     </div>
                 </div>
@@ -227,8 +208,8 @@
                         <input type="number" name="accommodation_price" class="form-control">
                     </div>
 
-                    <div class="d-flex justify-content-between mt-4">
-                        <button type="button" class="btn btn-secondary prev-btn">Previous</button>
+                    <div class="d-flex justify-content-between">
+                        <button type="button" class="btn btn-secondary prev-btn">Back</button>
                         <button type="button" class="btn btn-primary next-btn">Next</button>
                     </div>
                 </div>
@@ -239,8 +220,8 @@
 
                     <p class="text-muted">Please review your details and click submit.</p>
 
-                    <div class="d-flex justify-content-between mt-4">
-                        <button type="button" class="btn btn-secondary prev-btn">Previous</button>
+                    <div class="d-flex justify-content-between">
+                        <button type="button" class="btn btn-secondary prev-btn">Back</button>
                         <button type="submit" class="btn btn-success">Submit</button>
                     </div>
                 </div>
@@ -252,28 +233,9 @@
 
 </div>
 
-<style>
-.step-circle {
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    background: #e3eaf1;
-    color: #6c757d;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-weight: 600;
-    margin: auto;
-    font-size: 18px;
-}
-.step-circle.active {
-    background: #0d4c73;
-    color: #fff;
-}
-</style>
-
+<!-- JS FOR STEPS -->
 <script>
-let currentStep = 1;
+let current = 1;
 
 function showStep(step) {
     document.querySelectorAll('.step').forEach(s => s.classList.add('d-none'));
@@ -285,15 +247,15 @@ function showStep(step) {
 
 document.querySelectorAll('.next-btn').forEach(btn => {
     btn.addEventListener('click', () => {
-        currentStep++;
-        showStep(currentStep);
+        current++;
+        showStep(current);
     });
 });
 
 document.querySelectorAll('.prev-btn').forEach(btn => {
     btn.addEventListener('click', () => {
-        currentStep--;
-        showStep(currentStep);
+        current--;
+        showStep(current);
     });
 });
 
