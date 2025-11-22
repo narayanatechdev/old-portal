@@ -7,7 +7,7 @@
      <div id="progressBar" class="mb-12"></div>
 
  <script>
-
+ <script src="https://unpkg.com/lucide@latest"></script>
 // Initialize Application
 $(document).ready(function() {
     // Load saved data
