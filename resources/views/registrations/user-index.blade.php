@@ -8,31 +8,34 @@
     <p class="text-center text-muted mb-4">Complete your registration in 5 simple steps</p>
 
     <!-- Step Indicators -->
-    <div class="d-flex justify-content-center gap-5 mb-4">
+    <div class="d-flex justify-content-center mb-4" style="gap: 0px;">
 
-        <div class="text-center">
+        <div class="step-wrapper text-center">
             <div class="step-circle" data-step="1">1</div>
-            <small class="text-muted d-block mt-1">Personal<br>Information</small>
         </div>
 
-        <div class="text-center">
+        <div class="step-line"></div>
+
+        <div class="step-wrapper text-center">
             <div class="step-circle" data-step="2">2</div>
-            <small class="text-muted d-block mt-1">Organization</small>
         </div>
 
-        <div class="text-center">
+        <div class="step-line"></div>
+
+        <div class="step-wrapper text-center">
             <div class="step-circle" data-step="3">3</div>
-            <small class="text-muted d-block mt-1">Congress<br>Registration</small>
         </div>
 
-        <div class="text-center">
+        <div class="step-line"></div>
+
+        <div class="step-wrapper text-center">
             <div class="step-circle" data-step="4">4</div>
-            <small class="text-muted d-block mt-1">Accommodation</small>
         </div>
 
-        <div class="text-center">
+        <div class="step-line"></div>
+
+        <div class="step-wrapper text-center">
             <div class="step-circle" data-step="5">5</div>
-            <small class="text-muted d-block mt-1">Review & Payment</small>
         </div>
 
     </div>
@@ -195,6 +198,20 @@
 </div>
 
 <style>
+.step-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.step-wrapper .step-line {
+    flex: 1;
+    height: 2px;
+    background: #d0d8de;
+    margin: 0 10px;
+}
+
 .step-circle {
     width: 48px;
     height: 48px;
@@ -205,13 +222,16 @@
     justify-content: center;
     align-items: center;
     font-weight: 600;
-    margin: auto;
     font-size: 18px;
+    position: relative;
+    z-index: 5;
 }
+
 .step-circle.active {
     background: #0d4c73;
-    color: #fff;
+    color: white;
 }
+
 </style>
 
 <script>
