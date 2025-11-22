@@ -11,7 +11,7 @@
 // Initialize Application
 $(document).ready(function() {
     // Load saved data
-    loadFromLocalStorage();
+    //loadFromLocalStorage();
     
     // Render initial state
     renderCurrentStep();
@@ -22,11 +22,6 @@ $(document).ready(function() {
         if (e.key === 'Escape' && currentStep > 1) {
             previousStep();
         }
-    });
-    
-    // Auto-save on input changes
-    $(document).on('change', 'input, select, textarea', function() {
-        saveToLocalStorage();
     });
 });
 
