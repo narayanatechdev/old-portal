@@ -1001,5 +1001,178 @@ function renderStep5() {
     lucide.createIcons();
 }
 
+// Data Management
+
+const registrationData = {
+    personalInfo: {
+        congressName: '',
+        firstName: '',
+        lastName: '',
+        gender: '',
+        dateOfBirth: '',
+        nationality: '',
+        mealOption: '',
+        dietaryRequirements: '',
+    },
+    organizationInfo: {
+        organizationName: '',
+        department: '',
+        position: '',
+        vatNumber: '',
+        invoiceNotes: '',
+    },
+    congressRegistration: {
+        registrationType: '',
+        cabinCategory: '',
+        cabinType: '',
+        dinner: true, // Mandatory
+        helsinkiTour: false,
+        stockholmTour: false,
+        hasAccompanyingPerson: false,
+        accompanyingPersons: [],
+    },
+    accommodation: {
+        hotelBeforeEvent: false,
+        hotelAfterEvent: false,
+        transferToPort: false,
+        transferFromPort: false,
+    },
+    paymentInfo: {
+        promotionalCode: '',
+        acceptPolicy: false,
+        paymentMethod: '',
+    },
+};
+
+let currentStep = 1;
+let showErrors = false;
+
+// Data getter/setter functions
+function getRegistrationData() {
+    return registrationData;
+}
+
+function updatePersonalInfo(field, value) {
+    registrationData.personalInfo[field] = value;
+    saveToLocalStorage();
+}
+
+function updateOrganizationInfo(field, value) {
+    registrationData.organizationInfo[field] = value;
+    saveToLocalStorage();
+}
+
+function updateCongressRegistration(field, value) {
+    registrationData.congressRegistration[field] = value;
+    
+    // Special logic for cabin category changes
+    if (field === 'cabinCategory') {
+        // If user has accompanying persons, force family cabin
+        if ((value === 'shared' || value === 'single') && 
+            registrationData.congressRegistration.hasAccompanyingPerson && 
+            registrationData.congressRegistration.accompanyingPersons.length > 0) {
+            registrationData.congressRegistration[field] = 'family';
+        }
+        registrationData.congressRegistration.cabinType = '';
+    }
+    
+    // Handle accompanying person toggle
+    if (field === 'hasAccompanyingPerson') {
+        if (value === true) {
+            // If switching from shared or single to family
+            if (registrationData.congressRegistration.cabinCategory === 'shared' || 
+                registrationData.congressRegistration.cabinCategory === 'single') {
+                registrationData.congressRegistration.cabinCategory = 'family';
+            }
+            
+            if (registrationData.congressRegistration.accompanyingPersons.length === 0) {
+                addAccompanyingPerson();
+            }
+        } else {
+            registrationData.congressRegistration.accompanyingPersons = [];
+            if (registrationData.congressRegistration.cabinCategory === 'family') {
+                registrationData.congressRegistration.cabinCategory = '';
+            }
+        }
+    }
+    
+    saveToLocalStorage();
+    updateRegistrationSummary();
+}
+
+function updateAccommodation(field, value) {
+    registrationData.accommodation[field] = value;
+    saveToLocalStorage();
+    updateRegistrationSummary();
+}
+
+function updatePaymentInfo(field, value) {
+    registrationData.paymentInfo[field] = value;
+    saveToLocalStorage();
+}
+
+function addAccompanyingPerson() {
+    if (registrationData.congressRegistration.accompanyingPersons.length < 3) {
+        // Convert shared or single to family when adding accompanying person
+        if (registrationData.congressRegistration.cabinCategory === 'shared' || 
+            registrationData.congressRegistration.cabinCategory === 'single') {
+            registrationData.congressRegistration.cabinCategory = 'family';
+        }
+        
+        registrationData.congressRegistration.accompanyingPersons.push({
+            firstName: '',
+            lastName: '',
+            gender: '',
+            dateOfBirth: '',
+            nationality: '',
+            mealOption: '',
+            dietaryRequirements: '',
+            dinner: true,
+            helsinkiTour: false,
+            stockholmTour: false,
+        });
+        saveToLocalStorage();
+    }
+}
+
+function removeAccompanyingPerson(index) {
+    registrationData.congressRegistration.accompanyingPersons.splice(index, 1);
+    saveToLocalStorage();
+}
+
+function updateAccompanyingPerson(index, field, value) {
+    if (registrationData.congressRegistration.accompanyingPersons[index]) {
+        registrationData.congressRegistration.accompanyingPersons[index][field] = value;
+        saveToLocalStorage();
+        updateRegistrationSummary();
+    }
+}
+
+// Local storage functions
+function saveToLocalStorage() {
+    try {
+        localStorage.setItem('iaamRegistration', JSON.stringify(registrationData));
+    } catch (e) {
+        console.error('Failed to save to localStorage:', e);
+    }
+}
+
+function loadFromLocalStorage() {
+    try {
+        const saved = localStorage.getItem('iaamRegistration');
+        if (saved) {
+            const parsed = JSON.parse(saved);
+            Object.assign(registrationData, parsed);
+        }
+    } catch (e) {
+        console.error('Failed to load from localStorage:', e);
+    }
+}
+
+// Initialize data from localStorage on page load
+$(document).ready(function() {
+    loadFromLocalStorage();
+});
+
 </script>
 @endsection
