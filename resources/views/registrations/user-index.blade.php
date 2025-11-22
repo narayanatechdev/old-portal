@@ -56,43 +56,38 @@
     <!-- ===========================
             STEPPER
     ============================ -->
-    <div class="stepper-wrapper d-flex justify-content-center mb-5">
+    <div class="d-flex justify-content-center gap-3 mb-4">
 
-        <!-- Step 1 -->
-        <div class="stepper-item" id="stepper-1">
-            <div class="step-circle active">1</div>
+        <div class="text-center">
+            <div class="step-circle" data-step="1">1</div>
             <small class="text-muted d-block mt-1">Personal<br>Information</small>
         </div>
 
-        <div class="step-line"></div>
+        <div class="step-line" data-line="1"></div>
 
-        <!-- Step 2 -->
-        <div class="stepper-item" id="stepper-2">
-            <div class="step-circle">2</div>
+        <div class="text-center">
+            <div class="step-circle" data-step="2">2</div>
             <small class="text-muted d-block mt-1">Organization</small>
         </div>
 
-        <div class="step-line"></div>
+        <div class="step-line" data-line="2"></div>
 
-        <!-- Step 3 -->
-        <div class="stepper-item" id="stepper-3">
-            <div class="step-circle">3</div>
+        <div class="text-center">
+            <div class="step-circle" data-step="3">3</div>
             <small class="text-muted d-block mt-1">Congress<br>Registration</small>
         </div>
 
-        <div class="step-line"></div>
+        <div class="step-line" data-line="3"></div>
 
-        <!-- Step 4 -->
-        <div class="stepper-item" id="stepper-4">
-            <div class="step-circle">4</div>
+        <div class="text-center">
+            <div class="step-circle" data-step="4">4</div>
             <small class="text-muted d-block mt-1">Accommodation</small>
         </div>
 
-        <div class="step-line"></div>
+        <div class="step-line" data-line="4"></div>
 
-        <!-- Step 5 -->
-        <div class="stepper-item" id="stepper-5">
-            <div class="step-circle">5</div>
+        <div class="text-center">
+            <div class="step-circle" data-step="5">5</div>
             <small class="text-muted d-block mt-1">Review & Payment</small>
         </div>
 
@@ -331,7 +326,7 @@
 <!-- ================================
             STYLES
 ================================ -->
-<style>
+<!-- <style>
 .step-circle {
     width: 54px;
     height: 54px;
@@ -358,7 +353,7 @@
     background: #dfe7f1;
     margin: 0 10px;
 }
-</style>
+</style> -->
 
 
 
