@@ -110,7 +110,7 @@
     }
 
     
-    .btn-next {
+    /* .btn-next {
         background: #143f60;
         border: none;
         color: #fff;
@@ -123,7 +123,7 @@
         color: #143f60;
         border-radius: 8px;
         padding: 8px 18px;
-    }
+    } */
 
     .next-btn {
         background-color: #0a2540;
