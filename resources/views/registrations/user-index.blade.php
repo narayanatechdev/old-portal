@@ -128,9 +128,12 @@
 
     .next-btn {
         background-color: #0a2540;
-        padding-inline: 36px;
-        border-radius: 10px;
+        border-radius: 8px;
         color:#fff;
+        padding-inline: 25px;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
     }
 
     /* responsive spacing */
