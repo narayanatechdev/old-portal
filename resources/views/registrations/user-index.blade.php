@@ -109,7 +109,7 @@
         padding: 10px 12px;
     }
 
-    /* Next / Prev style similar to image -->
+    
     .btn-next {
         background: #143f60;
         border: none;
