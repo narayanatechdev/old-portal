@@ -116,19 +116,21 @@
         color: #fff;
         border-radius: 8px;
         padding: 8px 18px;
-    }
+    } */
+
     .btn-prev {
         background: transparent;
         border: 1px solid #e3edf7;
         color: #143f60;
         border-radius: 8px;
         padding: 8px 18px;
-    } */
+    } 
 
     .next-btn {
         background-color: #0a2540;
         padding-inline: 36px;
         border-radius: 10px;
+        color:#fff;
     }
 
     /* responsive spacing */
