@@ -125,6 +125,12 @@
         padding: 8px 18px;
     }
 
+    .next-btn {
+        background-color: #0a2540;
+        padding-inline: 36px;
+        border-radius: 10px;
+    }
+
     /* responsive spacing */
     @media (max-width: 991px) {
         .step-item { min-width: 90px; width: 90px; }
