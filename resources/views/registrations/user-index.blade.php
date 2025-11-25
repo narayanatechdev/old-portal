@@ -245,7 +245,7 @@
 
                                 <div class="col-md-6">
                                     <label class="form-label small fw-semibold">Date of Birth</label>
-                                    <input type="date" class="form-control summary-dob" name="dob" placeholder="Pick a date">
+                                    <input type="date" class="form-control summary-dob" name="dob" placeholder="Date of Birth" value="{{$user->date_of_birth}}">
                                 </div>
 
                                 <div class="col-md-6">
