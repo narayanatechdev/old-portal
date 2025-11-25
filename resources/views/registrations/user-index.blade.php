@@ -324,7 +324,52 @@
                         <div class="step-pane d-none" id="step-3">
                             <h3 class="mb-3" style="color:#143f60;">Conference Bookings</h3>
 
+
+
                             <div class="row g-3">
+                                <div class="registration-type-wrapper">
+                                  <label class="form-label fw-semibold mb-2">Registration Type</label>
+                                <!-- Academic Participant -->
+                                <label class="reg-row">
+                                    <input type="radio" name="reg_type" value="academic" data-price="950"
+                                    class="reg-radio summary-regtype">
+                                    <div class="reg-box">
+                                        <span>Academic Participant</span>
+                                        <strong>€950</strong>
+                                    </div>
+                                </label>
+
+                                <!-- IAAM Member -->
+                                <label class="reg-row">
+                                <input type="radio" name="reg_type" value="member" data-price="850"
+                                class="reg-radio summary-regtype">
+                                <div class="reg-box">
+                                <span>IAAM Member</span>
+                                <strong>€850</strong>
+                                </div>
+                                </label>
+
+                                <!-- Student Participant -->
+                                <label class="reg-row">
+                                <input type="radio" name="reg_type" value="student" data-price="750"
+                                class="reg-radio summary-regtype">
+                                <div class="reg-box">
+                                <span>Student Participant</span>
+                                <strong>€750</strong>
+                                </div>
+                                </label>
+
+                                <!-- Company Participant -->
+                                <label class="reg-row">
+                                <input type="radio" name="reg_type" value="company" data-price="1100"
+                                class="reg-radio summary-regtype">
+                                <div class="reg-box">
+                                <span>Company Participant</span>
+                                <strong>€1100</strong>
+                                </div>
+                                </label>
+
+                                </div>
                                 <div class="col-md-6">
                                     <label class="form-label small fw-semibold">Registration Type</label>
                                     <select class="form-select summary-regtype" name="reg_type">
