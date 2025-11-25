@@ -233,9 +233,9 @@
                                     <label class="form-label small fw-semibold">Gender</label>
                                     <select class="form-select summary-gender" name="gender">
                                         <option value="">Select gender</option>
-                                        <option>Male</option>
-                                        <option>Female</option>
-                                        <option>Other</option>
+                                        <option value="Male" {{ old('gender', $user->gender) == $user->genders ? 'selected' : '' }}>Male</option>
+                                        <option vlaue="Female">Female</option>
+                                        <option value="Other">Other</option>
                                     </select>
                                 </div>
 
