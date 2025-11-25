@@ -106,7 +106,7 @@
         border-radius: 8px;
         background: #f6f9fb;
         border: 1px solid #e9f0f6;
-        padding: 10px 12px;
+        /* padding: 10px 12px; */
     }
 
     
