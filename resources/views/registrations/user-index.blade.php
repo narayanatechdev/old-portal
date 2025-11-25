@@ -209,10 +209,13 @@
                             <div class="row g-3">
                                 <div class="col-md-6">
                                     <label class="form-label small fw-semibold">Congress Name</label>
-                                    <select class="form-select summary-event" name="event_name">
-                                        <option value="">Select congress</option>
-                                        <option>IAAM Annual Conference 2025</option>
-                                        <option>IAAM Regional Meeting</option>
+                                    <select name="event_id" id="event_id" class="form-control">
+                                        <option value="">All Congress Name</option>
+                                        @foreach($events as $event)
+                                        <option value="{{ $event->id }}" 
+                                            {{ request('event_id') == $event->id ? 'selected' : '' }}>{{ $event->name }}
+                                        </option>
+                                        @endforeach
                                     </select>
                                 </div>
 
