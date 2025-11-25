@@ -136,6 +136,51 @@
         text-align: center;
     }
 
+    /* Registration Type List */
+.registration-type-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.reg-row {
+    display: block;
+    width: 100%;
+    cursor: pointer;
+}
+
+.reg-row input[type="radio"] {
+    display: none;
+}
+
+.reg-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f6f9fb;
+    border: 1px solid #e3edf7;
+    padding: 14px 16px;
+    border-radius: 10px;
+    transition: all .25s ease;
+    font-size: 15px;
+    color: #143f60;
+}
+
+.reg-box strong {
+    font-weight: 600;
+}
+
+.reg-row:hover .reg-box {
+    border-color: #143f60;
+}
+
+/* ACTIVE STATE like your UI */
+.reg-row input[type="radio"]:checked + .reg-box {
+    border-color: #143f60;
+    background: #eef6fb;
+}
+
+
     /* responsive spacing */
     @media (max-width: 991px) {
         .step-item { min-width: 90px; width: 90px; }
