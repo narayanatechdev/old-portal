@@ -221,12 +221,12 @@
 
                                 <div class="col-md-6">
                                     <label class="form-label small fw-semibold">First Name</label>
-                                    <input class="form-control summary-first" name="first_name" placeholder="Enter first name">
+                                    <input class="form-control summary-first" name="first_name" placeholder="Enter first name" value="{$user->first_name}}">
                                 </div>
 
                                 <div class="col-md-6">
                                     <label class="form-label small fw-semibold">Last Name</label>
-                                    <input class="form-control summary-last" name="last_name" placeholder="Enter last name">
+                                    <input class="form-control summary-last" name="last_name" placeholder="Enter last name" value="{{$user->last_name}}">
                                 </div>
 
                                 <div class="col-md-6">
