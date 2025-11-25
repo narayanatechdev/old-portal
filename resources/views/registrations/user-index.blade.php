@@ -210,7 +210,7 @@
                                 <div class="col-md-6">
                                     <label class="form-label small fw-semibold">Congress Name</label>
                                     <select name="event_id" id="event_id" class="form-control">
-                                        <option value="">All Congress Name</option>
+                                        <option value="">Please Select Congress Name</option>
                                         @foreach($events as $event)
                                         <option value="{{ $event->id }}" 
                                             {{ request('event_id') == $event->id ? 'selected' : '' }}>{{ $event->name }}
