@@ -231,11 +231,15 @@
 
                                 <div class="col-md-6">
                                     <label class="form-label small fw-semibold">Gender</label>
+                                    @php
+                                        $gender = strtolower(trim(old('gender', $user->gender)));
+                                    @endphp
+
                                     <select class="form-select summary-gender" name="gender">
                                         <option value="">Select gender</option>
-                                        <option value="Male" {{ old('gender', $user->gender) == $user->gender ? 'selected' : '' }}>Male</option>
-                                        <option vlaue="Female" {{ old('gender', $user->gender) == $user->gender ? 'selected' : '' }}>Female</option>
-                                        <option value="Other" {{ old('gender', $user->gender) == $user->gender ? 'selected' : '' }}>Other</option>
+                                        <option value="Male" {{ $gender === 'male' ? 'selected' : '' }}>Male</option>
+                                        <option value="Female" {{ $gender === 'female' ? 'selected' : '' }}>Female</option>
+                                        <option value="Other" {{ $gender === 'other' ? 'selected' : '' }}>Other</option>
                                     </select>
                                 </div>
 
