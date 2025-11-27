@@ -454,7 +454,7 @@
                                                         <input type="radio" name="registration_type" id="type1">
                                                         <label for="type1">Academic Participant</label>
                                                     </div>
-                                                    <span class="price-text">(€950)</span>
+                                                    <span class="price-text">€950</span>
                                                 </div>
 
                                                 <!-- Option 2 -->
@@ -463,7 +463,7 @@
                                                         <input type="radio" name="registration_type" id="type2" checked>
                                                         <label for="type2">IAAM Member</label>
                                                     </div>
-                                                    <span class="price-text">(€850)</span>
+                                                    <span class="price-text">€850</span>
                                                 </div>
 
                                                 <!-- Option 3 -->
@@ -472,7 +472,7 @@
                                                         <input type="radio" name="registration_type" id="type3">
                                                         <label for="type3">Student Participant</label>
                                                     </div>
-                                                    <span class="price-text">(€750)</span>
+                                                    <span class="price-text">€750</span>
                                                 </div>
 
                                                 <!-- Option 4 -->
@@ -481,46 +481,8 @@
                                                         <input type="radio" name="registration_type" id="type4">
                                                         <label for="type4">Company Participant</label>
                                                     </div>
-                                                    <span class="price-text">(€1100)</span>
+                                                    <span class="price-text">€1100</span>
                                                 </div>
-                                <label class="reg-row">
-                                    <input type="radio" name="reg_type" value="academic" data-price="950"
-                                    class="reg-radio summary-regtype">
-                                    <div class="reg-box">
-                                        <span>Academic Participant</span>
-                                        <strong>€950</strong>
-                                    </div>
-                                </label>
-
-                                <!-- IAAM Member -->
-                                <label class="reg-row">
-                                    <input type="radio" name="reg_type" value="member" data-price="850"
-                                    class="reg-radio summary-regtype">
-                                    <div class="reg-box">
-                                    <span>IAAM Member</span>
-                                    <strong>€850</strong>
-                                    </div>
-                                </label>
-
-                                <!-- Student Participant -->
-                                <label class="reg-row">
-                                <input type="radio" name="reg_type" value="student" data-price="750"
-                                class="reg-radio summary-regtype">
-                                <div class="reg-box">
-                                <span>Student Participant</span>
-                                <strong>€750</strong>
-                                </div>
-                                </label>
-
-                                <!-- Company Participant -->
-                                <label class="reg-row">
-                                <input type="radio" name="reg_type" value="company" data-price="1100"
-                                class="reg-radio summary-regtype">
-                                <div class="reg-box">
-                                <span>Company Participant</span>
-                                <strong>€1100</strong>
-                                </div>
-                                </label>
 
                                 </div>
                                 <div class="col-md-6">
