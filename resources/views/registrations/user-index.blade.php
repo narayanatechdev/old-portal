@@ -41,7 +41,7 @@
         <div class="main-content">
             <div class="content-wrapper">
                 <!-- Registration Form -->
-                <form id="registrationForm" method="POST" action="{{ route('registration.submit') }}">
+                <form id="registrationForm" method="POST" action="{{ route('user.congress.store') }}">
                     @csrf
 
                     <!-- Step 1: Participant Information -->
