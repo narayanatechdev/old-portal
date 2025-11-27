@@ -181,6 +181,82 @@
 }
 
 
+.step-container {
+        max-width: 1200px;
+        margin: auto;
+        padding: 20px 0;
+    }
+
+    .section-title {
+        font-size: 32px;
+        font-weight: 700;
+        color: #0a2540;
+        margin-bottom: 30px;
+    }
+
+    .option-box {
+        border: 1px solid #e4e7ec;
+        border-radius: 14px;
+        padding: 18px 22px;
+        margin-bottom: 15px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: 0.2s ease;
+        cursor: pointer;
+    }
+
+    .option-box:hover {
+        border-color: #0a2540;
+    }
+
+    .option-box input[type="radio"]:checked + label {
+        font-weight: 600;
+        color: #0a2540;
+    }
+
+    .radio-wrap {
+        display: flex;
+        align-items: center;
+    }
+
+    .radio-wrap label {
+        margin-left: 12px;
+        font-size: 18px;
+        font-weight: 500;
+    }
+
+    .price-text {
+        font-size: 17px;
+        font-weight: 600;
+        color: #667085;
+    }
+
+    .summary-card {
+        border-radius: 18px;
+        padding: 24px 28px;
+        background: #fff;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    }
+
+    .summary-card h5 {
+        font-size: 22px;
+        font-weight: 700;
+        color: #0a2540;
+        margin-bottom: 18px;
+    }
+
+    .next-btn {
+        background-color: #0a2540 !important;
+        color: #fff !important;
+        padding: 10px 35px;
+        border-radius: 30px;
+        font-size: 16px;
+        font-weight: 600;
+        border: none;
+        float: right;
+    }
+
     /* responsive spacing */
     @media (max-width: 991px) {
         .step-item { min-width: 90px; width: 90px; }
@@ -369,7 +445,81 @@
                         <div class="step-pane d-none" id="step-3">
                             <h3 class="mb-3" style="color:#143f60;">Conference Bookings</h3>
 
+                                 <div class="step-container">
+                                        <div class="row">
 
+                                            <!-- LEFT SIDE -->
+                                            <div class="col-md-8">
+                                                <h2 class="section-title">Conference Bookings</h2>
+
+                                                <h5 class="mb-3" style="font-weight:700;">Registration Type</h5>
+
+                                                <!-- Option 1 -->
+                                                <div class="option-box">
+                                                    <div class="radio-wrap">
+                                                        <input type="radio" name="registration_type" id="type1">
+                                                        <label for="type1">Academic Participant</label>
+                                                    </div>
+                                                    <span class="price-text">(€950)</span>
+                                                </div>
+
+                                                <!-- Option 2 -->
+                                                <div class="option-box">
+                                                    <div class="radio-wrap">
+                                                        <input type="radio" name="registration_type" id="type2" checked>
+                                                        <label for="type2">IAAM Member</label>
+                                                    </div>
+                                                    <span class="price-text">(€850)</span>
+                                                </div>
+
+                                                <!-- Option 3 -->
+                                                <div class="option-box">
+                                                    <div class="radio-wrap">
+                                                        <input type="radio" name="registration_type" id="type3">
+                                                        <label for="type3">Student Participant</label>
+                                                    </div>
+                                                    <span class="price-text">(€750)</span>
+                                                </div>
+
+                                                <!-- Option 4 -->
+                                                <div class="option-box">
+                                                    <div class="radio-wrap">
+                                                        <input type="radio" name="registration_type" id="type4">
+                                                        <label for="type4">Company Participant</label>
+                                                    </div>
+                                                    <span class="price-text">(€1100)</span>
+                                                </div>
+
+                                                <button type="submit" class="next-btn mt-4">Next</button>
+                                            </div>
+
+                                            <!-- RIGHT SUMMARY -->
+                                            <div class="col-md-4">
+                                                <div class="summary-card">
+                                                    <h5>Registration Summary</h5>
+                                                    <p style="margin-bottom:4px;">Registration Type<br><strong>Company Participant</strong></p>
+                                                    <p>€1100</p>
+                                                    <hr>
+                                                    <p style="margin-bottom:4px;">Accommodation Category<br><strong>Shared Room</strong></p>
+                                                    <p style="margin-bottom:4px;">Accommodation Type<br><strong>Economy Room</strong></p>
+                                                    <p>€200 (2 nights)</p>
+                                                    <hr>
+                                                    <div class="d-flex justify-content-between">
+                                                        <strong>Subtotal</strong>
+                                                        <span>€1550</span>
+                                                    </div>
+                                                    <div class="d-flex justify-content-between">
+                                                        <strong>Admin Fee</strong>
+                                                        <span>€124</span>
+                                                    </div>
+                                                    <div class="d-flex justify-content-between mt-2" style="font-size:18px;font-weight:700;">
+                                                        <strong>Total</strong>
+                                                        <span>€1674</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
 
                             <div class="row g-3">
                                 <div class="registration-type-wrapper">
