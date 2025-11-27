@@ -454,41 +454,7 @@
 
                                                 <h5 class="mb-3" style="font-weight:700;">Registration Type</h5>
 
-                                                <!-- Option 1 -->
-                                                <div class="option-box">
-                                                    <div class="radio-wrap">
-                                                        <input type="radio" name="registration_type" id="type1">
-                                                        <label for="type1">Academic Participant</label>
-                                                    </div>
-                                                    <span class="price-text">(€950)</span>
-                                                </div>
-
-                                                <!-- Option 2 -->
-                                                <div class="option-box">
-                                                    <div class="radio-wrap">
-                                                        <input type="radio" name="registration_type" id="type2" checked>
-                                                        <label for="type2">IAAM Member</label>
-                                                    </div>
-                                                    <span class="price-text">(€850)</span>
-                                                </div>
-
-                                                <!-- Option 3 -->
-                                                <div class="option-box">
-                                                    <div class="radio-wrap">
-                                                        <input type="radio" name="registration_type" id="type3">
-                                                        <label for="type3">Student Participant</label>
-                                                    </div>
-                                                    <span class="price-text">(€750)</span>
-                                                </div>
-
-                                                <!-- Option 4 -->
-                                                <div class="option-box">
-                                                    <div class="radio-wrap">
-                                                        <input type="radio" name="registration_type" id="type4">
-                                                        <label for="type4">Company Participant</label>
-                                                    </div>
-                                                    <span class="price-text">(€1100)</span>
-                                                </div>
+                                               
 
                                                 <button type="submit" class="next-btn mt-4">Next</button>
                                             </div>
@@ -525,6 +491,41 @@
                                 <div class="registration-type-wrapper">
                                   <label class="form-label fw-semibold mb-2">Registration Type</label>
                                 <!-- Academic Participant -->
+                                   <!-- Option 1 -->
+                                                <div class="option-box">
+                                                    <div class="radio-wrap">
+                                                        <input type="radio" name="registration_type" id="type1">
+                                                        <label for="type1">Academic Participant</label>
+                                                    </div>
+                                                    <span class="price-text">(€950)</span>
+                                                </div>
+
+                                                <!-- Option 2 -->
+                                                <div class="option-box">
+                                                    <div class="radio-wrap">
+                                                        <input type="radio" name="registration_type" id="type2" checked>
+                                                        <label for="type2">IAAM Member</label>
+                                                    </div>
+                                                    <span class="price-text">(€850)</span>
+                                                </div>
+
+                                                <!-- Option 3 -->
+                                                <div class="option-box">
+                                                    <div class="radio-wrap">
+                                                        <input type="radio" name="registration_type" id="type3">
+                                                        <label for="type3">Student Participant</label>
+                                                    </div>
+                                                    <span class="price-text">(€750)</span>
+                                                </div>
+
+                                                <!-- Option 4 -->
+                                                <div class="option-box">
+                                                    <div class="radio-wrap">
+                                                        <input type="radio" name="registration_type" id="type4">
+                                                        <label for="type4">Company Participant</label>
+                                                    </div>
+                                                    <span class="price-text">(€1100)</span>
+                                                </div>
                                 <label class="reg-row">
                                     <input type="radio" name="reg_type" value="academic" data-price="950"
                                     class="reg-radio summary-regtype">
@@ -536,12 +537,12 @@
 
                                 <!-- IAAM Member -->
                                 <label class="reg-row">
-                                <input type="radio" name="reg_type" value="member" data-price="850"
-                                class="reg-radio summary-regtype">
-                                <div class="reg-box">
-                                <span>IAAM Member</span>
-                                <strong>€850</strong>
-                                </div>
+                                    <input type="radio" name="reg_type" value="member" data-price="850"
+                                    class="reg-radio summary-regtype">
+                                    <div class="reg-box">
+                                    <span>IAAM Member</span>
+                                    <strong>€850</strong>
+                                    </div>
                                 </label>
 
                                 <!-- Student Participant -->
