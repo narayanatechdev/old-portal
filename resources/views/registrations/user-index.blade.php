@@ -444,49 +444,6 @@
                         <!-- STEP 3 -->
                         <div class="step-pane d-none" id="step-3">
                             <h3 class="mb-3" style="color:#143f60;">Conference Bookings</h3>
-
-                                 <div class="step-container">
-                                        <div class="row">
-
-                                            <!-- LEFT SIDE -->
-                                            <div class="col-md-8">
-                                                <h2 class="section-title">Conference Bookings</h2>
-
-                                                <h5 class="mb-3" style="font-weight:700;">Registration Type</h5>
-
-                                               
-
-                                                <button type="submit" class="next-btn mt-4">Next</button>
-                                            </div>
-
-                                            <!-- RIGHT SUMMARY -->
-                                            <div class="col-md-4">
-                                                <div class="summary-card">
-                                                    <h5>Registration Summary</h5>
-                                                    <p style="margin-bottom:4px;">Registration Type<br><strong>Company Participant</strong></p>
-                                                    <p>€1100</p>
-                                                    <hr>
-                                                    <p style="margin-bottom:4px;">Accommodation Category<br><strong>Shared Room</strong></p>
-                                                    <p style="margin-bottom:4px;">Accommodation Type<br><strong>Economy Room</strong></p>
-                                                    <p>€200 (2 nights)</p>
-                                                    <hr>
-                                                    <div class="d-flex justify-content-between">
-                                                        <strong>Subtotal</strong>
-                                                        <span>€1550</span>
-                                                    </div>
-                                                    <div class="d-flex justify-content-between">
-                                                        <strong>Admin Fee</strong>
-                                                        <span>€124</span>
-                                                    </div>
-                                                    <div class="d-flex justify-content-between mt-2" style="font-size:18px;font-weight:700;">
-                                                        <strong>Total</strong>
-                                                        <span>€1674</span>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-
                             <div class="row g-3">
                                 <div class="registration-type-wrapper">
                                   <label class="form-label fw-semibold mb-2">Registration Type</label>
