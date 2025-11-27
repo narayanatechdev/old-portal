@@ -1,691 +1,428 @@
 @extends('layouts.afterlogin')
 
 @section('content')
-<style>
-    /* ---------- Stepper ---------- */
-    .stepper {
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 20px 0 30px;
-    }
-
-    .stepper .step-wrapper {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 18px;
-    }
-
-    .step-item {
-        text-align: center;
-        width: 120px; /* gives space for label */
-        min-width: 120px;
-    }
-
-    .step-circle {
-        width: 56px;
-        height: 56px;
-        border-radius: 50%;
-        background: transparent;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        border: 2px solid #e3edf7; /* pale border */
-        color: #93a6bb;
-        font-weight: 700;
-        font-size: 18px;
-        margin: 0 auto;
-        position: relative;
-        transition: all .22s ease;
-    }
-
-    .step-circle .number { display: inline-block; }
-    /* Completed circle shows check mark */
-    .step-circle.completed { background: #143f60; border-color: #143f60; color: #fff; }
-    .step-circle.completed .number { display: none; }
-    .step-circle.completed::after {
-        content: "✓";
-        font-size: 18px;
-        line-height: 1;
-        color: #ffffff;
-        position: absolute;
-    }
-
-    /* Active circle */
-    .step-circle.active {
-        background: #143f60;
-        border-color: #143f60;
-        color: #fff;
-        transform: scale(1.05);
-    }
-
-    .step-label {
-        font-size: 13px;
-        margin-top: 8px;
-        color: #9fb0c3;
-        line-height: 1.15;
-    }
-
-    .step-label.active {
-        color: #143f60;
-        font-weight: 600;
-    }
-
-    /* line between steps */
-    .step-line {
-        height: 4px;
-        width: 120px;
-        background: #e6eef7;
-        border-radius: 3px;
-        margin-top: 26px; /* align with circle center */
-        transition: background .22s ease;
-    }
-    .step-line.active { background: #143f60; }
-
-    /* Card/form layout */
-    .reg-card {
-        border-radius: 12px;
-        overflow: visible;
-    }
-    .reg-card .card-body { padding: 36px; }
-
-    /* summary card */
-    #summaryCard { border-radius: 12px; }
-
-    /* small helper */
-    .helper-note {
-        background: #eef6fb;
-        padding: 14px 16px;
-        border-radius: 8px;
-        color: #355066;
-        margin-bottom: 18px;
-    }
-
-    /* form field muted style like image */
-    .form-control, .form-select {
-        border-radius: 8px;
-        background: #f6f9fb;
-        border: 1px solid #e9f0f6;
-        /* padding: 10px 12px; */
-    }
-
-    
-    /* .btn-next {
-        background: #143f60;
-        border: none;
-        color: #fff;
-        border-radius: 8px;
-        padding: 8px 18px;
-    } */
-
-    .btn-prev {
-        background: transparent;
-        border: 1px solid #e3edf7;
-        color: #143f60;
-        border-radius: 8px;
-        padding: 8px 18px;
-    } 
-
-    .next-btn {
-        background-color: #0a2540;
-        border-radius: 8px;
-        color:#fff;
-        padding-inline: 25px;
-        justify-content: center;
-        align-items: center;
-        text-align: center;
-    }
-
-    /* Registration Type List */
-.registration-type-wrapper {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.reg-row {
-    display: block;
-    width: 100%;
-    cursor: pointer;
-}
-
-.reg-row input[type="radio"] {
-    display: none;
-}
-
-.reg-box {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: #f6f9fb;
-    border: 1px solid #e3edf7;
-    padding: 14px 16px;
-    border-radius: 10px;
-    transition: all .25s ease;
-    font-size: 15px;
-    color: #143f60;
-}
-
-.reg-box strong {
-    font-weight: 600;
-}
-
-.reg-row:hover .reg-box {
-    border-color: #143f60;
-}
-
-/* ACTIVE STATE like your UI */
-.reg-row input[type="radio"]:checked + .reg-box {
-    border-color: #143f60;
-    background: #eef6fb;
-}
-
-
-    /* responsive spacing */
-    @media (max-width: 991px) {
-        .step-item { min-width: 90px; width: 90px; }
-        .stepper .step-wrapper { gap: 6px; }
-        .step-line { width: 40px; }
-    }
-</style>
-
-<div class="container py-5">
-
-    <h4 class="text-center fw-semibold mb-1">IAAM Conference Registration</h4>
-    <p class="text-center text-muted mb-4">Complete your registration in 5 simple steps</p>
-
-    <!-- STEP BAR -->
-    <div class="stepper">
-        <div class="step-wrapper">
-
-            <div class="step-item text-center">
-                <div class="step-circle" data-step="1"><span class="number">1</span></div>
-                <small class="text-muted d-block mt-1 step-label" data-label-for="1">Participant<br>Information</small>
-            </div>
-
-            <div class="step-line" data-line="1"></div>
-
-            <div class="step-item text-center">
-                <div class="step-circle" data-step="2"><span class="number">2</span></div>
-                <small class="text-muted d-block mt-1 step-label" data-label-for="2">Organization &<br>Invoice Details</small>
-            </div>
-
-            <div class="step-line" data-line="2"></div>
-
-            <div class="step-item text-center">
-                <div class="step-circle" data-step="3"><span class="number">3</span></div>
-                <small class="text-muted d-block mt-1 step-label" data-label-for="3">Conference<br>Bookings</small>
-            </div>
-
-            <div class="step-line" data-line="3"></div>
-
-            <div class="step-item text-center">
-                <div class="step-circle" data-step="4"><span class="number">4</span></div>
-                <small class="text-muted d-block mt-1 step-label" data-label-for="4">Pre & Post<br>Conference Bookings</small>
-            </div>
-
-            <div class="step-line" data-line="4"></div>
-
-            <div class="step-item text-center">
-                <div class="step-circle" data-step="5"><span class="number">5</span></div>
-                <small class="text-muted d-block mt-1 step-label" data-label-for="5">Review &<br>Confirmation</small>
-            </div>
-
+<link rel="stylesheet" href="{{ asset('css/registration.css') }}">
+   <div class="container">
+        <div class="header">
+            <h1>IAAM Conference Registration System</h1>
+            <p class="subtitle">International Conference 2025</p>
         </div>
-    </div>
 
-    <!-- FORM + SUMMARY -->
-    <div class="row g-4">
-        <div class="col-lg-8">
-            <div class="card reg-card shadow-sm">
-                <div class="card-body">
-
-                    <form method="POST" action="{{ route('user.congress.store') }}" id="regForm">
-                        @csrf
-
-                        <!-- STEP 1 -->
-                        <div class="step-pane" id="step-1">
-                            <h3 class="mb-3" style="color:#143f60;">Participant Information</h3>
-
-                            <div class="helper-note">
-                                <small>Please enter all information in English without special characters.</small>
-                            </div>
-
-                            <div class="row g-3">
-                                <div class="col-md-6">
-                                    <label class="form-label small fw-semibold">Congress Name</label>
-                                    <select name="event_id" id="event_id" class="form-control">
-                                        <option value="">Please Select Congress Name</option>
-                                        @foreach($events as $event)
-                                        <option value="{{ $event->id }}" 
-                                            {{ request('event_id') == $event->id ? 'selected' : '' }}>{{ $event->name }}
-                                        </option>
-                                        @endforeach
-                                    </select>
-                                </div>
-
-                                <div class="col-md-6">
-                                    <label class="form-label small fw-semibold">First Name</label>
-                                    <input class="form-control summary-first" name="first_name" placeholder="Enter first name" value="{{$user->first_name}}">
-                                </div>
-
-                                <div class="col-md-6">
-                                    <label class="form-label small fw-semibold">Last Name</label>
-                                    <input class="form-control summary-last" name="last_name" placeholder="Enter last name" value="{{$user->last_name}}">
-                                </div>
-
-                                <div class="col-md-6">
-                                    <label class="form-label small fw-semibold">Gender</label>
-                                    @php
-                                        $gender = strtolower(trim(old('gender', $user->gender)));
-                                    @endphp
-
-                                    <select class="form-select summary-gender" name="gender">
-                                        <option value="">Select gender</option>
-                                        <option value="Male" {{ $gender === 'male' ? 'selected' : '' }}>Male</option>
-                                        <option value="Female" {{ $gender === 'female' ? 'selected' : '' }}>Female</option>
-                                        <option value="Other" {{ $gender === 'other' ? 'selected' : '' }}>Other</option>
-                                    </select>
-                                </div>
-
-                                <div class="col-md-6">
-                                    <label class="form-label small fw-semibold">Date of Birth</label>
-                                    <input type="date" class="form-control summary-dob" name="dob" placeholder="Date of Birth" value="{{$user->date_of_birth}}">
-                                </div>
-
-                                <div class="col-md-6">
-                                    <label class="form-label small fw-semibold">Nationality</label>
-                                    <select class="form-select summary-nationality" name="nationality">
-                                        <option value="">Select nationality</option>
-                                        <option>India</option>
-                                        <option>United Kingdom</option>
-                                        <option>United States</option>
-                                    </select>
-                                </div>
-
-                                <div class="col-md-6">
-                                    <label class="form-label small fw-semibold">Meal Option</label>
-                                    <select class="form-select summary-meal" name="meal_option">
-                                        <option value="">Select meal preference</option>
-                                        <option>Veg</option>
-                                        <option>Non-Veg</option>
-                                        <option>Vegan</option>
-                                    </select>
-                                </div>
-
-                                <div class="col-12">
-                                    <label class="form-label small fw-semibold">Dietary Requirements (Optional)</label>
-                                    <textarea class="form-control summary-dietary" name="dietary" rows="2" placeholder="Please specify any dietary restrictions or allergies"></textarea>
-                                </div>
-                            </div>
-
-                            <div class="mt-4 d-flex justify-content-end">
-                                <button type="button" class="btn btn-next next-btn" data-next="2">Next</button>
-                            </div>
-                        </div>
-
-                        <!-- STEP 2 -->
-                        <div class="step-pane d-none" id="step-2">
-                            <h3 class="mb-3" style="color:#143f60;">Organization & Invoice Details</h3>
-
-                            <div class="helper-note">
-                                <small>Please enter all information in English without special characters.</small>
-                            </div>
-
-                            <div class="row g-3">
-                                <div class="col-12">
-                                    <label class="form-label small fw-semibold">Organization / Institution Name</label>
-                                    <input class="form-control summary-org" name="organization" placeholder="Enter organization name">
-                                </div>
-
-                                <div class="col-md-6">
-                                    <label class="form-label small fw-semibold">Department / Division (Optional)</label>
-                                    <input class="form-control summary-dept" name="department" placeholder="Enter department">
-                                </div>
-
-                                <div class="col-md-6">
-                                    <label class="form-label small fw-semibold">Position / Title (Optional)</label>
-                                    <input class="form-control summary-designation" name="designation" placeholder="Enter position">
-                                </div>
-
-                                <div class="col-12">
-                                    <label class="form-label small fw-semibold">VAT Number (Optional)</label>
-                                    <input class="form-control summary-vat" name="vat" placeholder="Enter VAT number">
-                                </div>
-
-                                <div class="col-12">
-                                    <label class="form-label small fw-semibold">Notes for Invoice / Affiliation Line</label>
-                                    <textarea class="form-control summary-notes" name="invoice_notes" rows="3" placeholder="Enter any additional notes for your invoice or affiliation details"></textarea>
-                                </div>
-                            </div>
-
-                            <div class="mt-4 d-flex justify-content-between">
-                                <button type="button" class="btn btn-prev prev-btn" data-prev="1">Back</button>
-                                <button type="button" class="btn btn-next next-btn" data-next="3">Next</button>
-                            </div>
-                        </div>
-
-                        <!-- STEP 3 -->
-                        <div class="step-pane d-none" id="step-3">
-                            <h3 class="mb-3" style="color:#143f60;">Conference Bookings</h3>
-
-
-
-                            <div class="row g-3">
-                                <div class="registration-type-wrapper">
-                                  <label class="form-label fw-semibold mb-2">Registration Type</label>
-                                <!-- Academic Participant -->
-                                <label class="reg-row">
-                                    <input type="radio" name="reg_type" value="academic" data-price="950"
-                                    class="reg-radio summary-regtype">
-                                    <div class="reg-box">
-                                        <span>Academic Participant</span>
-                                        <strong>€950</strong>
-                                    </div>
-                                </label>
-
-                                <!-- IAAM Member -->
-                                <label class="reg-row">
-                                <input type="radio" name="reg_type" value="member" data-price="850"
-                                class="reg-radio summary-regtype">
-                                <div class="reg-box">
-                                <span>IAAM Member</span>
-                                <strong>€850</strong>
-                                </div>
-                                </label>
-
-                                <!-- Student Participant -->
-                                <label class="reg-row">
-                                <input type="radio" name="reg_type" value="student" data-price="750"
-                                class="reg-radio summary-regtype">
-                                <div class="reg-box">
-                                <span>Student Participant</span>
-                                <strong>€750</strong>
-                                </div>
-                                </label>
-
-                                <!-- Company Participant -->
-                                <label class="reg-row">
-                                <input type="radio" name="reg_type" value="company" data-price="1100"
-                                class="reg-radio summary-regtype">
-                                <div class="reg-box">
-                                <span>Company Participant</span>
-                                <strong>€1100</strong>
-                                </div>
-                                </label>
-
-                                </div>
-                                <div class="col-md-6">
-                                    <label class="form-label small fw-semibold">Registration Type</label>
-                                    <select class="form-select summary-regtype" name="reg_type">
-                                        <option value="">Select type</option>
-                                        <option value="standard">Standard</option>
-                                        <option value="student">Student</option>
-                                        <option value="speaker">Speaker</option>
-                                    </select>
-                                </div>
-
-                                <div class="col-md-6">
-                                    <label class="form-label small fw-semibold">Price</label>
-                                    <input class="form-control summary-price" name="price" type="number" placeholder="0">
-                                </div>
-
-                                <div class="col-12">
-                                    <label class="form-label small fw-semibold">Any special requests</label>
-                                    <textarea class="form-control summary-special" name="special_requests" rows="2" placeholder="If you require anything special during the conference"></textarea>
-                                </div>
-                            </div>
-
-                            <div class="mt-4 d-flex justify-content-between">
-                                <button type="button" class="btn btn-prev prev-btn" data-prev="2">Back</button>
-                                <button type="button" class="btn btn-next next-btn" data-next="4">Next</button>
-                            </div>
-                        </div>
-
-                        <!-- STEP 4 -->
-                        <div class="step-pane d-none" id="step-4">
-                            <h3 class="mb-3" style="color:#143f60;">Pre & Post Conference Bookings</h3>
-
-                            <div class="row g-3">
-                                <div class="col-md-6">
-                                    <label class="form-label small fw-semibold">Accommodation Type</label>
-                                    <select class="form-select summary-acctype" name="accommodation_type">
-                                        <option value="">Select type</option>
-                                        <option value="none">None</option>
-                                        <option value="single">Single Room</option>
-                                        <option value="double">Double Room</option>
-                                    </select>
-                                </div>
-
-                                <div class="col-md-6">
-                                    <label class="form-label small fw-semibold">Accommodation Price</label>
-                                    <input class="form-control summary-accprice" name="accommodation_price" type="number" placeholder="0">
-                                </div>
-
-                                <div class="col-12">
-                                    <label class="form-label small fw-semibold">Extra notes</label>
-                                    <textarea class="form-control summary-acccmt" name="accommodation_notes" rows="2" placeholder="Any notes regarding accommodation"></textarea>
-                                </div>
-                            </div>
-
-                            <div class="mt-4 d-flex justify-content-between">
-                                <button type="button" class="btn btn-prev prev-btn" data-prev="3">Back</button>
-                                <button type="button" class="btn btn-next next-btn" data-next="5">Next</button>
-                            </div>
-                        </div>
-
-                        <!-- STEP 5 -->
-                        <div class="step-pane d-none" id="step-5">
-                            <h3 class="mb-3" style="color:#143f60;">Review & Confirmation</h3>
-
-                            <p class="text-muted">Please review your details below and click Submit to finalize your registration.</p>
-
-                            <!-- small summary in main column as well -->
-                            <div class="card p-3 mb-3" style="border-radius:10px; background:#f8fbff;">
-                                <div><strong>Participant:</strong> <span class="summary-inline-name">—</span></div>
-                                <div><strong>Registration:</strong> <span class="summary-inline-regtype">—</span></div>
-                                <div><strong>Accommodation:</strong> <span class="summary-inline-acctype">—</span></div>
-                                <div><strong>Total:</strong> <span class="summary-inline-total">—</span></div>
-                            </div>
-
-                            <div class="mt-4 d-flex justify-content-between">
-                                <button type="button" class="btn btn-prev prev-btn" data-prev="4">Back</button>
-                                <button type="submit" class="btn btn-next">Submit</button>
-                            </div>
-                        </div>
-
-                    </form>
-
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-step active" data-step="1">
+                    <div class="step-number">1</div>
+                    <div class="step-label">Participant Info</div>
+                </div>
+                <div class="progress-line"></div>
+                <div class="progress-step" data-step="2">
+                    <div class="step-number">2</div>
+                    <div class="step-label">Organization</div>
+                </div>
+                <div class="progress-line"></div>
+                <div class="progress-step" data-step="3">
+                    <div class="step-number">3</div>
+                    <div class="step-label">Conference Bookings</div>
+                </div>
+                <div class="progress-line"></div>
+                <div class="progress-step" data-step="4">
+                    <div class="step-number">4</div>
+                    <div class="step-label">Arrangements</div>
+                </div>
+                <div class="progress-line"></div>
+                <div class="progress-step" data-step="5">
+                    <div class="step-number">5</div>
+                    <div class="step-label">Review & Payment</div>
                 </div>
             </div>
         </div>
 
-        <!-- RIGHT SUMMARY -->
-        <div class="col-lg-4">
-            <div id="summaryCard" class="card shadow-sm d-none" style="position:sticky; top:24px; border-radius:12px;">
-                <div class="card-body">
-                    <h5 class="fw-semibold mb-3">Summary</h5>
+        <div class="main-content">
+            <div class="content-wrapper">
+                <!-- Registration Form -->
+                <form id="registrationForm" method="POST" action="{{ route('registration.submit') }}">
+                    @csrf
 
-                    <ul class="list-group list-group-flush small">
-                        <li class="list-group-item d-flex justify-content-between align-items-center">
-                            <span>Event</span>
-                            <strong class="summary-event-txt">—</strong>
-                        </li>
-                        <li class="list-group-item d-flex justify-content-between align-items-center">
-                            <span>Name</span>
-                            <strong class="summary-name-txt">—</strong>
-                        </li>
-                        <li class="list-group-item d-flex justify-content-between align-items-center">
-                            <span>Gender</span>
-                            <strong class="summary-gender-txt">—</strong>
-                        </li>
-                        <li class="list-group-item d-flex justify-content-between align-items-center">
-                            <span>Organization</span>
-                            <strong class="summary-org-txt">—</strong>
-                        </li>
-                        <li class="list-group-item d-flex justify-content-between align-items-center">
-                            <span>Registration</span>
-                            <strong class="summary-regtype-txt">—</strong>
-                        </li>
-                        <li class="list-group-item d-flex justify-content-between align-items-center">
-                            <span>Price</span>
-                            <strong class="summary-price-txt">0</strong>
-                        </li>
-                        <li class="list-group-item d-flex justify-content-between align-items-center">
-                            <span>Accommodation</span>
-                            <strong class="summary-acctype-txt">—</strong>
-                        </li>
-                        <li class="list-group-item d-flex justify-content-between align-items-center bg-light">
-                            <span class="fw-semibold">Total</span>
-                            <strong class="summary-total-txt fw-semibold">0</strong>
-                        </li>
-                    </ul>
+                    <!-- Step 1: Participant Information -->
+                    <div class="step-content active" id="step1">
+                        <div class="card">
+                            <h2>Participant Information</h2>
+                            
+                            <div class="form-group">
+                                <label for="title">Title *</label>
+                                <select id="title" name="title" required>
+                                    <option value="">Select Title</option>
+                                    <option value="Prof.">Prof.</option>
+                                    <option value="Dr.">Dr.</option>
+                                    <option value="Mr.">Mr.</option>
+                                    <option value="Ms.">Ms.</option>
+                                    <option value="Mrs.">Mrs.</option>
+                                </select>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="firstName">First Name *</label>
+                                    <input type="text" id="firstName" name="first_name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="lastName">Last Name *</label>
+                                    <input type="text" id="lastName" name="last_name" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">Email Address *</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="phone">Phone Number *</label>
+                                    <input type="tel" id="phone" name="phone" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="country">Country *</label>
+                                    <select id="country" name="country" required>
+                                        <option value="">Select Country</option>
+                                        <option value="USA">United States</option>
+                                        <option value="UK">United Kingdom</option>
+                                        <option value="Canada">Canada</option>
+                                        <option value="Germany">Germany</option>
+                                        <option value="France">France</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="participantType">Participant Type *</label>
+                                <select id="participantType" name="participant_type" required>
+                                    <option value="">Select Type</option>
+                                    <option value="academic">Academic/Researcher</option>
+                                    <option value="industry">Industry Professional</option>
+                                    <option value="student">Student</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Organization & Invoice Details -->
+                    <div class="step-content" id="step2">
+                        <div class="card">
+                            <h2>Organization & Invoice Details</h2>
+                            
+                            <div class="form-group">
+                                <label for="organization">Organization Name *</label>
+                                <input type="text" id="organization" name="organization" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="position">Position/Job Title *</label>
+                                <input type="text" id="position" name="position" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="address">Billing Address *</label>
+                                <textarea id="address" name="address" rows="3" required></textarea>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="city">City *</label>
+                                    <input type="text" id="city" name="city" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="postalCode">Postal Code *</label>
+                                    <input type="text" id="postalCode" name="postal_code" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="vatNumber">VAT/Tax Number (Optional)</label>
+                                <input type="text" id="vatNumber" name="vat_number">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Conference Bookings -->
+                    <div class="step-content" id="step3">
+                        <div class="card">
+                            <h2>Conference Bookings</h2>
+                            
+                            <div class="form-group">
+                                <label for="registrationType">Registration Type *</label>
+                                <select id="registrationType" name="registration_type" required>
+                                    <option value="">Select Registration Type</option>
+                                    <option value="full" data-price="500">Full Conference (€500)</option>
+                                    <option value="virtual" data-price="200">Virtual Attendance (€200)</option>
+                                    <option value="student" data-price="300">Student Rate (€300)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" id="workshopAttendance" name="workshop_attendance" value="1">
+                                    Workshop Attendance (+€100)
+                                </label>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="accommodationType">Accommodation Category *</label>
+                                <select id="accommodationType" name="accommodation_type" required>
+                                    <option value="">Select Accommodation</option>
+                                    <option value="single" data-price="150">Single Room (€150/night)</option>
+                                    <option value="shared" data-price="100">Shared Room (€100/night)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="checkIn">Check-in Date *</label>
+                                    <input type="date" id="checkIn" name="check_in" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="checkOut">Check-out Date *</label>
+                                    <input type="date" id="checkOut" name="check_out" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="accompaniyingPersons">Number of Accompanying Persons</label>
+                                <input type="number" id="accompaniyingPersons" name="accompanying_persons" min="0" max="5" value="0">
+                                <small>Family Room upgrade: €50/night per person</small>
+                            </div>
+
+                            <div class="form-group">
+                                <h3>Conference Add-ons</h3>
+                                <div class="checkbox-group">
+                                    <label>
+                                        <input type="checkbox" name="addons[]" value="gala" data-price="80">
+                                        Gala Dinner (+€80)
+                                    </label>
+                                    <label>
+                                        <input type="checkbox" name="addons[]" value="tour" data-price="50">
+                                        City Tour (+€50)
+                                    </label>
+                                    <label>
+                                        <input type="checkbox" name="addons[]" value="proceedings" data-price="30">
+                                        Conference Proceedings (+€30)
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Pre & Post Conference Arrangements -->
+                    <div class="step-content" id="step4">
+                        <div class="card">
+                            <h2>Pre & Post Conference Arrangements</h2>
+                            
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" id="airportTransfer" name="airport_transfer" value="1">
+                                    Airport Transfer Service (+€40)
+                                </label>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="dietaryRequirements">Dietary Requirements</label>
+                                <textarea id="dietaryRequirements" name="dietary_requirements" rows="3" placeholder="Please specify any dietary restrictions or allergies"></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="specialRequests">Special Requests or Accessibility Needs</label>
+                                <textarea id="specialRequests" name="special_requests" rows="3" placeholder="Any special requirements or accessibility needs"></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <h3>Pre-Conference Workshop</h3>
+                                <label>
+                                    <input type="checkbox" id="preWorkshop" name="pre_workshop" value="1">
+                                    Attend Pre-Conference Workshop (+€120)
+                                </label>
+                            </div>
+
+                            <div class="form-group">
+                                <h3>Post-Conference Tour</h3>
+                                <label>
+                                    <input type="checkbox" id="postTour" name="post_tour" value="1">
+                                    Join Post-Conference Regional Tour (+€200)
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 5: Review & Payment -->
+                    <div class="step-content" id="step5">
+                        <div class="card">
+                            <h2>Review & Confirm Registration</h2>
+                            
+                            <div class="review-section">
+                                <h3>Participant Details</h3>
+                                <div class="review-item">
+                                    <span class="review-label">Name:</span>
+                                    <span class="review-value" id="reviewName">-</span>
+                                </div>
+                                <div class="review-item">
+                                    <span class="review-label">Email:</span>
+                                    <span class="review-value" id="reviewEmail">-</span>
+                                </div>
+                                <div class="review-item">
+                                    <span class="review-label">Phone:</span>
+                                    <span class="review-value" id="reviewPhone">-</span>
+                                </div>
+                                <div class="review-item">
+                                    <span class="review-label">Country:</span>
+                                    <span class="review-value" id="reviewCountry">-</span>
+                                </div>
+                            </div>
+
+                            <div class="review-section">
+                                <h3>Organization Details</h3>
+                                <div class="review-item">
+                                    <span class="review-label">Organization:</span>
+                                    <span class="review-value" id="reviewOrganization">-</span>
+                                </div>
+                                <div class="review-item">
+                                    <span class="review-label">Position:</span>
+                                    <span class="review-value" id="reviewPosition">-</span>
+                                </div>
+                                <div class="review-item">
+                                    <span class="review-label">Address:</span>
+                                    <span class="review-value" id="reviewAddress">-</span>
+                                </div>
+                            </div>
+
+                            <div class="review-section">
+                                <h3>Registration Summary</h3>
+                                <div class="review-item">
+                                    <span class="review-label">Registration Type:</span>
+                                    <span class="review-value" id="reviewRegType">-</span>
+                                </div>
+                                <div class="review-item">
+                                    <span class="review-label">Accommodation:</span>
+                                    <span class="review-value" id="reviewAccommodation">-</span>
+                                </div>
+                                <div class="review-item">
+                                    <span class="review-label">Add-ons:</span>
+                                    <span class="review-value" id="reviewAddons">None</span>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="promoCode">Promotional Code (Optional)</label>
+                                <div class="promo-code-group">
+                                    <input type="text" id="promoCode" name="promo_code" placeholder="Enter promo code">
+                                    <button type="button" class="btn-apply" id="applyPromoBtn">Apply</button>
+                                </div>
+                                <small id="promoMessage" class="promo-message"></small>
+                            </div>
+
+                            <div class="total-summary">
+                                <div class="summary-row">
+                                    <span>Subtotal:</span>
+                                    <span id="reviewSubtotal">€0.00</span>
+                                </div>
+                                <div class="summary-row">
+                                    <span>Admin & Processing Fee (8%)*:</span>
+                                    <span id="reviewAdminFee">€0.00</span>
+                                </div>
+                                <div class="summary-row discount-row" id="discountRow" style="display: none;">
+                                    <span>Discount:</span>
+                                    <span id="reviewDiscount">-€0.00</span>
+                                </div>
+                                <div class="summary-row total-row">
+                                    <span>Total Amount:</span>
+                                    <span id="reviewTotal">€0.00</span>
+                                </div>
+                                <p class="fee-note">* Administrative & Processing Fee covers payment gateway charges, currency conversion, and manual processing costs.</p>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="policy-acceptance">
+                                    <input type="checkbox" id="policyAcceptance" name="policy_acceptance" required>
+                                    I accept the <a href="#" target="_blank">Terms and Conditions</a> and <a href="#" target="_blank">Privacy Policy</a> *
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Navigation Buttons -->
+                    <div class="button-container">
+                        <button type="button" class="btn btn-secondary" id="prevBtn" style="display: none;">Previous</button>
+                        <button type="button" class="btn btn-primary" id="nextBtn">Next</button>
+                        <button type="submit" class="btn btn-primary" id="submitBtn" style="display: none;">Proceed to Payment</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Registration Summary Sidebar -->
+            <div class="sidebar" id="registrationSummary" style="display: none;">
+                <div class="sidebar-card">
+                    <h3>Registration Summary</h3>
+                    
+                    <div class="summary-item" id="summaryRegType" style="display: none;">
+                        <div class="summary-label">Registration</div>
+                        <div class="summary-details">
+                            <span class="summary-name" id="summaryRegTypeName">-</span>
+                            <span class="summary-price" id="summaryRegTypePrice">€0.00</span>
+                        </div>
+                    </div>
+
+                    <div class="summary-item" id="summaryWorkshop" style="display: none;">
+                        <div class="summary-label">Workshop</div>
+                        <div class="summary-details">
+                            <span class="summary-name">Workshop Attendance</span>
+                            <span class="summary-price">€100.00</span>
+                        </div>
+                    </div>
+
+                    <div class="summary-item" id="summaryAccommodation" style="display: none;">
+                        <div class="summary-label">Accommodation</div>
+                        <div class="summary-details">
+                            <span class="summary-name" id="summaryAccommodationName">-</span>
+                            <span class="summary-price" id="summaryAccommodationPrice">€0.00</span>
+                        </div>
+                    </div>
+
+                    <div class="summary-item" id="summaryFamilyRoom" style="display: none;">
+                        <div class="summary-label">Family Room</div>
+                        <div class="summary-details">
+                            <span class="summary-name" id="summaryFamilyRoomName">-</span>
+                            <span class="summary-price" id="summaryFamilyRoomPrice">€0.00</span>
+                        </div>
+                    </div>
+
+                    <div id="summaryAddonsContainer"></div>
+
+                    <div class="summary-divider"></div>
+
+                    <div class="summary-total">
+                        <div class="summary-row">
+                            <span>Subtotal:</span>
+                            <span id="summarySubtotal">€0.00</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Admin Fee (8%):</span>
+                            <span id="summaryAdminFee">€0.00</span>
+                        </div>
+                        <div class="summary-row discount-row" id="summaryDiscountRow" style="display: none;">
+                            <span>Discount:</span>
+                            <span id="summaryDiscount">-€0.00</span>
+                        </div>
+                        <div class="summary-row total-amount">
+                            <span>Total:</span>
+                            <span id="summaryTotal">€0.00</span>
+                        </div>
+                    </div>
+
+                    <p class="summary-note">* 8% Administrative & Processing Fee included</p>
                 </div>
             </div>
         </div>
-
     </div>
-</div>
-
-<script>
-    (function () {
-        const totalSteps = 5;
-        let current = 1;
-
-        // selectors
-        const circles = Array.from(document.querySelectorAll('.step-circle'));
-        const lines = Array.from(document.querySelectorAll('.step-line'));
-        const labels = Array.from(document.querySelectorAll('.step-label'));
-
-        function clamp(n, min, max){ return Math.max(min, Math.min(max, n)); }
-
-        function updateStepper(step) {
-            step = clamp(step, 1, totalSteps);
-            // update circles: completed / active / default
-            circles.forEach(c => {
-                const s = Number(c.getAttribute('data-step'));
-                c.classList.remove('active','completed');
-                if (s < step) c.classList.add('completed');
-                else if (s === step) c.classList.add('active');
-            });
-
-            // update lines
-            lines.forEach(l => {
-                const idx = Number(l.getAttribute('data-line'));
-                if (idx < step) l.classList.add('active'); else l.classList.remove('active');
-            });
-
-            // label colors
-            labels.forEach(lbl => {
-                lbl.classList.remove('active');
-                const forStep = Number(lbl.getAttribute('data-label-for'));
-                if (forStep === step) lbl.classList.add('active');
-            });
-
-            // show/hide panes
-            for(let i=1;i<=totalSteps;i++){
-                const pane = document.getElementById('step-'+i);
-                if (!pane) continue;
-                if (i === step) pane.classList.remove('d-none'); else pane.classList.add('d-none');
-            }
-
-            // summary card visible for steps 3,4,5
-            const summaryCard = document.getElementById('summaryCard');
-            if (step >= 3) summaryCard.classList.remove('d-none'); else summaryCard.classList.add('d-none');
-
-            // update inline summary in step 5
-            document.querySelectorAll('.summary-inline-name').forEach(el => el.innerText = composeName());
-            document.querySelectorAll('.summary-inline-regtype').forEach(el => el.innerText = (document.querySelector('.summary-regtype')?.value || '—'));
-            document.querySelectorAll('.summary-inline-acctype').forEach(el => el.innerText = (document.querySelector('.summary-acctype')?.value || '—'));
-            document.querySelectorAll('.summary-inline-total').forEach(el => el.innerText = formatMoney(getTotal()));
-        }
-
-        function formatMoney(v){
-            if (v === null || v === undefined || isNaN(v)) return '0';
-            return Number(v).toLocaleString(undefined, {minimumFractionDigits:0, maximumFractionDigits:2});
-        }
-
-        function getTotal(){
-            const price = parseFloat(document.querySelector('.summary-price')?.value) || 0;
-            const acc = parseFloat(document.querySelector('.summary-accprice')?.value) || 0;
-            return price + acc;
-        }
-
-        function composeName(){
-            const fn = (document.querySelector('.summary-first')?.value || '').trim();
-            const ln = (document.querySelector('.summary-last')?.value || '').trim();
-            return (fn || ln) ? (fn + ' ' + ln).trim() : '—';
-        }
-
-        // initial render
-        updateStepper(current);
-        updateSummary();
-
-        // Next / Prev handlers (delegated)
-        document.addEventListener('click', function(e){
-            if (e.target.matches('.next-btn') || e.target.closest('.next-btn')) {
-                const btn = e.target.closest('.next-btn');
-                const next = btn.getAttribute('data-next');
-                if (next) {
-                    current = Number(next);
-                } else {
-                    current = clamp(current+1, 1, totalSteps);
-                }
-                updateStepper(current);
-                updateSummary();
-            }
-
-            if (e.target.matches('.prev-btn') || e.target.closest('.prev-btn')) {
-                const btn = e.target.closest('.prev-btn');
-                const prev = btn.getAttribute('data-prev');
-                if (prev) current = Number(prev);
-                else current = clamp(current-1, 1, totalSteps);
-                updateStepper(current);
-                updateSummary();
-            }
-        });
-
-        // allow clicking circles to jump (optional)
-        circles.forEach(c => {
-            c.addEventListener('click', () => {
-                const s = Number(c.getAttribute('data-step'));
-                current = s;
-                updateStepper(current);
-            });
-        });
-
-        // update summary fields live
-        const watched = Array.from(document.querySelectorAll('.summary-event, .summary-first, .summary-last, .summary-gender, .summary-org, .summary-price, .summary-acctype, .summary-accprice, .summary-meal'));
-        watched.forEach(w => w.addEventListener('input', updateSummary));
-        watched.forEach(w => w.addEventListener('change', updateSummary));
-
-        function updateSummary(){
-            document.querySelectorAll('.summary-event-txt').forEach(el => el.innerText = (document.querySelector('.summary-event')?.value || '—'));
-            document.querySelectorAll('.summary-name-txt').forEach(el => el.innerText = composeName());
-            document.querySelectorAll('.summary-gender-txt').forEach(el => el.innerText = (document.querySelector('.summary-gender')?.value || '—'));
-            document.querySelectorAll('.summary-org-txt').forEach(el => el.innerText = (document.querySelector('.summary-org')?.value || '—'));
-            const price = parseFloat(document.querySelector('.summary-price')?.value) || 0;
-            document.querySelectorAll('.summary-price-txt').forEach(el => el.innerText = formatMoney(price));
-            document.querySelectorAll('.summary-regtype-txt').forEach(el => el.innerText = (document.querySelector('.summary-regtype')?.value || '—'));
-            document.querySelectorAll('.summary-acctype-txt').forEach(el => el.innerText = (document.querySelector('.summary-acctype')?.value || '—'));
-            const acc = parseFloat(document.querySelector('.summary-accprice')?.value) || 0;
-            const total = price + acc;
-            document.querySelectorAll('.summary-total-txt').forEach(el => el.innerText = formatMoney(total));
-            // inline summary for step 5
-            document.querySelectorAll('.summary-inline-name').forEach(el => el.innerText = composeName());
-            document.querySelectorAll('.summary-inline-total').forEach(el => el.innerText = formatMoney(total));
-        }
-
-        // keep stepper and summary synchronized when page first loads
-        updateStepper(current);
-
-        // prevent form submission default for testing (remove in production)
-        // document.getElementById('regForm').addEventListener('submit', function(e){
-        //     e.preventDefault();
-        //     alert('Form submitted (demo)'); // remove or replace with real submit
-        // });
-
-    })();
-</script>
-
+    <script src="{{ asset('js/registration.js') }}"></script>
 @endsection
