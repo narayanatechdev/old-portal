@@ -197,7 +197,7 @@
     .option-box {
         border: 1px solid #e4e7ec;
         border-radius: 14px;
-        padding: 18px 22px;
+        padding: 5px 22px;
         margin-bottom: 15px;
         display: flex;
         justify-content: space-between;
