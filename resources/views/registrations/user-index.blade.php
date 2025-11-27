@@ -222,8 +222,8 @@
 
     .radio-wrap label {
         margin-left: 12px;
-        font-size: 18px;
-        font-weight: 500;
+        font-size: 14px;
+        font-weight: 500 !important;
     }
 
     .price-text {
