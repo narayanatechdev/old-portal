@@ -504,16 +504,6 @@
                                         <label for="accommodationType1">Single Room</label>
                                     </div>
                                 </div>
-
-                                <!-- Option 3 -->
-                                <div class="option-box">
-                                    <div class="radio-wrap">
-                                        <input type="radio" name="accommodation_type" id="accommodationType3">
-                                        <label for="accommodationType3">Single Room</label>
-                                    </div>
-                                </div>
-
-                                <!-- Option 4 -->
                                 
                             </div>
 
