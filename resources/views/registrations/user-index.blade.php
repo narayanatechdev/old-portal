@@ -642,19 +642,55 @@
             const registrationPrice = selectedRegType ? selectedRegType.nextElementSibling.innerText : '0';
 
             // Get selected accommodation type
+            // const selectedAccType = Array.from(accommodationTypeRadios).find(r => r.checked);
+            // const accommodationName = selectedAccType ? selectedAccType.labels[0].innerText : '—';
+            // const accommodationPrice = selectedAccType ? selectedAccType.nextElementSibling.innerText : '0';
+
+            // // Update side summary for registration and accommodation
+            // document.querySelector('.summary-regtype-txt').innerText = registrationName;
+            // document.querySelector('.summary-price-txt').innerText = registrationPrice;
+            // document.querySelector('.summary-acctype-txt').innerText = accommodationName;
+
+            // const total = parseFloat(registrationPrice.replace('€', '').trim()) + parseFloat(accommodationPrice.replace('€', '').trim());
+            // document.querySelector('.summary-total-txt').innerText = formatMoney(total);
+
+            // Get all the radio buttons for registration and accommodation
+            const registrationTypeRadios = document.querySelectorAll('input[name="registration_type"]');
+            const accommodationTypeRadios = document.querySelectorAll('input[name="accommodation_type"]');
+
+            // Get selected registration type and price
+            const selectedRegType = Array.from(registrationTypeRadios).find(r => r.checked);
+            const registrationName = selectedRegType ? selectedRegType.labels[0].innerText : '—';
+            const registrationPrice = selectedRegType 
+                ? selectedRegType.closest('.option-box').querySelector('.price-text').innerText 
+                : '0';
+
+            // Get selected accommodation type and price
             const selectedAccType = Array.from(accommodationTypeRadios).find(r => r.checked);
             const accommodationName = selectedAccType ? selectedAccType.labels[0].innerText : '—';
-            const accommodationPrice = selectedAccType ? selectedAccType.nextElementSibling.innerText : '0';
+            const accommodationPrice = selectedAccType 
+                ? selectedAccType.closest('.option-box').querySelector('.price-text').innerText 
+                : '0';
 
-            // Update side summary for registration and accommodation
+            // Update the summary section with selected values
             document.querySelector('.summary-regtype-txt').innerText = registrationName;
             document.querySelector('.summary-price-txt').innerText = registrationPrice;
             document.querySelector('.summary-acctype-txt').innerText = accommodationName;
 
-            const total = parseFloat(registrationPrice.replace('€', '').trim()) + parseFloat(accommodationPrice.replace('€', '').trim());
-            document.querySelector('.summary-total-txt').innerText = formatMoney(total);
+            // Calculate the total price
+            const registrationPriceNum = parseFloat(registrationPrice.replace('€', '').replace(',', '').trim());
+            const accommodationPriceNum = parseFloat(accommodationPrice.replace('€', '').replace(',', '').trim());
+            const total = registrationPriceNum + accommodationPriceNum;
+
+            // Update the total price in the summary
+            document.querySelector('.summary-total-txt').innerText = newformatMoney(total);
+
+            // Format money function (example
         }
 
+        function newformatMoney(amount) {
+            return '€' + amount.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,');
+        }
         // Event listeners for changes in registration type and accommodation type
         registrationTypeRadios.forEach(radio => {
             radio.addEventListener('change', updateSummary);
