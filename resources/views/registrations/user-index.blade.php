@@ -183,7 +183,34 @@
     <!-- STEP BAR -->
     <div class="stepper">
         <div class="step-wrapper">
-            <!-- Step items here (same as your provided code) -->
+            <div class="step-item text-center">
+                <div class="step-circle" data-step="1"><span class="number">1</span></div>
+                <small class="text-muted d-block mt-1 step-label" data-label-for="1">Participant<br>Information</small>
+            </div>
+            <div class="step-line" data-line="1"></div>
+
+            <div class="step-item text-center">
+                <div class="step-circle" data-step="2"><span class="number">2</span></div>
+                <small class="text-muted d-block mt-1 step-label" data-label-for="2">Organization &<br>Invoice Details</small>
+            </div>
+            <div class="step-line" data-line="2"></div>
+
+            <div class="step-item text-center">
+                <div class="step-circle" data-step="3"><span class="number">3</span></div>
+                <small class="text-muted d-block mt-1 step-label" data-label-for="3">Conference<br>Bookings</small>
+            </div>
+            <div class="step-line" data-line="3"></div>
+
+            <div class="step-item text-center">
+                <div class="step-circle" data-step="4"><span class="number">4</span></div>
+                <small class="text-muted d-block mt-1 step-label" data-label-for="4">Pre & Post<br>Conference Bookings</small>
+            </div>
+            <div class="step-line" data-line="4"></div>
+
+            <div class="step-item text-center">
+                <div class="step-circle" data-step="5"><span class="number">5</span></div>
+                <small class="text-muted d-block mt-1 step-label" data-label-for="5">Review &<br>Confirmation</small>
+            </div>
         </div>
     </div>
 
@@ -195,38 +222,160 @@
                     <form method="POST" action="{{ route('user.congress.store') }}" id="regForm">
                         @csrf
 
-                        <!-- STEP 1 -->
+                        <!-- STEP 1: Participant Information -->
                         <div class="step-pane" id="step-1">
-                            <!-- Participant Information Fields (same as your provided code) -->
+                            <h3 class="mb-3" style="color:#143f60;">Participant Information</h3>
+
+                            <div class="helper-note">
+                                <small>Please enter all information in English without special characters.</small>
+                            </div>
+
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-semibold">Congress Name</label>
+                                    <select name="event_id" id="event_id" class="form-control">
+                                        <option value="">Please Select Congress Name</option>
+                                        @foreach($events as $event)
+                                        <option value="{{ $event->id }}" 
+                                            {{ request('event_id') == $event->id ? 'selected' : '' }}>{{ $event->name }}
+                                        </option>
+                                        @endforeach
+                                    </select>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-semibold">First Name</label>
+                                    <input class="form-control summary-first" name="first_name" placeholder="Enter first name" value="{{$user->first_name}}">
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-semibold">Last Name</label>
+                                    <input class="form-control summary-last" name="last_name" placeholder="Enter last name" value="{{$user->last_name}}">
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-semibold">Gender</label>
+                                    @php
+                                        $gender = strtolower(trim(old('gender', $user->gender)));
+                                    @endphp
+
+                                    <select class="form-select summary-gender" name="gender">
+                                        <option value="">Select gender</option>
+                                        <option value="Male" {{ $gender === 'male' ? 'selected' : '' }}>Male</option>
+                                        <option value="Female" {{ $gender === 'female' ? 'selected' : '' }}>Female</option>
+                                        <option value="Other" {{ $gender === 'other' ? 'selected' : '' }}>Other</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-semibold">Date of Birth</label>
+                                    <input type="date" class="form-control summary-dob" name="dob" placeholder="Date of Birth" value="{{$user->date_of_birth}}">
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-semibold">Nationality</label>
+                                    <select class="form-select summary-nationality" name="nationality">
+                                        <option value="">Select nationality</option>
+                                        <option>India</option>
+                                        <option>United Kingdom</option>
+                                        <option>United States</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-semibold">Meal Option</label>
+                                    <select class="form-select summary-meal" name="meal_option">
+                                        <option value="">Select meal preference</option>
+                                        <option>Veg</option>
+                                        <option>Non-Veg</option>
+                                        <option>Vegan</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-12">
+                                    <label class="form-label small fw-semibold">Dietary Requirements (Optional)</label>
+                                    <textarea class="form-control summary-dietary" name="dietary" rows="2" placeholder="Please specify any dietary restrictions or allergies"></textarea>
+                                </div>
+                            </div>
+
                             <div class="mt-4 d-flex justify-content-end">
                                 <button type="button" class="btn btn-next next-btn" data-next="2">Next</button>
                             </div>
                         </div>
 
-                        <!-- STEP 2 -->
+                        <!-- STEP 2: Organization & Invoice Details -->
                         <div class="step-pane d-none" id="step-2">
-                            <!-- Organization & Invoice Details (same as your provided code) -->
+                            <h3 class="mb-3" style="color:#143f60;">Organization & Invoice Details</h3>
+
+                            <div class="helper-note">
+                                <small>Please enter all information in English without special characters.</small>
+                            </div>
+
+                            <div class="row g-3">
+                                <div class="col-12">
+                                    <label class="form-label small fw-semibold">Organization / Institution Name</label>
+                                    <input class="form-control summary-org" name="organization" placeholder="Enter organization name">
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-semibold">Department / Division (Optional)</label>
+                                    <input class="form-control summary-dept" name="department" placeholder="Enter department">
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-semibold">Position / Title (Optional)</label>
+                                    <input class="form-control summary-designation" name="designation" placeholder="Enter position">
+                                </div>
+
+                                <div class="col-12">
+                                    <label class="form-label small fw-semibold">VAT Number (Optional)</label>
+                                    <input class="form-control summary-vat" name="vat" placeholder="Enter VAT number">
+                                </div>
+
+                                <div class="col-12">
+                                    <label class="form-label small fw-semibold">Notes for Invoice / Affiliation Line</label>
+                                    <textarea class="form-control summary-notes" name="invoice_notes" rows="3" placeholder="Enter any additional notes for your invoice or affiliation details"></textarea>
+                                </div>
+                            </div>
+
                             <div class="mt-4 d-flex justify-content-between">
                                 <button type="button" class="btn btn-prev prev-btn" data-prev="1">Back</button>
                                 <button type="button" class="btn btn-next next-btn" data-next="3">Next</button>
                             </div>
                         </div>
 
-                        <!-- STEP 3 -->
+                        <!-- STEP 3: Conference Bookings -->
                         <div class="step-pane d-none" id="step-3">
                             <h3 class="mb-3" style="color:#143f60;">Conference Bookings</h3>
                             <div class="row g-3">
                                 <div class="registration-type-wrapper">
-                                  <label class="form-label fw-semibold mb-2">Registration Type</label>
-                                  <div class="option-box">
-                                      <div class="radio-wrap">
-                                          <input type="radio" name="registration_type" id="type1" value="Company Participant">
-                                          <label for="type1">Company Participant</label>
-                                      </div>
-                                      <span class="price-text">€1100</span>
-                                  </div>
+                                    <label class="form-label fw-semibold mb-2">Registration Type</label>
+                                    <div class="option-box">
+                                        <div class="radio-wrap">
+                                            <input type="radio" name="registration_type" id="type1" value="Company Participant">
+                                            <label for="type1">Company Participant</label>
+                                        </div>
+                                        <span class="price-text">€1100</span>
+                                    </div>
                                 </div>
-                                <!-- Accommodation and other fields (same as your provided code) -->
+
+                                <h4 class="mb-3" style="color:#143f60;">Accommodation Selection</h4>
+                                <label class="form-label fw-semibold mb-2">Select Accommodation Category</label>
+                                <div class="option-box">
+                                    <div class="radio-wrap">
+                                        <input type="radio" name="accommodation_type" id="accommodationType1" value="Shared Room">
+                                        <label for="accommodationType1">Shared Room</label>
+                                    </div>
+                                    <span class="price-text">€100/night</span>
+                                </div>
+
+                                <div class="option-box">
+                                    <div class="radio-wrap">
+                                        <input type="radio" name="accommodation_type" id="accommodationType2" value="Single Room">
+                                        <label for="accommodationType2">Single Room</label>
+                                    </div>
+                                    <span class="price-text">€150/night</span>
+                                </div>
                             </div>
 
                             <div class="mt-4 d-flex justify-content-between">
@@ -235,16 +384,16 @@
                             </div>
                         </div>
 
-                        <!-- STEP 4 -->
+                        <!-- STEP 4: Pre & Post Conference Bookings -->
                         <div class="step-pane d-none" id="step-4">
-                            <!-- Pre & Post Conference Bookings (same as your provided code) -->
+                            <!-- Pre & Post Conference Fields (same as your provided code) -->
                             <div class="mt-4 d-flex justify-content-between">
                                 <button type="button" class="btn btn-prev prev-btn" data-prev="3">Back</button>
                                 <button type="button" class="btn btn-next next-btn" data-next="5">Next</button>
                             </div>
                         </div>
 
-                        <!-- STEP 5 (Review and Confirmation) -->
+                        <!-- STEP 5: Review & Confirmation -->
                         <div class="step-pane d-none" id="step-5">
                             <h3 class="mb-3" style="color:#143f60;">Review & Confirmation</h3>
                             <p class="text-muted">Please review your details below and click Submit to finalize your registration.</p>
@@ -253,7 +402,7 @@
                             <div id="summaryCard" class="card shadow-sm" style="position:sticky; top:24px; border-radius:12px;">
                                 <div class="card-body">
                                     <h5 class="fw-semibold mb-3">Registration Summary</h5>
-                                    <!-- Summary content (updated dynamically using JavaScript) -->
+                                    <!-- Summary content updated dynamically using JavaScript -->
                                     <div><strong>Registration Type</strong><br><span class="summary-regtype-txt">—</span></div>
                                     <div><strong>Accommodation Category</strong><br><span class="summary-acctype-txt">—</span></div>
                                     <div><strong>Accommodation Type</strong><br><span class="summary-accommodation-type-txt">—</span></div>
@@ -319,8 +468,6 @@
 </div>
 
 <script>
-    // JavaScript to handle dynamic summary updates (same logic from earlier)
-
     (function () {
         const registrationTypeRadios = document.querySelectorAll('input[name="registration_type"]');
         const accommodationTypeRadios = document.querySelectorAll('input[name="accommodation_type"]');
