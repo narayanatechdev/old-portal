@@ -485,25 +485,36 @@
                                                 </div>
 
                                 </div>
-                                <div class="col-md-6">
-                                    <label class="form-label small fw-semibold">Registration Type</label>
-                                    <select class="form-select summary-regtype" name="reg_type">
-                                        <option value="">Select type</option>
-                                        <option value="standard">Standard</option>
-                                        <option value="student">Student</option>
-                                        <option value="speaker">Speaker</option>
-                                    </select>
+
+                                <h4 class="mb-3" style="color:#143f60;">Accommodation Selection<</h4>
+
+                                <label class="form-label fw-semibold mb-2">Select Accommodation Category</label>
+
+                                <div class="option-box">
+                                    <div class="radio-wrap">
+                                        <input type="radio" name="accommodation_type" id="accommodationType1">
+                                        <label for="accommodationType1">Shared Room (With same gender)</label>
+                                    </div>
                                 </div>
 
-                                <div class="col-md-6">
-                                    <label class="form-label small fw-semibold">Price</label>
-                                    <input class="form-control summary-price" name="price" type="number" placeholder="0">
+                                <!-- Option 2 -->
+                                 <div class="option-box">
+                                    <div class="radio-wrap">
+                                        <input type="radio" name="accommodation_type" id="accommodationType2">
+                                        <label for="accommodationType1">Single Room</label>
+                                    </div>
                                 </div>
 
-                                <div class="col-12">
-                                    <label class="form-label small fw-semibold">Any special requests</label>
-                                    <textarea class="form-control summary-special" name="special_requests" rows="2" placeholder="If you require anything special during the conference"></textarea>
+                                <!-- Option 3 -->
+                                <div class="option-box">
+                                    <div class="radio-wrap">
+                                        <input type="radio" name="accommodation_type" id="accommodationType3">
+                                        <label for="accommodationType3">Single Room</label>
+                                    </div>
                                 </div>
+
+                                <!-- Option 4 -->
+                                
                             </div>
 
                             <div class="mt-4 d-flex justify-content-between">
