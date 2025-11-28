@@ -637,9 +637,9 @@
 
         function updateSummary() {
             // Get selected registration type
-            const selectedRegType = Array.from(registrationTypeRadios).find(r => r.checked);
-            const registrationName = selectedRegType ? selectedRegType.labels[0].innerText : '—';
-            const registrationPrice = selectedRegType ? selectedRegType.nextElementSibling.innerText : '0';
+            //const selectedRegType = Array.from(registrationTypeRadios).find(r => r.checked);
+            //const registrationName = selectedRegType ? selectedRegType.labels[0].innerText : '—';
+            //const registrationPrice = selectedRegType ? selectedRegType.nextElementSibling.innerText : '0';
 
             // Get selected accommodation type
             // const selectedAccType = Array.from(accommodationTypeRadios).find(r => r.checked);
