@@ -109,15 +109,6 @@
         /* padding: 10px 12px; */
     }
 
-    
-    /* .btn-next {
-        background: #143f60;
-        border: none;
-        color: #fff;
-        border-radius: 8px;
-        padding: 8px 18px;
-    } */
-
     .btn-prev {
         background: transparent;
         border: 1px solid #e3edf7;
@@ -137,61 +128,47 @@
     }
 
     /* Registration Type List */
-.registration-type-wrapper {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.reg-row {
-    display: block;
-    width: 100%;
-    cursor: pointer;
-}
-
-.reg-row input[type="radio"] {
-    display: none;
-}
-
-.reg-box {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: #f6f9fb;
-    border: 1px solid #e3edf7;
-    padding: 14px 16px;
-    border-radius: 10px;
-    transition: all .25s ease;
-    font-size: 15px;
-    color: #143f60;
-}
-
-.reg-box strong {
-    font-weight: 600;
-}
-
-.reg-row:hover .reg-box {
-    border-color: #143f60;
-}
-
-/* ACTIVE STATE like your UI */
-.reg-row input[type="radio"]:checked + .reg-box {
-    border-color: #143f60;
-    background: #eef6fb;
-}
-
-
-.step-container {
-        max-width: 1200px;
-        margin: auto;
-        padding: 20px 0;
+    .registration-type-wrapper {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
     }
 
-    .section-title {
-        font-size: 32px;
-        font-weight: 700;
-        color: #0a2540;
-        margin-bottom: 30px;
+    .reg-row {
+        display: block;
+        width: 100%;
+        cursor: pointer;
+    }
+
+    .reg-row input[type="radio"] {
+        display: none;
+    }
+
+    .reg-box {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #f6f9fb;
+        border: 1px solid #e3edf7;
+        padding: 14px 16px;
+        border-radius: 10px;
+        transition: all .25s ease;
+        font-size: 15px;
+        color: #143f60;
+    }
+
+    .reg-box strong {
+        font-weight: 600;
+    }
+
+    .reg-row:hover .reg-box {
+        border-color: #143f60;
+    }
+
+    /* ACTIVE STATE like your UI */
+    .reg-row input[type="radio"]:checked + .reg-box {
+        border-color: #143f60;
+        background: #eef6fb;
     }
 
     .option-box {
@@ -213,17 +190,6 @@
     .option-box input[type="radio"]:checked + label {
         font-weight: 600;
         color: #0a2540;
-    }
-
-    .radio-wrap {
-        display: flex;
-        align-items: center;
-    }
-
-    .radio-wrap label {
-        margin-left: 12px;
-        font-size: 14px;
-        font-weight: 500 !important;
     }
 
     .price-text {
@@ -273,40 +239,34 @@
     <!-- STEP BAR -->
     <div class="stepper">
         <div class="step-wrapper">
-
             <div class="step-item text-center">
                 <div class="step-circle" data-step="1"><span class="number">1</span></div>
                 <small class="text-muted d-block mt-1 step-label" data-label-for="1">Participant<br>Information</small>
             </div>
-
             <div class="step-line" data-line="1"></div>
 
             <div class="step-item text-center">
                 <div class="step-circle" data-step="2"><span class="number">2</span></div>
                 <small class="text-muted d-block mt-1 step-label" data-label-for="2">Organization &<br>Invoice Details</small>
             </div>
-
             <div class="step-line" data-line="2"></div>
 
             <div class="step-item text-center">
                 <div class="step-circle" data-step="3"><span class="number">3</span></div>
                 <small class="text-muted d-block mt-1 step-label" data-label-for="3">Conference<br>Bookings</small>
             </div>
-
             <div class="step-line" data-line="3"></div>
 
             <div class="step-item text-center">
                 <div class="step-circle" data-step="4"><span class="number">4</span></div>
                 <small class="text-muted d-block mt-1 step-label" data-label-for="4">Pre & Post<br>Conference Bookings</small>
             </div>
-
             <div class="step-line" data-line="4"></div>
 
             <div class="step-item text-center">
                 <div class="step-circle" data-step="5"><span class="number">5</span></div>
                 <small class="text-muted d-block mt-1 step-label" data-label-for="5">Review &<br>Confirmation</small>
             </div>
-
         </div>
     </div>
 
@@ -446,47 +406,46 @@
                             <h3 class="mb-3" style="color:#143f60;">Conference Bookings</h3>
                             <div class="row g-3">
                                 <div class="registration-type-wrapper">
-                                  <label class="form-label fw-semibold mb-2">Registration Type</label>
-                                <!-- Academic Participant -->
-                                   <!-- Option 1 -->
-                                                <div class="option-box">
-                                                    <div class="radio-wrap">
-                                                        <input type="radio" name="registration_type" id="type1">
-                                                        <label for="type1">Academic Participant</label>
-                                                    </div>
-                                                    <span class="price-text">€950</span>
-                                                </div>
+                                    <label class="form-label fw-semibold mb-2">Registration Type</label>
 
-                                                <!-- Option 2 -->
-                                                <div class="option-box">
-                                                    <div class="radio-wrap">
-                                                        <input type="radio" name="registration_type" id="type2" checked>
-                                                        <label for="type2">IAAM Member</label>
-                                                    </div>
-                                                    <span class="price-text">€850</span>
-                                                </div>
+                                    <!-- Academic Participant -->
+                                    <div class="option-box">
+                                        <div class="radio-wrap">
+                                            <input type="radio" name="registration_type" id="type1">
+                                            <label for="type1">Academic Participant</label>
+                                        </div>
+                                        <span class="price-text">€950</span>
+                                    </div>
 
-                                                <!-- Option 3 -->
-                                                <div class="option-box">
-                                                    <div class="radio-wrap">
-                                                        <input type="radio" name="registration_type" id="type3">
-                                                        <label for="type3">Student Participant</label>
-                                                    </div>
-                                                    <span class="price-text">€750</span>
-                                                </div>
+                                    <!-- Option 2 -->
+                                    <div class="option-box">
+                                        <div class="radio-wrap">
+                                            <input type="radio" name="registration_type" id="type2" checked>
+                                            <label for="type2">IAAM Member</label>
+                                        </div>
+                                        <span class="price-text">€850</span>
+                                    </div>
 
-                                                <!-- Option 4 -->
-                                                <div class="option-box">
-                                                    <div class="radio-wrap">
-                                                        <input type="radio" name="registration_type" id="type4">
-                                                        <label for="type4">Company Participant</label>
-                                                    </div>
-                                                    <span class="price-text">€1100</span>
-                                                </div>
+                                    <!-- Option 3 -->
+                                    <div class="option-box">
+                                        <div class="radio-wrap">
+                                            <input type="radio" name="registration_type" id="type3">
+                                            <label for="type3">Student Participant</label>
+                                        </div>
+                                        <span class="price-text">€750</span>
+                                    </div>
 
+                                    <!-- Option 4 -->
+                                    <div class="option-box">
+                                        <div class="radio-wrap">
+                                            <input type="radio" name="registration_type" id="type4">
+                                            <label for="type4">Company Participant</label>
+                                        </div>
+                                        <span class="price-text">€1100</span>
+                                    </div>
                                 </div>
 
-                                <h4 class="mb-3" style="color:#143f60;">Accommodation Selection<</h4>
+                                <h4 class="mb-3" style="color:#143f60;">Accommodation Selection</h4>
 
                                 <label class="form-label fw-semibold mb-2">Select Accommodation Category</label>
 
@@ -504,7 +463,6 @@
                                         <label for="accommodationType1">Single Room</label>
                                     </div>
                                 </div>
-                                
                             </div>
 
                             <div class="mt-4 d-flex justify-content-between">
@@ -628,6 +586,10 @@
         const lines = Array.from(document.querySelectorAll('.step-line'));
         const labels = Array.from(document.querySelectorAll('.step-label'));
 
+        // Registration and Accommodation fields
+        const registrationTypeRadios = document.querySelectorAll('input[name="registration_type"]');
+        const accommodationTypeRadios = document.querySelectorAll('input[name="accommodation_type"]');
+
         function clamp(n, min, max){ return Math.max(min, Math.min(max, n)); }
 
         function updateStepper(step) {
@@ -635,7 +597,7 @@
             // update circles: completed / active / default
             circles.forEach(c => {
                 const s = Number(c.getAttribute('data-step'));
-                c.classList.remove('active','completed');
+                c.classList.remove('active', 'completed');
                 if (s < step) c.classList.add('completed');
                 else if (s === step) c.classList.add('active');
             });
@@ -654,43 +616,56 @@
             });
 
             // show/hide panes
-            for(let i=1;i<=totalSteps;i++){
-                const pane = document.getElementById('step-'+i);
+            for (let i = 1; i <= totalSteps; i++) {
+                const pane = document.getElementById('step-' + i);
                 if (!pane) continue;
                 if (i === step) pane.classList.remove('d-none'); else pane.classList.add('d-none');
             }
 
-            // summary card visible for steps 3,4,5
+            // summary card visible for steps 3, 4, 5
             const summaryCard = document.getElementById('summaryCard');
             if (step >= 3) summaryCard.classList.remove('d-none'); else summaryCard.classList.add('d-none');
 
             // update inline summary in step 5
-            document.querySelectorAll('.summary-inline-name').forEach(el => el.innerText = composeName());
-            document.querySelectorAll('.summary-inline-regtype').forEach(el => el.innerText = (document.querySelector('.summary-regtype')?.value || '—'));
-            document.querySelectorAll('.summary-inline-acctype').forEach(el => el.innerText = (document.querySelector('.summary-acctype')?.value || '—'));
-            document.querySelectorAll('.summary-inline-total').forEach(el => el.innerText = formatMoney(getTotal()));
+            updateSummary();
         }
 
         function formatMoney(v){
             if (v === null || v === undefined || isNaN(v)) return '0';
-            return Number(v).toLocaleString(undefined, {minimumFractionDigits:0, maximumFractionDigits:2});
+            return Number(v).toLocaleString(undefined, {minimumFractionDigits: 0, maximumFractionDigits: 2});
         }
 
-        function getTotal(){
-            const price = parseFloat(document.querySelector('.summary-price')?.value) || 0;
-            const acc = parseFloat(document.querySelector('.summary-accprice')?.value) || 0;
-            return price + acc;
+        function updateSummary() {
+            // Get selected registration type
+            const selectedRegType = Array.from(registrationTypeRadios).find(r => r.checked);
+            const registrationName = selectedRegType ? selectedRegType.labels[0].innerText : '—';
+            const registrationPrice = selectedRegType ? selectedRegType.nextElementSibling.innerText : '0';
+
+            // Get selected accommodation type
+            const selectedAccType = Array.from(accommodationTypeRadios).find(r => r.checked);
+            const accommodationName = selectedAccType ? selectedAccType.labels[0].innerText : '—';
+            const accommodationPrice = selectedAccType ? selectedAccType.nextElementSibling.innerText : '0';
+
+            // Update side summary for registration and accommodation
+            document.querySelector('.summary-regtype-txt').innerText = registrationName;
+            document.querySelector('.summary-price-txt').innerText = registrationPrice;
+            document.querySelector('.summary-acctype-txt').innerText = accommodationName;
+
+            const total = parseFloat(registrationPrice.replace('€', '').trim()) + parseFloat(accommodationPrice.replace('€', '').trim());
+            document.querySelector('.summary-total-txt').innerText = formatMoney(total);
         }
 
-        function composeName(){
-            const fn = (document.querySelector('.summary-first')?.value || '').trim();
-            const ln = (document.querySelector('.summary-last')?.value || '').trim();
-            return (fn || ln) ? (fn + ' ' + ln).trim() : '—';
-        }
+        // Event listeners for changes in registration type and accommodation type
+        registrationTypeRadios.forEach(radio => {
+            radio.addEventListener('change', updateSummary);
+        });
 
-        // initial render
+        accommodationTypeRadios.forEach(radio => {
+            radio.addEventListener('change', updateSummary);
+        });
+
+        // Initial render
         updateStepper(current);
-        updateSummary();
 
         // Next / Prev handlers (delegated)
         document.addEventListener('click', function(e){
@@ -700,23 +675,21 @@
                 if (next) {
                     current = Number(next);
                 } else {
-                    current = clamp(current+1, 1, totalSteps);
+                    current = clamp(current + 1, 1, totalSteps);
                 }
                 updateStepper(current);
-                updateSummary();
             }
 
             if (e.target.matches('.prev-btn') || e.target.closest('.prev-btn')) {
                 const btn = e.target.closest('.prev-btn');
                 const prev = btn.getAttribute('data-prev');
                 if (prev) current = Number(prev);
-                else current = clamp(current-1, 1, totalSteps);
+                else current = clamp(current - 1, 1, totalSteps);
                 updateStepper(current);
-                updateSummary();
             }
         });
 
-        // allow clicking circles to jump (optional)
+        // Allow clicking circles to jump (optional)
         circles.forEach(c => {
             c.addEventListener('click', () => {
                 const s = Number(c.getAttribute('data-step'));
@@ -725,37 +698,13 @@
             });
         });
 
-        // update summary fields live
+        // Update summary fields live
         const watched = Array.from(document.querySelectorAll('.summary-event, .summary-first, .summary-last, .summary-gender, .summary-org, .summary-price, .summary-acctype, .summary-accprice, .summary-meal'));
         watched.forEach(w => w.addEventListener('input', updateSummary));
         watched.forEach(w => w.addEventListener('change', updateSummary));
 
-        function updateSummary(){
-            document.querySelectorAll('.summary-event-txt').forEach(el => el.innerText = (document.querySelector('.summary-event')?.value || '—'));
-            document.querySelectorAll('.summary-name-txt').forEach(el => el.innerText = composeName());
-            document.querySelectorAll('.summary-gender-txt').forEach(el => el.innerText = (document.querySelector('.summary-gender')?.value || '—'));
-            document.querySelectorAll('.summary-org-txt').forEach(el => el.innerText = (document.querySelector('.summary-org')?.value || '—'));
-            const price = parseFloat(document.querySelector('.summary-price')?.value) || 0;
-            document.querySelectorAll('.summary-price-txt').forEach(el => el.innerText = formatMoney(price));
-            document.querySelectorAll('.summary-regtype-txt').forEach(el => el.innerText = (document.querySelector('.summary-regtype')?.value || '—'));
-            document.querySelectorAll('.summary-acctype-txt').forEach(el => el.innerText = (document.querySelector('.summary-acctype')?.value || '—'));
-            const acc = parseFloat(document.querySelector('.summary-accprice')?.value) || 0;
-            const total = price + acc;
-            document.querySelectorAll('.summary-total-txt').forEach(el => el.innerText = formatMoney(total));
-            // inline summary for step 5
-            document.querySelectorAll('.summary-inline-name').forEach(el => el.innerText = composeName());
-            document.querySelectorAll('.summary-inline-total').forEach(el => el.innerText = formatMoney(total));
-        }
-
-        // keep stepper and summary synchronized when page first loads
-        updateStepper(current);
-
-        // prevent form submission default for testing (remove in production)
-        // document.getElementById('regForm').addEventListener('submit', function(e){
-        //     e.preventDefault();
-        //     alert('Form submitted (demo)'); // remove or replace with real submit
-        // });
-
+        // Initial render of the summary
+        updateSummary();
     })();
 </script>
 
