@@ -210,6 +210,11 @@
         float: right;
     }
 
+    #dinner .option-box{
+      background: #f3f3f3;
+      border: #999 1px solid;
+    }
+
     @media (max-width: 991px) {
         .step-item { min-width: 90px; width: 90px; }
         .stepper .step-wrapper { gap: 6px; }
@@ -513,7 +518,7 @@
                                 <div id="dinner" class="registration-type-wrapper">
                                     <div class="option-box">
                                         <div class="radio-wrap">
-                                            <input type="checkbox" name="choosedinner" id="choosedinner">
+                                            <input type="checkbox" name="choosedinner" id="choosedinner" checked>
                                             <label for="choosedinner">Dinner (Mandatory)</label>
                                         </div>
                                         <span class="price-text">€75/night</span>
