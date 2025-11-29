@@ -510,6 +510,32 @@
                                         <span class="price-text">€550/night</span>
                                     </div>
                                 </div>
+                                <div id="dinner" class="registration-type-wrapper">
+                                    <div class="option-box">
+                                        <div class="radio-wrap">
+                                            <input type="checkbox" name="choosedinner" id="choosedinner">
+                                            <label for="choosedinner">Dinner (Mandatory)</label>
+                                        </div>
+                                        <span class="price-text">€75/night</span>
+                                    </div>
+                                </div>
+                                <h4 class="mb-3" style="color:#143f60;">Optional Add-ons</h4>
+                                <div id="optional-add-ons" class="registration-type-wrapper">
+                                    <div class="option-box">
+                                        <div class="radio-wrap">
+                                            <input type="checkbox" name="optional-add-ons1" id="optional-add-ons1">
+                                            <label for="optional-add-ons1">Sightseeing Tour - Helsinki</label>
+                                        </div>
+                                        <span class="price-text">€50</span>
+                                    </div>
+                                    <div class="option-box">
+                                        <div class="radio-wrap">
+                                            <input type="checkbox" name="optional-add-ons2" id="optional-add-ons2">
+                                            <label for="optional-add-ons2">Sightseeing Tour – Stockholm</label>
+                                        </div>
+                                        <span class="price-text">€50</span>
+                                    </div>
+                                </div>
                             </div>
 
                             <div class="mt-4 d-flex justify-content-between">
