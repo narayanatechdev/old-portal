@@ -487,14 +487,14 @@
                                         <span class="price-text">€250/night</span>
                                     </div>
                                 </div>
-                            </div>
-                            <div id="single">
-                                <div class="option-box">
+                                 <div id="single">
+                                    <div class="option-box">
                                         <div class="radio-wrap">
-                                            <input type="radio" name="choose_accommodation_type" id="chooseaccommodationType4">
-                                            <label for="chooseaccommodationType4">Economy Room</label>
+                                                <input type="radio" name="choose_accommodation_type" id="chooseaccommodationType4">
+                                                <label for="chooseaccommodationType4">Economy Room</label>
+                                            </div>
+                                            <span class="price-text">€250/night</span>
                                         </div>
-                                        <span class="price-text">€250/night</span>
                                     </div>
                                     <div class="option-box">
                                         <div class="radio-wrap">
@@ -524,7 +524,9 @@
                                         </div>
                                         <span class="price-text">€550/night</span>
                                     </div>
-
+                                 </div>
+                            </div>
+                           
                             <div class="mt-4 d-flex justify-content-between">
                                 <button type="button" class="btn btn-prev prev-btn" data-prev="2">Back</button>
                                 <button type="button" class="btn btn-next next-btn" data-next="4">Next</button>
