@@ -176,6 +176,7 @@
 
     #step-3 label{
      margin:0;
+     font-weight:400;
     }
 
     .price-text {
@@ -427,26 +428,28 @@
                                 </div>
 
                                 <h4 class="mb-3" style="color:#143f60;">Accommodation Selection</h4>
+                                <div class="registration-type-wrapper">
 
-                                <label class="form-label fw-semibold mb-2">Select Accommodation Category</label>
+                                    <label class="form-label fw-semibold mb-2">Select Accommodation Category</label>
 
-                                <div class="option-box">
-                                    <div class="radio-wrap">
-                                        <input type="radio" name="accommodation_type" id="accommodationType1">
-                                        <label for="accommodationType1">Shared Room (With same gender)</label>
+                                    <div class="option-box">
+                                        <div class="radio-wrap">
+                                            <input type="radio" name="accommodation_type" id="accommodationType1">
+                                            <label for="accommodationType1">Shared Room (With same gender)</label>
+                                        </div>
                                     </div>
-                                </div>
 
-                                <div class="option-box">
-                                    <div class="radio-wrap">
-                                        <input type="radio" name="accommodation_type" id="accommodationType2">
-                                        <label for="accommodationType2">Single Room</label>
+                                    <div class="option-box">
+                                        <div class="radio-wrap">
+                                            <input type="radio" name="accommodation_type" id="accommodationType2">
+                                            <label for="accommodationType2">Single Room</label>
+                                        </div>
                                     </div>
-                                </div>
+                                </div>   
 
                                 <label class="form-label fw-semibold mb-2 mt-3">Choose one Accommodation Type (selected accommodation type)</label>
 
-                                <div id="shared">
+                                <div id="shared" class="registration-type-wrapper">
                                     <div class="option-box">
                                         <div class="radio-wrap">
                                             <input type="radio" name="choose_accommodation_type" id="chooseaccommodationType1">
@@ -470,7 +473,7 @@
                                     </div>
                                 </div>
 
-                                <div id="single">
+                                <div id="single" class="registration-type-wrapper">
                                     <div class="option-box">
                                         <div class="radio-wrap">
                                             <input type="radio" name="choose_accommodation_type" id="chooseaccommodationType4">
