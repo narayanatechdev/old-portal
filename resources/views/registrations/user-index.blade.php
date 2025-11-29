@@ -158,7 +158,7 @@
     .option-box {
         border: 1px solid #e4e7ec;
         border-radius: 14px;
-        padding: 5px 22px;
+        padding: 0.5rem 1rem;
         margin-bottom: 15px;
         display: flex;
         justify-content: space-between;
@@ -172,6 +172,10 @@
     .option-box input[type="radio"]:checked + label {
         font-weight: 600;
         color: #0a2540;
+    }
+
+    #step-3 label{
+     margin:0;
     }
 
     .price-text {
