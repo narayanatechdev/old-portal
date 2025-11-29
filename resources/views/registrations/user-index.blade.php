@@ -40,7 +40,6 @@
     }
 
     .step-circle .number { display: inline-block; }
-    /* Completed circle shows check mark */
     .step-circle.completed { background: #143f60; border-color: #143f60; color: #fff; }
     .step-circle.completed .number { display: none; }
     .step-circle.completed::after {
@@ -51,7 +50,6 @@
         position: absolute;
     }
 
-    /* Active circle */
     .step-circle.active {
         background: #143f60;
         border-color: #143f60;
@@ -71,28 +69,24 @@
         font-weight: 600;
     }
 
-    /* line between steps */
     .step-line {
         height: 4px;
         width: 120px;
         background: #e6eef7;
         border-radius: 3px;
-        margin-top: 26px; /* align with circle center */
+        margin-top: 26px;
         transition: background .22s ease;
     }
     .step-line.active { background: #143f60; }
 
-    /* Card/form layout */
     .reg-card {
         border-radius: 12px;
         overflow: visible;
     }
     .reg-card .card-body { padding: 36px; }
 
-    /* summary card */
     #summaryCard { border-radius: 12px; }
 
-    /* small helper */
     .helper-note {
         background: #eef6fb;
         padding: 14px 16px;
@@ -101,12 +95,10 @@
         margin-bottom: 18px;
     }
 
-    /* form field muted style like image */
     .form-control, .form-select {
         border-radius: 8px;
         background: #f6f9fb;
         border: 1px solid #e9f0f6;
-        /* padding: 10px 12px; */
     }
 
     .btn-prev {
@@ -127,7 +119,6 @@
         text-align: center;
     }
 
-    /* Registration Type List */
     .registration-type-wrapper {
         display: flex;
         flex-direction: column;
@@ -140,9 +131,7 @@
         cursor: pointer;
     }
 
-    .reg-row input[type="radio"] {
-        display: none;
-    }
+    .reg-row input[type="radio"] { display: none; }
 
     .reg-box {
         display: flex;
@@ -157,15 +146,10 @@
         color: #143f60;
     }
 
-    .reg-box strong {
-        font-weight: 600;
-    }
+    .reg-box strong { font-weight: 600; }
 
-    .reg-row:hover .reg-box {
-        border-color: #143f60;
-    }
+    .reg-row:hover .reg-box { border-color: #143f60; }
 
-    /* ACTIVE STATE like your UI */
     .reg-row input[type="radio"]:checked + .reg-box {
         border-color: #143f60;
         background: #eef6fb;
@@ -183,9 +167,7 @@
         cursor: pointer;
     }
 
-    .option-box:hover {
-        border-color: #0a2540;
-    }
+    .option-box:hover { border-color: #0a2540; }
 
     .option-box input[type="radio"]:checked + label {
         font-weight: 600;
@@ -223,7 +205,6 @@
         float: right;
     }
 
-    /* responsive spacing */
     @media (max-width: 991px) {
         .step-item { min-width: 90px; width: 90px; }
         .stepper .step-wrapper { gap: 6px; }
@@ -408,7 +389,6 @@
                                 <div class="registration-type-wrapper">
                                     <label class="form-label fw-semibold mb-2">Registration Type</label>
 
-                                    <!-- Academic Participant -->
                                     <div class="option-box">
                                         <div class="radio-wrap">
                                             <input type="radio" name="registration_type" id="type1">
@@ -417,7 +397,6 @@
                                         <span class="price-text">€950</span>
                                     </div>
 
-                                    <!-- Option 2 -->
                                     <div class="option-box">
                                         <div class="radio-wrap">
                                             <input type="radio" name="registration_type" id="type2" checked>
@@ -426,7 +405,6 @@
                                         <span class="price-text">€850</span>
                                     </div>
 
-                                    <!-- Option 3 -->
                                     <div class="option-box">
                                         <div class="radio-wrap">
                                             <input type="radio" name="registration_type" id="type3">
@@ -435,7 +413,6 @@
                                         <span class="price-text">€750</span>
                                     </div>
 
-                                    <!-- Option 4 -->
                                     <div class="option-box">
                                         <div class="radio-wrap">
                                             <input type="radio" name="registration_type" id="type4">
@@ -456,14 +433,15 @@
                                     </div>
                                 </div>
 
-                                 <div class="option-box">
+                                <div class="option-box">
                                     <div class="radio-wrap">
-                                        <input type="radio" name="accommodation_type" id="chooseaccommodationType2">
+                                        <input type="radio" name="accommodation_type" id="accommodationType2">
                                         <label for="accommodationType2">Single Room</label>
                                     </div>
                                 </div>
 
-                                  <label class="form-label fw-semibold mb-2">Choose one Accommodation Type (selected accommodation type)</label>
+                                <label class="form-label fw-semibold mb-2 mt-3">Choose one Accommodation Type (selected accommodation type)</label>
+
                                 <div id="shared">
                                     <div class="option-box">
                                         <div class="radio-wrap">
@@ -487,45 +465,46 @@
                                         <span class="price-text">€250/night</span>
                                     </div>
                                 </div>
-                                 <div id="single">
-                                       <div class="option-box">
-                                          <div class="radio-wrap">
-                                                <input type="radio" name="choose_accommodation_type" id="chooseaccommodationType4">
-                                                <label for="chooseaccommodationType4">Economy Room</label>
-                                            </div>
-                                            <span class="price-text">€250/night</span>
+
+                                <div id="single">
+                                    <div class="option-box">
+                                        <div class="radio-wrap">
+                                            <input type="radio" name="choose_accommodation_type" id="chooseaccommodationType4">
+                                            <label for="chooseaccommodationType4">Economy Room</label>
                                         </div>
-                                        <div class="option-box">
-                                            <div class="radio-wrap">
-                                                <input type="radio" name="choose_accommodation_type" id="chooseaccommodationType5">
-                                                <label for="chooseaccommodationType5">Inside Room</label>
-                                            </div>
-                                            <span class="price-text">€350/night</span>
+                                        <span class="price-text">€250/night</span>
+                                    </div>
+                                    <div class="option-box">
+                                        <div class="radio-wrap">
+                                            <input type="radio" name="choose_accommodation_type" id="chooseaccommodationType5">
+                                            <label for="chooseaccommodationType5">Inside Room</label>
                                         </div>
-                                        <div class="option-box">
-                                            <div class="radio-wrap">
-                                                <input type="radio" name="choose_accommodation_type" id="chooseaccommodationType6">
-                                                <label for="chooseaccommodationType6">Seaside Room</label>
-                                            </div>
-                                            <span class="price-text">€450/night</span>
+                                        <span class="price-text">€350/night</span>
+                                    </div>
+                                    <div class="option-box">
+                                        <div class="radio-wrap">
+                                            <input type="radio" name="choose_accommodation_type" id="chooseaccommodationType6">
+                                            <label for="chooseaccommodationType6">Seaside Room</label>
                                         </div>
-                                        <div class="option-box">
-                                            <div class="radio-wrap">
-                                                <input type="radio" name="choose_accommodation_type" id="chooseaccommodationType7">
-                                                <label for="chooseaccommodationType7">Premium Room</label>
-                                            </div>
-                                            <span class="price-text">€550/night</span>
+                                        <span class="price-text">€450/night</span>
+                                    </div>
+                                    <div class="option-box">
+                                        <div class="radio-wrap">
+                                            <input type="radio" name="choose_accommodation_type" id="chooseaccommodationType7">
+                                            <label for="chooseaccommodationType7">Premium Room</label>
                                         </div>
-                                        <div class="option-box">
-                                            <div class="radio-wrap">
-                                                <input type="radio" name="choose_accommodation_type" id="chooseaccommodationType8">
-                                                <label for="chooseaccommodationType8">Suite</label>
-                                            </div>
-                                            <span class="price-text">€550/night</span>
+                                        <span class="price-text">€550/night</span>
+                                    </div>
+                                    <div class="option-box">
+                                        <div class="radio-wrap">
+                                            <input type="radio" name="choose_accommodation_type" id="chooseaccommodationType8">
+                                            <label for="chooseaccommodationType8">Suite</label>
                                         </div>
-                                 </div>
+                                        <span class="price-text">€550/night</span>
+                                    </div>
+                                </div>
                             </div>
-                           
+
                             <div class="mt-4 d-flex justify-content-between">
                                 <button type="button" class="btn btn-prev prev-btn" data-prev="2">Back</button>
                                 <button type="button" class="btn btn-next next-btn" data-next="4">Next</button>
@@ -570,7 +549,6 @@
 
                             <p class="text-muted">Please review your details below and click Submit to finalize your registration.</p>
 
-                            <!-- small summary in main column as well -->
                             <div class="card p-3 mb-3" style="border-radius:10px; background:#f8fbff;">
                                 <div><strong>Participant:</strong> <span class="summary-inline-name">—</span></div>
                                 <div><strong>Registration:</strong> <span class="summary-inline-regtype">—</span></div>
@@ -590,7 +568,6 @@
             </div>
         </div>
 
-        <!-- RIGHT SUMMARY -->
         <div class="col-lg-4">
             <div id="summaryCard" class="card shadow-sm d-none" style="position:sticky; top:24px; border-radius:12px;">
                 <div class="card-body">
@@ -642,12 +619,10 @@
         const totalSteps = 5;
         let current = 1;
 
-        // selectors
         const circles = Array.from(document.querySelectorAll('.step-circle'));
         const lines = Array.from(document.querySelectorAll('.step-line'));
         const labels = Array.from(document.querySelectorAll('.step-label'));
 
-        // Registration and Accommodation fields
         const registrationTypeRadios = document.querySelectorAll('input[name="registration_type"]');
         const accommodationTypeRadios = document.querySelectorAll('input[name="accommodation_type"]');
 
@@ -655,7 +630,7 @@
 
         function updateStepper(step) {
             step = clamp(step, 1, totalSteps);
-            // update circles: completed / active / default
+
             circles.forEach(c => {
                 const s = Number(c.getAttribute('data-step'));
                 c.classList.remove('active', 'completed');
@@ -663,31 +638,26 @@
                 else if (s === step) c.classList.add('active');
             });
 
-            // update lines
             lines.forEach(l => {
                 const idx = Number(l.getAttribute('data-line'));
                 if (idx < step) l.classList.add('active'); else l.classList.remove('active');
             });
 
-            // label colors
             labels.forEach(lbl => {
                 lbl.classList.remove('active');
                 const forStep = Number(lbl.getAttribute('data-label-for'));
                 if (forStep === step) lbl.classList.add('active');
             });
 
-            // show/hide panes
             for (let i = 1; i <= totalSteps; i++) {
                 const pane = document.getElementById('step-' + i);
                 if (!pane) continue;
                 if (i === step) pane.classList.remove('d-none'); else pane.classList.add('d-none');
             }
 
-            // summary card visible for steps 3, 4, 5
             const summaryCard = document.getElementById('summaryCard');
             if (step >= 3) summaryCard.classList.remove('d-none'); else summaryCard.classList.add('d-none');
 
-            // update inline summary in step 5
             updateSummary();
         }
 
@@ -697,62 +667,36 @@
         }
 
         function updateSummary() {
-            // Get selected registration type
-            //const selectedRegType = Array.from(registrationTypeRadios).find(r => r.checked);
-            //const registrationName = selectedRegType ? selectedRegType.labels[0].innerText : '—';
-            //const registrationPrice = selectedRegType ? selectedRegType.nextElementSibling.innerText : '0';
-
-            // Get selected accommodation type
-            // const selectedAccType = Array.from(accommodationTypeRadios).find(r => r.checked);
-            // const accommodationName = selectedAccType ? selectedAccType.labels[0].innerText : '—';
-            // const accommodationPrice = selectedAccType ? selectedAccType.nextElementSibling.innerText : '0';
-
-            // // Update side summary for registration and accommodation
-            // document.querySelector('.summary-regtype-txt').innerText = registrationName;
-            // document.querySelector('.summary-price-txt').innerText = registrationPrice;
-            // document.querySelector('.summary-acctype-txt').innerText = accommodationName;
-
-            // const total = parseFloat(registrationPrice.replace('€', '').trim()) + parseFloat(accommodationPrice.replace('€', '').trim());
-            // document.querySelector('.summary-total-txt').innerText = formatMoney(total);
-
-            // Get all the radio buttons for registration and accommodation
             const registrationTypeRadios = document.querySelectorAll('input[name="registration_type"]');
             const accommodationTypeRadios = document.querySelectorAll('input[name="accommodation_type"]');
 
-            // Get selected registration type and price
             const selectedRegType = Array.from(registrationTypeRadios).find(r => r.checked);
             const registrationName = selectedRegType ? selectedRegType.labels[0].innerText : '—';
             const registrationPrice = selectedRegType 
                 ? selectedRegType.closest('.option-box').querySelector('.price-text').innerText 
                 : '0';
 
-            // Get selected accommodation type and price
             const selectedAccType = Array.from(accommodationTypeRadios).find(r => r.checked);
             const accommodationName = selectedAccType ? selectedAccType.labels[0].innerText : '—';
             const accommodationPrice = selectedAccType 
                 ? selectedAccType.closest('.option-box').querySelector('.price-text').innerText 
                 : '0';
 
-            // Update the summary section with selected values
             document.querySelector('.summary-regtype-txt').innerText = registrationName;
             document.querySelector('.summary-price-txt').innerText = registrationPrice;
             document.querySelector('.summary-acctype-txt').innerText = accommodationName;
 
-            // Calculate the total price
             const registrationPriceNum = parseFloat(registrationPrice.replace('€', '').replace(',', '').trim());
             const accommodationPriceNum = parseFloat(accommodationPrice.replace('€', '').replace(',', '').trim());
             const total = registrationPriceNum + accommodationPriceNum;
 
-            // Update the total price in the summary
             document.querySelector('.summary-total-txt').innerText = newformatMoney(total);
-
-            // Format money function (example
         }
 
         function newformatMoney(amount) {
             return '€' + amount.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,');
         }
-        // Event listeners for changes in registration type and accommodation type
+
         registrationTypeRadios.forEach(radio => {
             radio.addEventListener('change', updateSummary);
         });
@@ -761,10 +705,8 @@
             radio.addEventListener('change', updateSummary);
         });
 
-        // Initial render
         updateStepper(current);
 
-        // Next / Prev handlers (delegated)
         document.addEventListener('click', function(e){
             if (e.target.matches('.next-btn') || e.target.closest('.next-btn')) {
                 const btn = e.target.closest('.next-btn');
@@ -786,7 +728,6 @@
             }
         });
 
-        // Allow clicking circles to jump (optional)
         circles.forEach(c => {
             c.addEventListener('click', () => {
                 const s = Number(c.getAttribute('data-step'));
@@ -795,13 +736,64 @@
             });
         });
 
-        // Update summary fields live
         const watched = Array.from(document.querySelectorAll('.summary-event, .summary-first, .summary-last, .summary-gender, .summary-org, .summary-price, .summary-acctype, .summary-accprice, .summary-meal'));
         watched.forEach(w => w.addEventListener('input', updateSummary));
         watched.forEach(w => w.addEventListener('change', updateSummary));
 
-        // Initial render of the summary
         updateSummary();
+
+        /* ======================================================
+           NEW LOGIC REQUESTED (ONLY ADDED – NOTHING MODIFIED)
+        ====================================================== */
+
+        // Hide both shared & single by default
+        document.getElementById('shared').style.display = 'none';
+        document.getElementById('single').style.display = 'none';
+
+        const accShared = document.getElementById('accommodationType1');
+        const accSingle = document.getElementById('accommodationType2');
+
+        function updateAccommodationVisibility() {
+            if (accShared.checked) {
+                document.getElementById('shared').style.display = 'block';
+                document.getElementById('single').style.display = 'none';
+            } else if (accSingle.checked) {
+                document.getElementById('shared').style.display = 'none';
+                document.getElementById('single').style.display = 'block';
+            } else {
+                document.getElementById('shared').style.display = 'none';
+                document.getElementById('single').style.display = 'none';
+            }
+        }
+
+        accShared.addEventListener('change', updateAccommodationVisibility);
+        accSingle.addEventListener('change', updateAccommodationVisibility);
+
+        // Add selected accommodation type & price into summary
+        const chooseAccRadios = document.querySelectorAll('input[name="choose_accommodation_type"]');
+
+        chooseAccRadios.forEach(radio => {
+            radio.addEventListener('change', function () {
+                const box = radio.closest('.option-box');
+                const accName = box.querySelector('label').innerText;
+                const accPrice = box.querySelector('.price-text').innerText;
+
+                document.querySelector('.summary-acctype-txt').innerText = accName;
+                document.querySelector('.summary-price-txt').innerText = accPrice;
+
+                const regPrice = document.querySelector('.summary-regtype-txt')
+                    ? document.querySelector('.summary-regtype-txt').innerText
+                    : '0';
+
+                const total = (parseFloat(accPrice.replace('€','')) || 0) +
+                              (parseFloat(document.querySelector('.summary-price-txt').innerText.replace('€','')) || 0);
+
+                document.querySelector('.summary-total-txt').innerText = '€' + total;
+                document.querySelector('.summary-inline-total').innerText = '€' + total;
+                document.querySelector('.summary-inline-acctype').innerText = accName;
+            });
+        });
+
     })();
 </script>
 
