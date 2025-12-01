@@ -772,39 +772,55 @@
 
         function updateSummary() {
 
-            // Registration
-            const regRadio = document.querySelector('input[name="registration_type"]:checked');
-            const regName = regRadio ? regRadio.dataset.label : '—';
-            const regPrice = regRadio ? parseFloat(regRadio.dataset.price) : 0;
+            // Registration type
+            const selectedRegType = document.querySelector('input[name="registration_type"]:checked');
+            const regName = selectedRegType ? selectedRegType.labels[0].innerText : "—";
+            const regPrice = selectedRegType ? selectedRegType.closest('.option-box').querySelector('.price-text').innerText : "€0";
+
+            document.querySelector('.summary-regtype-txt').innerText = regName;
+            document.querySelector('.summary-price-txt').innerText = regPrice;
 
             // Accommodation
-            const accRadio = document.querySelector('input[name="accommodation_type"]:checked');
-            const accName = accRadio ? accRadio.dataset.label : '—';
-            const accPrice = accRadio ? parseFloat(accRadio.dataset.price) : 0;
+            const selectedAccType = document.querySelector('input[name="accommodation_type"]:checked');
+            const accName = selectedAccType ? selectedAccType.labels[0].innerText : "—";
+            const accPrice = selectedAccType ? selectedAccType.closest('.option-box').querySelector('.price-text').innerText : "€0";
 
-            // Tours values
-            const tourHelsinki = document.getElementById("tour_helsinki")?.checked ? 75 : 0;
-            const tourStockholm = document.getElementById("tour_stockholm")?.checked ? 75 : 0;
-            const tourTotal = tourHelsinki + tourStockholm;
+            document.querySelector('.summary-acctype-txt').innerText = accName;
+            document.querySelector('.summary-accprice-txt').innerText = accPrice;
 
-            // Subtotal & Total Calculation
-            const subtotal = regPrice + accPrice + tourTotal;
-            const adminFee = subtotal * 0.08; // 8%
-            const finalTotal = subtotal + adminFee;
+            // Tours handling
+            const tourChecks = document.querySelectorAll('.tour-check');
+            let tourTotal = 0;
 
-            // Update summary placeholders
-            document.querySelector(".summary-regtype-txt").innerText = regName + " (€" + regPrice + ")";
-            document.querySelector(".summary-acctype-txt").innerText = accName + " (€" + accPrice + ")";
+            tourChecks.forEach((t, index) => {
+                const tourLabel = t.value;
+                const price = parseFloat(t.dataset.price);
 
-            document.querySelector(".summary-tour-helsinki").innerText = tourHelsinki > 0 ? "€" + tourHelsinki : "—";
-            document.querySelector(".summary-tour-stockholm").innerText = tourStockholm > 0 ? "€" + tourStockholm : "—";
+                if (t.checked) {
+                    document.querySelector(`.summary-tour${index+1}-txt`).innerText = `${tourLabel}: €${price}`;
+                    document.querySelector(`.summary-tour${index+1}-txt`).classList.remove('d-none');
+                    tourTotal += price;
+                } else {
+                    document.querySelector(`.summary-tour${index+1}-txt`).classList.add('d-none');
+                }
+            });
 
-            document.querySelector(".summary-subtotal-txt").innerText = "€" + subtotal.toFixed(2);
-            document.querySelector(".summary-adminfee-txt").innerText = "€" + adminFee.toFixed(2);
-            document.querySelector(".summary-total-txt").innerText = "€" + finalTotal.toFixed(2);
+            document.querySelector('.summary-tourtotal-txt').innerText = `€${tourTotal}`;
 
-            document.getElementById("summaryCard").classList.remove("d-none");
+            // Calculate total
+            const reg = parseFloat(regPrice.replace('€', '').trim());
+            const acc = parseFloat(accPrice.replace('€', '').trim());
+            const subtotal = reg + acc + tourTotal;
+
+            document.querySelector('.summary-subtotal-txt').innerText = `€${subtotal}`;
+
+            const fee = subtotal * 0.08;
+            document.querySelector('.summary-fee-txt').innerText = `€${fee.toFixed(2)}`;
+
+            const total = subtotal + fee;
+            document.querySelector('.summary-total-txt').innerText = `€${total.toFixed(2)}`;
         }
+
 
 
 
