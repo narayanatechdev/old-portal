@@ -649,60 +649,69 @@
             </div>
         </div> -->
         
-          <div class="col-lg-4">
+        <div class="col-lg-4">
             <div id="summaryCard" class="card shadow-sm d-none" style="position:sticky; top:24px; border-radius:12px;">
                 <div class="card-body">
+                    <h5 class="fw-semibold mb-4 text-[#0A2540]">Registration Summary</h5>
 
-                    <h5 class="fw-semibold mb-3 text-[#0A2540]">Registration Summary</h5>
+                        <div class="space-y-3">
+                            
+                            <!-- Registration Type -->
+                            <div>
+                                <p class="text-sm text-[#BFCAD6] mb-1">Registration Type</p>
+                                <p class="text-[#0A2540] summary-regtype-txt">—</p>
+                                <p class="text-sm text-[#0A2540] summary-price-txt">€0</p>
+                            </div>
 
-                    <div class="space-y-3">
+                            <!-- Dinner -->
+                            <div>
+                                <p class="text-sm text-[#BFCAD6]">Dinner (Mandatory)</p>
+                                <p class="text-sm text-[#0A2540] summary-dinner-txt">€0</p>
+                            </div>
 
-                        <div>
-                            <p class="text-sm text-[#BFCAD6]">Registration Type</p>
-                            <p class="summary-regtype-txt text-[#0A2540]">—</p>
-                            <p class="summary-price-txt text-sm text-[#0A2540]">€0</p>
+                            <!-- Accommodation -->
+                            <div>
+                                <p class="text-sm text-[#BFCAD6]">Accommodation</p>
+                                <p class="text-sm text-[#0A2540] summary-acctype-txt">—</p>
+                                <p class="text-sm text-[#0A2540] summary-accprice-txt">€0</p>
+                            </div>
+
+                            <!-- Tours -->
+                            <div>
+                                <p class="text-sm text-[#BFCAD6]">Tours</p>
+                                <div class="mt-2 pl-2 border-start border-2 border-[#E6EEF6] space-y-1">
+                                    <p class="text-sm text-[#0A2540] summary-tour1-txt">—</p>
+                                    <p class="text-sm text-[#0A2540] summary-tour2-txt">—</p>
+                                    <p class="text-sm text-[#0A2540] summary-tour-total-txt">€0</p>
+                                </div>
+                            </div>
+
                         </div>
 
-                        <div>
-                            <p class="text-sm text-[#BFCAD6]">Dinner (Mandatory)</p>
-                            <p class="summary-dinner-txt text-sm text-[#0A2540]">€0</p>
-                        </div>
+                    <hr class="my-3" />
 
-                        <div>
-                            <p class="text-sm text-[#BFCAD6]">Accommodation</p>
-                            <p class="summary-acctype-txt text-[#0A2540]">—</p>
-                            <p class="summary-accprice-txt text-sm text-[#0A2540]">€0</p>
-                        </div>
+                    <!-- Pricing Totals -->
+                        <div class="space-y-2">
+                            <div class="d-flex justify-content-between text-sm">
+                                <span class="text-[#2b5978]">Sub Total</span>
+                                <span class="text-[#2b5978] summary-subtotal-txt">€0</span>
+                            </div>
+                            <div class="d-flex justify-content-between text-sm">
+                                <span class="text-[#BFCAD6]">Administrative Fee (8%)</span>
+                                <span class="text-[#BFCAD6] summary-adminfee-txt">€0</span>
+                            </div>
 
+                            <hr class="my-2" />
+
+                            <div class="d-flex justify-content-between fw-semibold fs-5">
+                                <span class="text-[#2b5978]">Total</span>
+                                <span class="text-[#2b5978] summary-total-txt">€0</span>
+                            </div>
+                        </div>
                     </div>
-
-                    <hr class="my-4" style="background:#E6EEF6; opacity:1;">
-
-                    <div class="space-y-2">
-
-                        <div class="d-flex justify-content-between text-sm">
-                            <span class="text-[#2b5978]">Sub Total</span>
-                            <span class="summary-subtotal-txt text-[#2b5978]">€0</span>
-                        </div>
-
-                        <div class="d-flex justify-content-between text-sm">
-                            <span class="text-[#BFCAD6]">Administrative & Processing Fee (8%)</span>
-                            <span class="summary-fee-txt text-[#BFCAD6]">€0</span>
-                        </div>
-
-                        <hr class="my-2" style="background:#E6EEF6; opacity:1;">
-
-                        <div class="d-flex justify-content-between fw-bold">
-                            <span class="text-[#2b5978]">Total</span>
-                            <span class="summary-total-txt text-[#2b5978]">€0</span>
-                        </div>
-
-                    </div>
-
                 </div>
             </div>
-         </div>
-    </div>
+        </div>
 </div>
 
 <script>
@@ -758,39 +767,42 @@
         }
 
         function updateSummary() {
-            const selectedRegType = document.querySelector('input[name="registration_type"]:checked');
-            const selectedAccType = document.querySelector('input[name="accommodation_type"]:checked');
 
-            const regName = selectedRegType ? selectedRegType.labels[0].innerText.trim() : '—';
-            const regPrice = selectedRegType
-                ? selectedRegType.closest('.option-box').querySelector('.price-text').innerText.trim()
-                : '€0';
+            // Registration
+            const regRadio = document.querySelector('input[name="registration_type"]:checked');
+            const regName = regRadio ? regRadio.dataset.label : '—';
+            const regPrice = regRadio ? parseFloat(regRadio.dataset.price) : 0;
 
-            const accName = selectedAccType ? selectedAccType.labels[0].innerText.trim() : '—';
-            const accPrice = selectedAccType
-                ? selectedAccType.closest('.option-box').querySelector('.price-text').innerText.trim()
-                : '€0';
+            // Accommodation
+            const accRadio = document.querySelector('input[name="accommodation_type"]:checked');
+            const accName = accRadio ? accRadio.dataset.label : '—';
+            const accPrice = accRadio ? parseFloat(accRadio.dataset.price) : 0;
 
-            // Convert text to numbers
-            const regPriceNum = parseFloat(regPrice.replace(/€|,/g, "")) || 0;
-            const accPriceNum = parseFloat(accPrice.replace(/€|,/g, "")) || 0;
-            const mandatoryDinner = 75 * 2; // Example
-            const subTotal = regPriceNum + accPriceNum + mandatoryDinner;
-            const adminFee = subTotal * 0.08;
-            const total = subTotal + adminFee;
+            // Tours values
+            const tourHelsinki = document.getElementById("tour_helsinki")?.checked ? 75 : 0;
+            const tourStockholm = document.getElementById("tour_stockholm")?.checked ? 75 : 0;
+            const tourTotal = tourHelsinki + tourStockholm;
 
-            // Update placeholders
-            document.querySelector('.summary-regtype-txt').innerText = regName;
-            document.querySelector('.summary-price-txt').innerText = `€${regPriceNum}`;
-            document.querySelector('.summary-acctype-txt').innerText = accName;
-            document.querySelector('.summary-accprice-txt').innerText = `€${accPriceNum}`;
-            document.querySelector('.summary-dinner-txt').innerText = `€${mandatoryDinner}`;
-            document.querySelector('.summary-subtotal-txt').innerText = `€${subTotal.toFixed(2)}`;
-            document.querySelector('.summary-fee-txt').innerText = `€${adminFee.toFixed(2)}`;
-            document.querySelector('.summary-total-txt').innerText = `€${total.toFixed(2)}`;
+            // Subtotal & Total Calculation
+            const subtotal = regPrice + accPrice + tourTotal;
+            const adminFee = subtotal * 0.08; // 8%
+            const finalTotal = subtotal + adminFee;
 
-            document.getElementById('summaryCard').classList.remove('d-none');
+            // Update summary placeholders
+            document.querySelector(".summary-regtype-txt").innerText = regName + " (€" + regPrice + ")";
+            document.querySelector(".summary-acctype-txt").innerText = accName + " (€" + accPrice + ")";
+
+            document.querySelector(".summary-tour-helsinki").innerText = tourHelsinki > 0 ? "€" + tourHelsinki : "—";
+            document.querySelector(".summary-tour-stockholm").innerText = tourStockholm > 0 ? "€" + tourStockholm : "—";
+
+            document.querySelector(".summary-subtotal-txt").innerText = "€" + subtotal.toFixed(2);
+            document.querySelector(".summary-adminfee-txt").innerText = "€" + adminFee.toFixed(2);
+            document.querySelector(".summary-total-txt").innerText = "€" + finalTotal.toFixed(2);
+
+            document.getElementById("summaryCard").classList.remove("d-none");
         }
+
+
 
 
         function newformatMoney(amount) {
