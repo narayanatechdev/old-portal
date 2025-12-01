@@ -653,69 +653,74 @@
             </div>
         </div> -->
         
-        <div class="col-lg-4">
-            <div id="summaryCard" class="card shadow-sm d-none" style="position:sticky; top:24px; border-radius:12px;">
-                <div class="card-body">
-                    <h5 class="fw-semibold mb-4 text-[#0A2540]">Registration Summary</h5>
+    <div class="col-lg-4">
+        <div id="summaryCard" class="card shadow-sm d-none" style="position:sticky; top:24px; border-radius:12px;">
+            <div class="card-body">
 
-                        <div class="space-y-3">
-                            
-                            <!-- Registration Type -->
-                            <div>
-                                <p class="text-sm text-[#BFCAD6] mb-1">Registration Type</p>
-                                <p class="text-[#0A2540] summary-regtype-txt">—</p>
-                                <p class="text-sm text-[#0A2540] summary-price-txt">€0</p>
-                            </div>
+                <h5 class="fw-semibold mb-3">Registration Summary</h5>
 
-                            <!-- Dinner -->
-                            <div>
-                                <p class="text-sm text-[#BFCAD6]">Dinner (Mandatory)</p>
-                                <p class="text-sm text-[#0A2540] summary-dinner-txt">€0</p>
-                            </div>
+                <ul class="list-group list-group-flush small">
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span>Event</span>
+                        <strong class="summary-event-txt">—</strong>
+                    </li>
 
-                            <!-- Accommodation -->
-                            <div>
-                                <p class="text-sm text-[#BFCAD6]">Accommodation</p>
-                                <p class="text-sm text-[#0A2540] summary-acctype-txt">—</p>
-                                <p class="text-sm text-[#0A2540] summary-accprice-txt">€0</p>
-                            </div>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span>Name</span>
+                        <strong class="summary-name-txt">—</strong>
+                    </li>
 
-                            <!-- Tours -->
-                            <div>
-                                <p class="text-sm text-[#BFCAD6]">Tours</p>
-                                <div class="mt-2 pl-2 border-start border-2 border-[#E6EEF6] space-y-1">
-                                    <p class="text-sm text-[#0A2540] summary-tour1-txt">—</p>
-                                    <p class="text-sm text-[#0A2540] summary-tour2-txt">—</p>
-                                    <p class="text-sm text-[#0A2540] summary-tour-total-txt">€0</p>
-                                </div>
-                            </div>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span>Gender</span>
+                        <strong class="summary-gender-txt">—</strong>
+                    </li>
 
-                        </div>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span>Organization</span>
+                        <strong class="summary-org-txt">—</strong>
+                    </li>
 
-                    <hr class="my-3" />
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span>Registration Type</span>
+                        <strong class="summary-regtype-txt">—</strong>
+                    </li>
 
-                    <!-- Pricing Totals -->
-                        <div class="space-y-2">
-                            <div class="d-flex justify-content-between text-sm">
-                                <span class="text-[#2b5978]">Sub Total</span>
-                                <span class="text-[#2b5978] summary-subtotal-txt">€0</span>
-                            </div>
-                            <div class="d-flex justify-content-between text-sm">
-                                <span class="text-[#BFCAD6]">Administrative Fee (8%)</span>
-                                <span class="text-[#BFCAD6] summary-adminfee-txt">€0</span>
-                            </div>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span>Registration Price</span>
+                        <strong class="summary-price-txt">€0</strong>
+                    </li>
 
-                            <hr class="my-2" />
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span>Accommodation</span>
+                        <strong class="summary-acctype-txt">—</strong>
+                    </li>
 
-                            <div class="d-flex justify-content-between fw-semibold fs-5">
-                                <span class="text-[#2b5978]">Total</span>
-                                <span class="text-[#2b5978] summary-total-txt">€0</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span>Accommodation Price</span>
+                        <strong class="summary-accprice-txt">€0</strong>
+                    </li>
+
+                    <!-- Tours Section -->
+                    <li class="list-group-item">
+                        <span class="d-block mb-1">Tours</span>
+                        <div class="summary-tours-list small"></div> <!-- dynamically added items -->
+                    </li>
+
+                    <li class="list-group-item d-flex justify-content-between align-items-center bg-light">
+                        <span class="fw-semibold">Tours Total</span>
+                        <strong class="summary-tourtotal-txt fw-semibold">€0</strong>
+                    </li>
+
+                    <li class="list-group-item d-flex justify-content-between align-items-center bg-light">
+                        <span class="fw-semibold">Total</span>
+                        <strong class="summary-total-txt fw-semibold">€0</strong>
+                    </li>
+                </ul>
+
             </div>
         </div>
+    </div>
+
 </div>
 
 <script>
@@ -772,54 +777,36 @@
 
         function updateSummary() {
 
-            // Registration type
-            const selectedRegType = document.querySelector('input[name="registration_type"]:checked');
-            const regName = selectedRegType ? selectedRegType.labels[0].innerText : "—";
-            const regPrice = selectedRegType ? selectedRegType.closest('.option-box').querySelector('.price-text').innerText : "€0";
+            const registrationPrice = parseFloat((document.querySelector('.summary-price-txt').innerText || "0").replace("€", ""));
+            const accommodationPrice = parseFloat((document.querySelector('.summary-accprice-txt').innerText || "0").replace("€", ""));
 
-            document.querySelector('.summary-regtype-txt').innerText = regName;
-            document.querySelector('.summary-price-txt').innerText = regPrice;
-
-            // Accommodation
-            const selectedAccType = document.querySelector('input[name="accommodation_type"]:checked');
-            const accName = selectedAccType ? selectedAccType.labels[0].innerText : "—";
-            const accPrice = selectedAccType ? selectedAccType.closest('.option-box').querySelector('.price-text').innerText : "€0";
-
-            document.querySelector('.summary-acctype-txt').innerText = accName;
-            document.querySelector('.summary-accprice-txt').innerText = accPrice;
-
-            // Tours handling
-            const tourChecks = document.querySelectorAll('.tour-check');
+            // Tours
             let tourTotal = 0;
+            let tourDetailsHTML = "";
 
-            tourChecks.forEach((t, index) => {
-                const tourLabel = t.value;
-                const price = parseFloat(t.dataset.price);
+            document.querySelectorAll('#optional-add-ons input[type="checkbox"]').forEach(chk => {
+                if (chk.checked) {
+                    const label = chk.labels[0].innerText;
+                    const price = chk.closest('.option-box').querySelector('.price-text').innerText.replace("€", "");
+                    tourTotal += parseFloat(price.trim());
 
-                if (t.checked) {
-                    document.querySelector(`.summary-tour${index+1}-txt`).innerText = `${tourLabel}: €${price}`;
-                    document.querySelector(`.summary-tour${index+1}-txt`).classList.remove('d-none');
-                    tourTotal += price;
-                } else {
-                    document.querySelector(`.summary-tour${index+1}-txt`).classList.add('d-none');
+                    tourDetailsHTML += `
+                        <div class="d-flex justify-content-between">
+                            <span>${label}</span>
+                            <strong>€${price}</strong>
+                        </div>
+                    `;
                 }
             });
 
+            document.querySelector('.summary-tours-list').innerHTML = tourDetailsHTML;
             document.querySelector('.summary-tourtotal-txt').innerText = `€${tourTotal}`;
 
-            // Calculate total
-            const reg = parseFloat(regPrice.replace('€', '').trim());
-            const acc = parseFloat(accPrice.replace('€', '').trim());
-            const subtotal = reg + acc + tourTotal;
-
-            document.querySelector('.summary-subtotal-txt').innerText = `€${subtotal}`;
-
-            const fee = subtotal * 0.08;
-            document.querySelector('.summary-fee-txt').innerText = `€${fee.toFixed(2)}`;
-
-            const total = subtotal + fee;
-            document.querySelector('.summary-total-txt').innerText = `€${total.toFixed(2)}`;
+            // Final Total
+            const finalTotal = registrationPrice + accommodationPrice + tourTotal;
+            document.querySelector('.summary-total-txt').innerText = `€${finalTotal}`;
         }
+
 
 
 
