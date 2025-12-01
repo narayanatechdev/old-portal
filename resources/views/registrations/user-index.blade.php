@@ -609,7 +609,7 @@
         <div class="col-lg-4">
             <div id="summaryCard" class="card shadow-sm d-none" style="position:sticky; top:24px; border-radius:12px;">
                 <div class="card-body">
-                    <h5 class="fw-semibold mb-3">Summary</h5>
+                    <h5 class="fw-semibold mb-3">Registration Summary</h5>
 
                     <ul class="list-group list-group-flush small">
                         <li class="list-group-item d-flex justify-content-between align-items-center">
@@ -648,6 +648,63 @@
                 </div>
             </div>
         </div>
+        <div class="col-lg-4">
+    <div id="summaryCard" class="sticky-top" style="top:24px;">
+        <div class="bg-white rounded-4 shadow-sm border p-4" style="border-color:#E6EEF6;">
+            
+            <!-- Title -->
+            <h5 class="fw-semibold mb-4" style="color:#0A2540;">Registration Summary</h5>
+
+            <!-- Registration Type -->
+            <div class="mb-3">
+                <p class="text-muted small mb-1" style="color:#BFCAD6 !important;">Registration Type</p>
+                <p class="mb-0 fw-semibold text-dark summary-regtype-txt">—</p>
+                <p class="small fw-semibold summary-price-txt" style="color:#0A2540;">€0</p>
+            </div>
+
+            <!-- Dinner Mandatory -->
+            <div class="mb-3">
+                <p class="text-muted small mb-1" style="color:#BFCAD6 !important;">Dinner (Mandatory)</p>
+                <p class="small summary-dinner-txt" style="color:#0A2540;">—</p>
+            </div>
+
+            <!-- Accompanying persons -->
+            <div class="mb-3">
+                <p class="text-muted small" style="color:#BFCAD6 !important;">Accompanying Persons ( <span class="summary-acperson-total">0</span> )</p>
+
+                <div class="mt-2 ps-2 border-start" style="border-color:#E6EEF6 !important; display:none;" id="summary-acperson-block">
+                    <p class="small text-dark summary-acperson-reg">—</p>
+                    <p class="small text-dark summary-acperson-dinner">—</p>
+                    <p class="small fw-semibold text-dark summary-acperson-sub">Subtotal: €0</p>
+                </div>
+            </div>
+
+            <!-- Divider -->
+            <hr style="background:#E6EEF6; opacity:1;">
+
+            <!-- Subtotal -->
+            <div class="d-flex justify-content-between small">
+                <span style="color:#2B5978;">Sub Total</span>
+                <span class="summary-subtotal-txt" style="color:#2B5978;">€0</span>
+            </div>
+
+            <div class="d-flex justify-content-between small mb-2">
+                <span class="text-muted" style="color:#BFCAD6 !important;">Administrative & Processing Fee (8%)</span>
+                <span class="text-muted summary-fee-txt" style="color:#BFCAD6 !important;">€0</span>
+            </div>
+
+            <hr style="background:#E6EEF6; opacity:1;">
+
+            <!-- Total -->
+            <div class="d-flex justify-content-between fw-semibold fs-6">
+                <span style="color:#2B5978;">Total</span>
+                <span class="summary-total-txt" style="color:#2B5978;">€0</span>
+            </div>
+
+        </div>
+    </div>
+</div>
+
 
     </div>
 </div>
