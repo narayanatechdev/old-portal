@@ -215,11 +215,19 @@
       border: #999 1px solid;
     }
 
+    #accompanyContainer .card {
+    border-radius: 12px;
+    background: #f0f7ff;
+    padding: 16px;
+   }
+
+
     @media (max-width: 991px) {
         .step-item { min-width: 90px; width: 90px; }
         .stepper .step-wrapper { gap: 6px; }
         .step-line { width: 40px; }
     }
+
 </style>
 
 <div class="container py-5">
@@ -544,6 +552,62 @@
                                     <span class="price-text">€50</span>
                                 </div>
                             </div>
+                              <!-- Accompanying Persons -->
+<div class="registration-type-wrapper mt-4">
+    <label class="form-label fw-semibold mb-2">Will you have accompanying persons? (Max 3)</label>
+    <div class="form-check form-switch">
+        <input class="form-check-input" type="checkbox" id="accompanyToggle">
+        <label class="form-check-label" for="accompanyToggle">Yes</label>
+    </div>
+
+    <div id="accompanyContainer" class="mt-3 d-none">
+        <!-- Accompanying Person 1 -->
+        <div class="card p-3 mb-3" style="border-radius:10px; background:#f8fbff;">
+            <h6 class="fw-semibold mb-3">Accompanying Person 1 Details</h6>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <input type="text" name="accompany_first_name_1" class="form-control" placeholder="First Name">
+                </div>
+                <div class="col-md-6">
+                    <input type="text" name="accompany_last_name_1" class="form-control" placeholder="Last Name">
+                </div>
+                <div class="col-md-6">
+                    <select name="accompany_gender_1" class="form-select">
+                        <option value="">Select Gender</option>
+                        <option>Male</option>
+                        <option>Female</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <input type="date" name="accompany_dob_1" class="form-control" placeholder="Date of Birth">
+                </div>
+                <div class="col-md-6">
+                    <select name="accompany_nationality_1" class="form-select">
+                        <option value="">Select Nationality</option>
+                        <option>India</option>
+                        <option>United Kingdom</option>
+                        <option>United States</option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <select name="accompany_meal_1" class="form-select">
+                        <option value="">Meal Preference</option>
+                        <option>Veg</option>
+                        <option>Non-Veg</option>
+                        <option>Vegan</option>
+                    </select>
+                </div>
+                <div class="col-12">
+                    <textarea name="accompany_dietary_1" class="form-control" rows="2" placeholder="Dietary Requirements (Optional)"></textarea>
+                </div>
+            </div>
+        </div>
+
+        <button type="button" id="addAccompanyBtn" class="btn btn-outline-primary">+ Add Another Accompanying Person</button>
+    </div>
+</div>
+
 
                             </div>
 
@@ -882,6 +946,63 @@
     singleDiv.style.display = 'none';
     updateStepper(current);
 })();
+
+
+const accompanyToggle = document.getElementById('accompanyToggle');
+const accompanyContainer = document.getElementById('accompanyContainer');
+const addAccompanyBtn = document.getElementById('addAccompanyBtn');
+let accompanyCount = 1;
+
+accompanyToggle.addEventListener('change', () => {
+    accompanyContainer.classList.toggle('d-none', !accompanyToggle.checked);
+});
+
+addAccompanyBtn.addEventListener('click', () => {
+    if (accompanyCount >= 3) return alert('Maximum 3 accompanying persons allowed.');
+
+    accompanyCount++;
+    const newPerson = document.createElement('div');
+    newPerson.classList.add('card', 'p-3', 'mb-3');
+    newPerson.style.borderRadius = '10px';
+    newPerson.style.background = '#f8fbff';
+    newPerson.innerHTML = `
+        <h6 class="fw-semibold mb-3">Accompanying Person ${accompanyCount} Details</h6>
+        <div class="row g-3">
+            <div class="col-md-6"><input type="text" name="accompany_first_name_${accompanyCount}" class="form-control" placeholder="First Name"></div>
+            <div class="col-md-6"><input type="text" name="accompany_last_name_${accompanyCount}" class="form-control" placeholder="Last Name"></div>
+            <div class="col-md-6">
+                <select name="accompany_gender_${accompanyCount}" class="form-select">
+                    <option value="">Select Gender</option>
+                    <option>Male</option>
+                    <option>Female</option>
+                    <option>Other</option>
+                </select>
+            </div>
+            <div class="col-md-6"><input type="date" name="accompany_dob_${accompanyCount}" class="form-control" placeholder="Date of Birth"></div>
+            <div class="col-md-6">
+                <select name="accompany_nationality_${accompanyCount}" class="form-select">
+                    <option value="">Select Nationality</option>
+                    <option>India</option>
+                    <option>United Kingdom</option>
+                    <option>United States</option>
+                </select>
+            </div>
+            <div class="col-md-6">
+                <select name="accompany_meal_${accompanyCount}" class="form-select">
+                    <option value="">Meal Preference</option>
+                    <option>Veg</option>
+                    <option>Non-Veg</option>
+                    <option>Vegan</option>
+                </select>
+            </div>
+            <div class="col-12">
+                <textarea name="accompany_dietary_${accompanyCount}" class="form-control" rows="2" placeholder="Dietary Requirements (Optional)"></textarea>
+            </div>
+        </div>
+    `;
+    addAccompanyBtn.before(newPerson);
+});
+
 
 </script>
 <!-- <script>
