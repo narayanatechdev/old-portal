@@ -439,14 +439,14 @@
 
                                     <div class="option-box">
                                         <div class="radio-wrap">
-                                            <input type="radio" name="accommodation_type" id="accommodationType1">
+                                            <input type="radio" name="accommodation_type" id="accommodationType1" data-category="Shared Room (With same gender)" class="accommodation-category">
                                             <label for="accommodationType1">Shared Room (With same gender)</label>
                                         </div>
                                     </div>
 
                                     <div class="option-box">
                                         <div class="radio-wrap">
-                                            <input type="radio" name="accommodation_type" id="accommodationType2">
+                                            <input type="radio" name="accommodation_type" id="accommodationType2" data-category="Single Room" class="accommodation-category">
                                             <label for="accommodationType2">Single Room</label>
                                         </div>
                                     </div>
@@ -722,7 +722,176 @@
     </div>
 
 </div>
+
+
 <script>
+(function () {
+    const totalSteps = 5;
+    let current = 1;
+
+    const circles = Array.from(document.querySelectorAll('.step-circle'));
+    const lines = Array.from(document.querySelectorAll('.step-line'));
+    const labels = Array.from(document.querySelectorAll('.step-label'));
+
+    function clamp(n, min, max){ return Math.max(min, Math.min(max, n)); }
+
+    function updateStepper(step) {
+        step = clamp(step, 1, totalSteps);
+
+        circles.forEach(c => {
+            const s = Number(c.getAttribute('data-step'));
+            c.classList.remove('active', 'completed');
+            if (s < step) c.classList.add('completed');
+            else if (s === step) c.classList.add('active');
+        });
+
+        lines.forEach(l => {
+            const idx = Number(l.getAttribute('data-line'));
+            if (idx < step) l.classList.add('active'); else l.classList.remove('active');
+        });
+
+        labels.forEach(lbl => {
+            lbl.classList.remove('active');
+            const forStep = Number(lbl.getAttribute('data-label-for'));
+            if (forStep === step) lbl.classList.add('active');
+        });
+
+        for (let i = 1; i <= totalSteps; i++) {
+            const pane = document.getElementById('step-' + i);
+            if (!pane) continue;
+            if (i === step) pane.classList.remove('d-none'); else pane.classList.add('d-none');
+        }
+
+        const summaryCard = document.getElementById('summaryCard');
+        if (step >= 3) summaryCard.classList.remove('d-none'); else summaryCard.classList.add('d-none');
+
+        updateSummary();
+    }
+
+    function updateSummary() {
+        // Participant Name
+        const firstName = document.querySelector('.summary-first')?.value || '—';
+        const lastName = document.querySelector('.summary-last')?.value || '—';
+        document.querySelector('.summary-inline-name').innerText = firstName + ' ' + lastName;
+
+        // Registration Type & Price
+        const selectedReg = document.querySelector('input[name="registration_type"]:checked');
+        let regName = '—', regPrice = 0;
+        if (selectedReg) {
+            const box = selectedReg.closest('.option-box');
+            regName = box.querySelector('label').innerText.trim();
+            regPrice = parseFloat(box.querySelector('.price-text').innerText.replace('€','')) || 0;
+        }
+        document.querySelector('.summary-inline-regtype').innerText = regName;
+        document.querySelector('.summary-regtype-txt').innerText = regName;
+        document.querySelector('.summary-price-txt').innerText = `€${regPrice}`;
+
+        // Accommodation Type & Price (with Category)
+        const selectedAcc = document.querySelector('input[name="choose_accommodation_type"]:checked');
+        let accName = '—', accPrice = 0;
+        if (selectedAcc) {
+            const box = selectedAcc.closest('.option-box');
+            accName = box.querySelector('label').innerText.trim();
+            accPrice = parseFloat(box.querySelector('.price-text').innerText.replace('€','')) || 0;
+
+            // Add category in brackets
+            const categoryDiv = box.closest('.accommodation-category');
+            if (categoryDiv) {
+                const categoryName = categoryDiv.getAttribute('data-category') || '';
+                if (categoryName) accName = `${accName} (${categoryName})`;
+            }
+        }
+        document.querySelector('.summary-inline-acctype').innerText = accName;
+        document.querySelector('.summary-acctype-txt').innerText = accName;
+        document.querySelector('.summary-accprice-txt').innerText = `€${accPrice}`;
+
+        // Tours
+        let tourTotal = 0;
+        let tourDetailsHTML = '';
+        document.querySelectorAll('#optional-add-ons input[type="checkbox"]').forEach(chk => {
+            if (chk.checked) {
+                const label = chk.labels[0].innerText;
+                const price = parseFloat(chk.closest('.option-box').querySelector('.price-text').innerText.replace('€','')) || 0;
+                tourTotal += price;
+                tourDetailsHTML += `
+                    <div class="d-flex justify-content-between">
+                        <span>${label}</span>
+                        <strong>€${price}</strong>
+                    </div>
+                `;
+            }
+        });
+        document.querySelector('.summary-tours-list').innerHTML = tourDetailsHTML;
+        document.querySelector('.summary-tourtotal-txt').innerText = `€${tourTotal}`;
+
+        // Final Total
+        const finalTotal = regPrice + accPrice + tourTotal;
+        document.querySelector('.summary-total-txt').innerText = `€${finalTotal}`;
+    }
+
+    // Stepper Navigation
+    document.addEventListener('click', function(e){
+        if (e.target.matches('.next-btn') || e.target.closest('.next-btn')) {
+            const btn = e.target.closest('.next-btn');
+            const next = btn.getAttribute('data-next');
+            current = next ? Number(next) : clamp(current + 1, 1, totalSteps);
+            updateStepper(current);
+        }
+
+        if (e.target.matches('.prev-btn') || e.target.closest('.prev-btn')) {
+            const btn = e.target.closest('.prev-btn');
+            const prev = btn.getAttribute('data-prev');
+            current = prev ? Number(prev) : clamp(current - 1, 1, totalSteps);
+            updateStepper(current);
+        }
+    });
+
+    // Click Step Circles
+    circles.forEach(c => {
+        c.addEventListener('click', () => {
+            current = Number(c.getAttribute('data-step'));
+            updateStepper(current);
+        });
+    });
+
+    // Live Update on Input/Change
+    const watched = Array.from(document.querySelectorAll(
+        '.summary-event, .summary-first, .summary-last, .summary-gender, .summary-org, .summary-price, .summary-acctype, .summary-accprice, .summary-meal'
+    ));
+    watched.forEach(w => w.addEventListener('input', updateSummary));
+    watched.forEach(w => w.addEventListener('change', updateSummary));
+
+    // Accommodation Category Show/Hide
+    document.getElementById('shared').style.display = 'none';
+    document.getElementById('single').style.display = 'none';
+    const accShared = document.getElementById('accommodationType1');
+    const accSingle = document.getElementById('accommodationType2');
+
+    function updateAccommodationVisibility() {
+        if (accShared.checked) {
+            document.getElementById('shared').style.display = 'block';
+            document.getElementById('single').style.display = 'none';
+        } else if (accSingle.checked) {
+            document.getElementById('shared').style.display = 'none';
+            document.getElementById('single').style.display = 'block';
+        } else {
+            document.getElementById('shared').style.display = 'none';
+            document.getElementById('single').style.display = 'none';
+        }
+        updateSummary();
+    }
+    accShared.addEventListener('change', updateAccommodationVisibility);
+    accSingle.addEventListener('change', updateAccommodationVisibility);
+
+    // Initialize
+    updateStepper(current);
+    updateSummary();
+
+})();
+</script>
+
+
+<!-- <script>
     (function () {
     const totalSteps = 5;
     let current = 1;
@@ -883,7 +1052,7 @@
     updateStepper(current);
 })();
 
-</script>
+</script> -->
 <!-- <script>
     (function () {
         const totalSteps = 5;
