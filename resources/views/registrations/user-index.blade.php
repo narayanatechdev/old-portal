@@ -948,6 +948,62 @@
 })();
 
 
+// const accompanyToggle = document.getElementById('accompanyToggle');
+// const accompanyContainer = document.getElementById('accompanyContainer');
+// const addAccompanyBtn = document.getElementById('addAccompanyBtn');
+// let accompanyCount = 1;
+
+// accompanyToggle.addEventListener('change', () => {
+//     accompanyContainer.classList.toggle('d-none', !accompanyToggle.checked);
+// });
+
+// addAccompanyBtn.addEventListener('click', () => {
+//     if (accompanyCount >= 3) return alert('Maximum 3 accompanying persons allowed.');
+
+//     accompanyCount++;
+//     const newPerson = document.createElement('div');
+//     newPerson.classList.add('card', 'p-3', 'mb-3');
+//     newPerson.style.borderRadius = '10px';
+//     newPerson.style.background = '#f8fbff';
+//     newPerson.innerHTML = `
+//         <h6 class="fw-semibold mb-3">Accompanying Person ${accompanyCount} Details</h6>
+//         <div class="row g-3">
+//             <div class="col-md-6"><input type="text" name="accompany_first_name_${accompanyCount}" class="form-control" placeholder="First Name"></div>
+//             <div class="col-md-6"><input type="text" name="accompany_last_name_${accompanyCount}" class="form-control" placeholder="Last Name"></div>
+//             <div class="col-md-6">
+//                 <select name="accompany_gender_${accompanyCount}" class="form-select">
+//                     <option value="">Select Gender</option>
+//                     <option>Male</option>
+//                     <option>Female</option>
+//                     <option>Other</option>
+//                 </select>
+//             </div>
+//             <div class="col-md-6"><input type="date" name="accompany_dob_${accompanyCount}" class="form-control" placeholder="Date of Birth"></div>
+//             <div class="col-md-6">
+//                 <select name="accompany_nationality_${accompanyCount}" class="form-select">
+//                     <option value="">Select Nationality</option>
+//                     <option>India</option>
+//                     <option>United Kingdom</option>
+//                     <option>United States</option>
+//                 </select>
+//             </div>
+//             <div class="col-md-6">
+//                 <select name="accompany_meal_${accompanyCount}" class="form-select">
+//                     <option value="">Meal Preference</option>
+//                     <option>Veg</option>
+//                     <option>Non-Veg</option>
+//                     <option>Vegan</option>
+//                 </select>
+//             </div>
+//             <div class="col-12">
+//                 <textarea name="accompany_dietary_${accompanyCount}" class="form-control" rows="2" placeholder="Dietary Requirements (Optional)"></textarea>
+//             </div>
+//         </div>
+//     `;
+//     addAccompanyBtn.before(newPerson);
+// });
+
+
 const accompanyToggle = document.getElementById('accompanyToggle');
 const accompanyContainer = document.getElementById('accompanyContainer');
 const addAccompanyBtn = document.getElementById('addAccompanyBtn');
@@ -966,7 +1022,10 @@ addAccompanyBtn.addEventListener('click', () => {
     newPerson.style.borderRadius = '10px';
     newPerson.style.background = '#f8fbff';
     newPerson.innerHTML = `
-        <h6 class="fw-semibold mb-3">Accompanying Person ${accompanyCount} Details</h6>
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <h6 class="fw-semibold mb-0">Accompanying Person ${accompanyCount} Details</h6>
+            <button type="button" class="btn btn-sm btn-danger removeAccompanyBtn">Remove</button>
+        </div>
         <div class="row g-3">
             <div class="col-md-6"><input type="text" name="accompany_first_name_${accompanyCount}" class="form-control" placeholder="First Name"></div>
             <div class="col-md-6"><input type="text" name="accompany_last_name_${accompanyCount}" class="form-control" placeholder="Last Name"></div>
@@ -1001,7 +1060,26 @@ addAccompanyBtn.addEventListener('click', () => {
         </div>
     `;
     addAccompanyBtn.before(newPerson);
+
+    // Add remove functionality
+    newPerson.querySelector('.removeAccompanyBtn').addEventListener('click', () => {
+        newPerson.remove();
+        accompanyCount--;
+        updateAccompanyLabels();
+    });
 });
+
+// Optional: Update the headings after removal to keep numbering correct
+function updateAccompanyLabels() {
+    const cards = accompanyContainer.querySelectorAll('.card');
+    let count = 1;
+    cards.forEach(card => {
+        const heading = card.querySelector('h6');
+        heading.textContent = `Accompanying Person ${count} Details`;
+        count++;
+    });
+}
+
 
 
 </script>
