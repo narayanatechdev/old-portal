@@ -526,7 +526,7 @@
                                 </div>
                              
                                  <div id="optional-add-ons" class="registration-type-wrapper mt-4">
-                                <h6 class="fw-bold mb-3 text-dark">Optional Add-ons/h6>
+                                <h6 class="fw-bold mb-3 text-dark">Optional Add-ons</h6>
 
                                 <div class="option-box d-flex justify-content-between align-items-center">
                                     <div class="radio-wrap">
@@ -722,8 +722,169 @@
     </div>
 
 </div>
-
 <script>
+    (function () {
+    const totalSteps = 5;
+    let current = 1;
+
+    const circles = Array.from(document.querySelectorAll('.step-circle'));
+    const lines = Array.from(document.querySelectorAll('.step-line'));
+    const labels = Array.from(document.querySelectorAll('.step-label'));
+
+    function clamp(n, min, max){ return Math.max(min, Math.min(max, n)); }
+
+    function updateStepper(step) {
+        step = clamp(step, 1, totalSteps);
+
+        circles.forEach(c => {
+            const s = Number(c.getAttribute('data-step'));
+            c.classList.remove('active', 'completed');
+            if (s < step) c.classList.add('completed');
+            else if (s === step) c.classList.add('active');
+        });
+
+        lines.forEach(l => {
+            const idx = Number(l.getAttribute('data-line'));
+            if (idx < step) l.classList.add('active'); else l.classList.remove('active');
+        });
+
+        labels.forEach(lbl => {
+            lbl.classList.remove('active');
+            const forStep = Number(lbl.getAttribute('data-label-for'));
+            if (forStep === step) lbl.classList.add('active');
+        });
+
+        for (let i = 1; i <= totalSteps; i++) {
+            const pane = document.getElementById('step-' + i);
+            if (!pane) continue;
+            if (i === step) pane.classList.remove('d-none'); else pane.classList.add('d-none');
+        }
+
+        const summaryCard = document.getElementById('summaryCard');
+        if (step >= 3) summaryCard.classList.remove('d-none'); else summaryCard.classList.add('d-none');
+
+        updateSummary();
+    }
+
+    function updateSummary() {
+        // --- Registration ---
+        const selectedReg = document.querySelector('input[name="registration_type"]:checked');
+        let regName = '—';
+        let regPrice = 0;
+
+        if (selectedReg) {
+            const box = selectedReg.closest('.option-box');
+            regName = box.querySelector('label').innerText;
+            regPrice = parseFloat(box.querySelector('.price-text').innerText.replace('€','')) || 0;
+        }
+
+        document.querySelector('.summary-regtype-txt').innerText = regName;
+        document.querySelector('.summary-price-txt').innerText = `€${regPrice}`;
+
+        // --- Accommodation ---
+        const selectedAcc = document.querySelector('input[name="choose_accommodation_type"]:checked');
+        let accName = '—';
+        let accPrice = 0;
+
+        if (selectedAcc) {
+            const box = selectedAcc.closest('.option-box');
+            accName = box.querySelector('label').innerText;
+            accPrice = parseFloat(box.querySelector('.price-text').innerText.replace('€','')) || 0;
+        }
+
+        document.querySelector('.summary-acctype-txt').innerText = accName;
+        document.querySelector('.summary-accprice-txt').innerText = `€${accPrice}`;
+
+        // --- Tours ---
+        let tourTotal = 0;
+        let tourDetailsHTML = "";
+        document.querySelectorAll('#optional-add-ons input[type="checkbox"]').forEach(chk => {
+            if (chk.checked) {
+                const label = chk.labels[0].innerText;
+                const price = parseFloat(chk.closest('.option-box').querySelector('.price-text').innerText.replace('€','')) || 0;
+                tourTotal += price;
+
+                tourDetailsHTML += `
+                    <div class="d-flex justify-content-between">
+                        <span>${label}</span>
+                        <strong>€${price}</strong>
+                    </div>
+                `;
+            }
+        });
+        document.querySelector('.summary-tours-list').innerHTML = tourDetailsHTML;
+        document.querySelector('.summary-tourtotal-txt').innerText = `€${tourTotal}`;
+
+        // --- Final Total ---
+        const total = regPrice + accPrice + tourTotal;
+        document.querySelector('.summary-total-txt').innerText = `€${total}`;
+        document.querySelector('.summary-inline-total').innerText = `€${total}`;
+        document.querySelector('.summary-inline-acctype').innerText = accName;
+    }
+
+    // Stepper controls
+    document.addEventListener('click', function(e){
+        if (e.target.matches('.next-btn') || e.target.closest('.next-btn')) {
+            const btn = e.target.closest('.next-btn');
+            const next = btn.getAttribute('data-next');
+            current = next ? Number(next) : clamp(current + 1, 1, totalSteps);
+            updateStepper(current);
+        }
+
+        if (e.target.matches('.prev-btn') || e.target.closest('.prev-btn')) {
+            const btn = e.target.closest('.prev-btn');
+            const prev = btn.getAttribute('data-prev');
+            current = prev ? Number(prev) : clamp(current - 1, 1, totalSteps);
+            updateStepper(current);
+        }
+    });
+
+    circles.forEach(c => c.addEventListener('click', () => {
+        current = Number(c.getAttribute('data-step'));
+        updateStepper(current);
+    }));
+
+    // --- Registration type change ---
+    document.querySelectorAll('input[name="registration_type"]').forEach(r => r.addEventListener('change', updateSummary));
+
+    // --- Tours change ---
+    document.querySelectorAll('#optional-add-ons input[type="checkbox"]').forEach(c => c.addEventListener('change', updateSummary));
+
+    // --- Accommodation visibility & auto-select ---
+    const sharedDiv = document.getElementById('shared');
+    const singleDiv = document.getElementById('single');
+    const accShared = document.getElementById('accommodationType1');
+    const accSingle = document.getElementById('accommodationType2');
+
+    function updateAccommodationVisibility() {
+        sharedDiv.style.display = accShared.checked ? 'block' : 'none';
+        singleDiv.style.display = accSingle.checked ? 'block' : 'none';
+
+        // Auto-select first visible accommodation option
+        const visibleOptions = document.querySelectorAll(
+            (accShared.checked ? '#shared ' : '#single ') + 'input[name="choose_accommodation_type"]'
+        );
+
+        visibleOptions.forEach((opt, idx) => opt.checked = idx === 0);
+        updateSummary();
+    }
+
+    accShared.addEventListener('change', updateAccommodationVisibility);
+    accSingle.addEventListener('change', updateAccommodationVisibility);
+
+    // --- Accommodation type selection ---
+    document.querySelectorAll('input[name="choose_accommodation_type"]').forEach(r => {
+        r.addEventListener('change', updateSummary);
+    });
+
+    // Initial setup
+    sharedDiv.style.display = 'none';
+    singleDiv.style.display = 'none';
+    updateStepper(current);
+})();
+
+</script>
+<!-- <script>
     (function () {
         const totalSteps = 5;
         let current = 1;
@@ -914,6 +1075,6 @@
         });
 
     })();
-</script>
+</script> -->
 
 @endsection
