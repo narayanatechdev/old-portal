@@ -554,7 +554,7 @@
                                         <span class="price-text">€550/night</span>
                                     </div>
                                 </div>
-                                
+
                                 <div id="dinner" class="registration-type-wrapper">
                                     <div class="option-box">
                                         <div class="radio-wrap">
@@ -818,7 +818,7 @@
         updateSummary();
     }
 
-    function updateSummary() {
+    function updateSummary11() {
         // --- Registration ---
         const selectedReg = document.querySelector('input[name="registration_type"]:checked');
         let regName = '—';
@@ -874,6 +874,88 @@
         document.querySelector('.summary-inline-acctype').innerText = accName;
     }
 
+    function updateSummary() {
+    // --- Registration ---
+    const selectedReg = document.querySelector('input[name="registration_type"]:checked');
+    let regName = '—';
+    let regPrice = 0;
+
+    if (selectedReg) {
+        const box = selectedReg.closest('.option-box');
+        regName = box.querySelector('label').innerText;
+        regPrice = parseFloat(box.querySelector('.price-text').innerText.replace('€','')) || 0;
+    }
+
+    document.querySelector('.summary-regtype-txt').innerText = regName;
+    document.querySelector('.summary-price-txt').innerText = `€${regPrice}`;
+
+    // --- Accommodation ---
+    const selectedAcc = document.querySelector('input[name="choose_accommodation_type"]:checked');
+    let accName = '—';
+    let accPrice = 0;
+
+    if (selectedAcc) {
+        const box = selectedAcc.closest('.option-box');
+        accName = box.querySelector('label').innerText;
+        // Check for family accommodation
+        accPrice = selectedAcc.id === 'family_accommodation' ? 300 : parseFloat(box.querySelector('.price-text').innerText.replace('€','')) || 0;
+    }
+
+    document.querySelector('.summary-acctype-txt').innerText = accName;
+    document.querySelector('.summary-accprice-txt').innerText = `€${accPrice}`;
+
+    // --- Tours ---
+    let tourTotal = 0;
+    let tourDetailsHTML = "";
+    document.querySelectorAll('#optional-add-ons input[type="checkbox"]').forEach(chk => {
+        if (chk.checked) {
+            const label = chk.labels[0].innerText;
+            const price = parseFloat(chk.closest('.option-box').querySelector('.price-text').innerText.replace('€','')) || 0;
+            tourTotal += price;
+
+            tourDetailsHTML += `
+                <div class="d-flex justify-content-between">
+                    <span>${label}</span>
+                    <strong>€${price}</strong>
+                </div>
+            `;
+        }
+    });
+    document.querySelector('.summary-tours-list').innerHTML = tourDetailsHTML;
+    document.querySelector('.summary-tourtotal-txt').innerText = `€${tourTotal}`;
+
+    // --- Accompanying Persons ---
+    const accompanyCards = document.querySelectorAll('#accompanyContainer .card');
+    let accompanyHTML = "";
+    let accompanyTotal = 0;
+
+    accompanyCards.forEach((card, idx) => {
+        const personReg = 500; // fixed registration per person
+        const dinner = 75 * 2; // dinner 2 nights
+        const personTourTotal = tourTotal; // same tours as main
+        const subtotal = personReg + dinner + personTourTotal;
+        accompanyTotal += subtotal;
+
+        accompanyHTML += `
+            <div class="mb-2">
+                <strong>Person ${idx + 1} Registration:</strong> €${personReg} <br>
+                <strong>Dinner:</strong> €75/night × 2 = €${dinner} <br>
+                <strong>Tours:</strong> €${personTourTotal} <br>
+                <strong>Subtotal:</strong> €${subtotal}
+            </div>
+        `;
+    });
+
+    document.querySelector('.summary-accompany-count').innerHTML = accompanyHTML;
+
+    // --- Final Total ---
+    const total = regPrice + accPrice + tourTotal + accompanyTotal;
+    document.querySelector('.summary-total-txt').innerText = `€${total}`;
+    document.querySelector('.summary-inline-total').innerText = `€${total}`;
+    document.querySelector('.summary-inline-acctype').innerText = accName;
+}
+
+
     // Stepper controls
     document.addEventListener('click', function(e){
         if (e.target.matches('.next-btn') || e.target.closest('.next-btn')) {
@@ -905,8 +987,8 @@
     // --- Accommodation visibility & auto-select ---
     const sharedDiv = document.getElementById('shared');
     const singleDiv = document.getElementById('single');
-    const accShared = document.getElementById('accommodationType1');
-    const accSingle = document.getElementById('accommodationType2');
+    const accShared = document.getElementById('accommodationType2');
+    const accSingle = document.getElementById('accommodationType3');
 
     function updateAccommodationVisibility() {
         sharedDiv.style.display = accShared.checked ? 'block' : 'none';
