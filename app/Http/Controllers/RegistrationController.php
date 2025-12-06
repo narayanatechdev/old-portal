@@ -564,6 +564,7 @@ class RegistrationController extends Controller
         // $user = Auth::user();
         $user = User::where('id', auth()->id())->first();
         $events = Event::where('status', 1)->get();
+        
         return view('registrations.user-index', compact('countries', 'user','events'));
     }
 
