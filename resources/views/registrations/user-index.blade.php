@@ -956,6 +956,7 @@ document.getElementById("accompanyToggle").addEventListener("change", function (
     const section = document.getElementById("accompanyContainer");
     if (this.checked) {
         section.style.display = "block";
+         const persons = document.querySelectorAll('.accompany-card');
          const container = document.getElementById("accompanySummary");
     container.innerHTML = ""; 
 
@@ -980,6 +981,7 @@ document.getElementById("accompanyToggle").addEventListener("change", function (
         section.style.display = "none";
         accompanyingPersons = []; // Reset persons
         updateSummary();
+         const persons = document.querySelectorAll('.accompany-card');
          const container = document.getElementById("accompanySummary");
     container.innerHTML = ""; 
 
