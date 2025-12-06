@@ -1039,10 +1039,12 @@ accompanyToggle.addEventListener('change', () => {
 
 addAccompanyBtn.addEventListener('click', () => {
 
-    const currentPersons = document.querySelectorAll('.accompany-card').length;
-    if (currentPersons >= 3) return alert('Maximum 3 accompanying persons allowed.');
+    // Count currently existing accompany cards
+    let accompanyCount = document.querySelectorAll('.accompany-card').length;
 
-    const newIndex = currentPersons + 1;
+    if (accompanyCount >= 3) return alert('Maximum 3 accompanying persons allowed.');
+
+    const newIndex = accompanyCount + 1;
 
     const newPerson = document.createElement('div');
     newPerson.classList.add('card', 'p-3', 'mb-3', 'accompany-card');
@@ -1124,7 +1126,7 @@ addAccompanyBtn.addEventListener('click', () => {
     });
 });
 
-// Re-label after remove
+// Re-index when removed
 function updateAccompanyLabels() {
     const persons = document.querySelectorAll('.accompany-card');
     let index = 1;
@@ -1134,13 +1136,13 @@ function updateAccompanyLabels() {
 
         // Update input names
         card.querySelectorAll('input, select, textarea').forEach(input => {
-            const originalName = input.getAttribute('name').replace(/[0-9]+$/, '');
-            input.setAttribute('name', `${originalName}${index}`);
+            input.name = input.name.replace(/[0-9]+$/, index);
         });
 
         index++;
     });
 }
+
 
 // addAccompanyBtn.addEventListener('click', () => {
 //     if (accompanyCount >= 3) return alert('Maximum 3 accompanying persons allowed.');
