@@ -533,7 +533,7 @@
                                     </div>
                                 </div>
                              
-                                 <div id="optional-add-ons" class="registration-type-wrapper mt-4">
+                                <div id="optional-add-ons" class="registration-type-wrapper mt-4">
                                 <h6 class="fw-bold mb-3 text-dark">Optional Add-ons</h6>
 
                                 <div class="option-box d-flex justify-content-between align-items-center">
@@ -551,7 +551,7 @@
                                     </div>
                                     <span class="price-text">€50</span>
                                 </div>
-                            </div>
+                               </div>
                               <!-- Accompanying Persons -->
 <div class="registration-type-wrapper mt-4">
     <label class="form-label fw-semibold mb-2">Will you have accompanying persons? (Max 3)</label>
@@ -609,6 +609,22 @@
                         </div>
                         <span class="price-text">€75/night</span>
                     </div>
+                </div>
+                <h6 class="fw-bold mb-3 text-dark">Optional Add-ons</h6>
+                <div class="option-box d-flex justify-content-between align-items-center">
+                    <div class="radio-wrap">
+                        <input type="checkbox" class="tour-check" value="Sightseeing Tour - Helsinki" data-price="75" id="tour1">
+                        <label for="tour1">Sightseeing Tour - Helsinki</label>
+                    </div>
+                    <span class="price-text">€75</span>
+                </div>
+
+                <div class="option-box d-flex justify-content-between align-items-center">
+                    <div class="radio-wrap">
+                        <input type="checkbox" class="tour-check" value="Sightseeing Tour - Stockholm" data-price="75" id="tour2">
+                        <label for="tour2">Sightseeing Tour - Stockholm</label>
+                    </div>
+                    <span class="price-text">€75</span>
                 </div>
             </div>
         </div>
