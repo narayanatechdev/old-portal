@@ -554,7 +554,7 @@
                                </div>
                               <!-- Accompanying Persons -->
 <div class="registration-type-wrapper mt-4">
-    <div style="flex-direction: row;justify-content: space-between;">
+    <div style="flex-direction: row;justify-content: space-between;display:flex;">
         <label class="form-label fw-semibold mb-2">Will you have accompanying persons? (Max 3)</label>
         <div class="form-check form-switch">
             <input class="form-check-input" type="checkbox" id="accompanyToggle">
