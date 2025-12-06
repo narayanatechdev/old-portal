@@ -564,7 +564,7 @@
 
     <div id="accompanyContainer" class="mt-3 d-none">
         <!-- Accompanying Person 1 -->
-        <div class="card p-3 mb-3" style="border-radius:10px; background:#f8fbff;">
+        <div class="card p-3 mb-3 accompany-card'" style="border-radius:10px; background:#f8fbff;">
             <h6 class="fw-semibold mb-3">Accompanying Person 1 Details</h6>
             <div class="row g-3">
                 <div class="col-md-6">
@@ -1073,7 +1073,7 @@ function updateAccompanyLabels() {
     container.innerHTML = ""; 
 
     if (persons.length > 0) {
-        container.innerHTML += `<h6><b>Accompanying Persons (${accompanyingPersons.length})</b></h6>`;
+        container.innerHTML += `<h6><b>Accompanying Persons (${persons.length})</b></h6>`;
     }
 
     persons.forEach((p, index) => {
