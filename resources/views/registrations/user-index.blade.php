@@ -700,49 +700,6 @@
                 </div>
             </div>
         </div>
-
-        <!-- <div class="col-lg-4">
-            <div id="summaryCard" class="card shadow-sm d-none" style="position:sticky; top:24px; border-radius:12px;">
-                <div class="card-body">
-                    <h5 class="fw-semibold mb-3">Registration Summary</h5>
-
-                    <ul class="list-group list-group-flush small">
-                        <li class="list-group-item d-flex justify-content-between align-items-center">
-                            <span>Event</span>
-                            <strong class="summary-event-txt">—</strong>
-                        </li>
-                        <li class="list-group-item d-flex justify-content-between align-items-center">
-                            <span>Name</span>
-                            <strong class="summary-name-txt">—</strong>
-                        </li>
-                        <li class="list-group-item d-flex justify-content-between align-items-center">
-                            <span>Gender</span>
-                            <strong class="summary-gender-txt">—</strong>
-                        </li>
-                        <li class="list-group-item d-flex justify-content-between align-items-center">
-                            <span>Organization</span>
-                            <strong class="summary-org-txt">—</strong>
-                        </li>
-                        <li class="list-group-item d-flex justify-content-between align-items-center">
-                            <span>Registration</span>
-                            <strong class="summary-regtype-txt">—</strong>
-                        </li>
-                        <li class="list-group-item d-flex justify-content-between align-items-center">
-                            <span>Price</span>
-                            <strong class="summary-price-txt">0</strong>
-                        </li>
-                        <li class="list-group-item d-flex justify-content-between align-items-center">
-                            <span>Accommodation</span>
-                            <strong class="summary-acctype-txt">—</strong>
-                        </li>
-                        <li class="list-group-item d-flex justify-content-between align-items-center bg-light">
-                            <span class="fw-semibold">Total</span>
-                            <strong class="summary-total-txt fw-semibold">0</strong>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </div> -->
         
     <div class="col-lg-4">
         <div id="summaryCard" class="card shadow-sm d-none" style="position:sticky; top:24px; border-radius:12px;">
@@ -886,6 +843,7 @@
         document.querySelector('.summary-acctype-txt').innerText = accName;
         document.querySelector('.summary-accprice-txt').innerText = `€${accPrice}`;
 
+        updateAccompanyingSummary();
         // --- Tours ---
         let tourTotal = 0;
         let tourDetailsHTML = "";
@@ -974,70 +932,67 @@
     updateStepper(current);
 })();
 
-
-// const accompanyToggle = document.getElementById('accompanyToggle');
-// const accompanyContainer = document.getElementById('accompanyContainer');
-// const addAccompanyBtn = document.getElementById('addAccompanyBtn');
-// let accompanyCount = 1;
-
-// accompanyToggle.addEventListener('change', () => {
-//     accompanyContainer.classList.toggle('d-none', !accompanyToggle.checked);
-// });
-
-// addAccompanyBtn.addEventListener('click', () => {
-//     if (accompanyCount >= 3) return alert('Maximum 3 accompanying persons allowed.');
-
-//     accompanyCount++;
-//     const newPerson = document.createElement('div');
-//     newPerson.classList.add('card', 'p-3', 'mb-3');
-//     newPerson.style.borderRadius = '10px';
-//     newPerson.style.background = '#f8fbff';
-//     newPerson.innerHTML = `
-//         <h6 class="fw-semibold mb-3">Accompanying Person ${accompanyCount} Details</h6>
-//         <div class="row g-3">
-//             <div class="col-md-6"><input type="text" name="accompany_first_name_${accompanyCount}" class="form-control" placeholder="First Name"></div>
-//             <div class="col-md-6"><input type="text" name="accompany_last_name_${accompanyCount}" class="form-control" placeholder="Last Name"></div>
-//             <div class="col-md-6">
-//                 <select name="accompany_gender_${accompanyCount}" class="form-select">
-//                     <option value="">Select Gender</option>
-//                     <option>Male</option>
-//                     <option>Female</option>
-//                     <option>Other</option>
-//                 </select>
-//             </div>
-//             <div class="col-md-6"><input type="date" name="accompany_dob_${accompanyCount}" class="form-control" placeholder="Date of Birth"></div>
-//             <div class="col-md-6">
-//                 <select name="accompany_nationality_${accompanyCount}" class="form-select">
-//                     <option value="">Select Nationality</option>
-//                     <option>India</option>
-//                     <option>United Kingdom</option>
-//                     <option>United States</option>
-//                 </select>
-//             </div>
-//             <div class="col-md-6">
-//                 <select name="accompany_meal_${accompanyCount}" class="form-select">
-//                     <option value="">Meal Preference</option>
-//                     <option>Veg</option>
-//                     <option>Non-Veg</option>
-//                     <option>Vegan</option>
-//                 </select>
-//             </div>
-//             <div class="col-12">
-//                 <textarea name="accompany_dietary_${accompanyCount}" class="form-control" rows="2" placeholder="Dietary Requirements (Optional)"></textarea>
-//             </div>
-//         </div>
-//     `;
-//     addAccompanyBtn.before(newPerson);
-// });
-
 let accompanyCount = 1;
 const accompanyToggle = document.getElementById('accompanyToggle');
 const accompanyContainer = document.getElementById('accompanyContainer');
 const addAccompanyBtn = document.getElementById('addAccompanyBtn');
 
-accompanyToggle.addEventListener('change', () => {
-    accompanyContainer.classList.toggle('d-none', !accompanyToggle.checked);
+// accompanyToggle.addEventListener('change', () => {
+//     //accompanyContainer.classList.toggle('d-none', !accompanyToggle.checked);
+//     const section = document.getElementById("accompanySection");
+//     if (this.checked) {
+//         section.style.display = "block";
+//     } else {
+//         section.style.display = "none";
+//         accompanyingPersons = []; // Reset persons
+//         updateSummary();
+//     }
+// });
+
+document.getElementById("accompanyToggle").addEventListener("change", function () {
+    const section = document.getElementById("accompanySection");
+    if (this.checked) {
+        section.style.display = "block";
+    } else {
+        section.style.display = "none";
+        accompanyingPersons = []; // Reset persons
+        updateSummary();
+    }
 });
+
+let accompanyingPersons = [];
+let maxPersons = 3;
+
+document.getElementById("addPersonBtn").addEventListener("click", function () {
+    if (accompanyingPersons.length < maxPersons) {
+        accompanyingPersons.push({ registration: 500, dinner: 75, nights: 2, tours: 150 });
+        updateSummary();
+        renderPersons();
+    }
+});
+
+function updateAccompanyingSummary() {
+    const container = document.getElementById("accompanySummary");
+    container.innerHTML = ""; 
+
+    if (accompanyingPersons.length > 0) {
+        container.innerHTML += `<h6><b>Accompanying Persons (${accompanyingPersons.length})</b></h6>`;
+    }
+
+    accompanyingPersons.forEach((p, index) => {
+        let dinnerTotal = p.dinner * p.nights;
+        let subtotal = p.registration + dinnerTotal + p.tours;
+
+        container.innerHTML += `
+            <div class="mb-2">
+                <b>Person ${index + 1}</b> Registration: €${p.registration}<br>
+                Dinner: €${p.dinner}/night × ${p.nights} = €${dinnerTotal}<br>
+                Tours: €${p.tours}<br>
+                <b>Subtotal:</b> €${subtotal}
+            </div>
+        `;
+    });
+}
 
 addAccompanyBtn.addEventListener('click', () => {
 
@@ -1144,269 +1099,5 @@ function updateAccompanyLabels() {
         index++;
     });
 }
-
-
-// addAccompanyBtn.addEventListener('click', () => {
-//     if (accompanyCount >= 3) return alert('Maximum 3 accompanying persons allowed.');
-
-//     accompanyCount++;
-//     const newPerson = document.createElement('div');
-//     newPerson.classList.add('card', 'p-3', 'mb-3');
-//     newPerson.style.borderRadius = '10px';
-//     newPerson.style.background = '#f8fbff';
-//     newPerson.innerHTML = `
-//         <div class="d-flex justify-content-between align-items-center mb-2">
-//             <h6 class="fw-semibold mb-0">Accompanying Person ${accompanyCount} Details</h6>
-//             <button type="button" class="btn btn-sm btn-danger removeAccompanyBtn">Remove</button>
-//         </div>
-//         <div class="row g-3">
-//             <div class="col-md-6"><input type="text" name="accompany_first_name_${accompanyCount}" class="form-control" placeholder="First Name"></div>
-//             <div class="col-md-6"><input type="text" name="accompany_last_name_${accompanyCount}" class="form-control" placeholder="Last Name"></div>
-//             <div class="col-md-6">
-//                 <select name="accompany_gender_${accompanyCount}" class="form-select">
-//                     <option value="">Select Gender</option>
-//                     <option>Male</option>
-//                     <option>Female</option>
-//                     <option>Other</option>
-//                 </select>
-//             </div>
-//             <div class="col-md-6"><input type="date" name="accompany_dob_${accompanyCount}" class="form-control" placeholder="Date of Birth"></div>
-//             <div class="col-md-6">
-//                 <select name="accompany_nationality_${accompanyCount}" class="form-select">
-//                     <option value="">Select Nationality</option>
-//                     <option>India</option>
-//                     <option>United Kingdom</option>
-//                     <option>United States</option>
-//                 </select>
-//             </div>
-//             <div class="col-md-6">
-//                 <select name="accompany_meal_${accompanyCount}" class="form-select">
-//                     <option value="">Meal Preference</option>
-//                     <option>Veg</option>
-//                     <option>Non-Veg</option>
-//                     <option>Vegan</option>
-//                 </select>
-//             </div>
-//             <div class="col-12">
-//                 <textarea name="accompany_dietary_${accompanyCount}" class="form-control" rows="2" placeholder="Dietary Requirements (Optional)"></textarea>
-//             </div>
-//         </div>
-//     `;
-//     addAccompanyBtn.before(newPerson);
-
-//     // Add remove functionality
-//     newPerson.querySelector('.removeAccompanyBtn').addEventListener('click', () => {
-//         newPerson.remove();
-//         accompanyCount--;
-//         updateAccompanyLabels();
-//     });
-// });
-
-// Optional: Update the headings after removal to keep numbering correct
-// function updateAccompanyLabels() {
-//     const cards = accompanyContainer.querySelectorAll('.card');
-//     let count = 1;
-//     cards.forEach(card => {
-//         const heading = card.querySelector('h6');
-//         heading.textContent = `Accompanying Person ${count} Details`;
-//         count++;
-//     });
-// }
-
-
-
 </script>
-<!-- <script>
-    (function () {
-        const totalSteps = 5;
-        let current = 1;
-
-        const circles = Array.from(document.querySelectorAll('.step-circle'));
-        const lines = Array.from(document.querySelectorAll('.step-line'));
-        const labels = Array.from(document.querySelectorAll('.step-label'));
-
-        const registrationTypeRadios = document.querySelectorAll('input[name="registration_type"]');
-        const accommodationTypeRadios = document.querySelectorAll('input[name="accommodation_type"]');
-
-        function clamp(n, min, max){ return Math.max(min, Math.min(max, n)); }
-
-        function updateStepper(step) {
-            step = clamp(step, 1, totalSteps);
-
-            circles.forEach(c => {
-                const s = Number(c.getAttribute('data-step'));
-                c.classList.remove('active', 'completed');
-                if (s < step) c.classList.add('completed');
-                else if (s === step) c.classList.add('active');
-            });
-
-            lines.forEach(l => {
-                const idx = Number(l.getAttribute('data-line'));
-                if (idx < step) l.classList.add('active'); else l.classList.remove('active');
-            });
-
-            labels.forEach(lbl => {
-                lbl.classList.remove('active');
-                const forStep = Number(lbl.getAttribute('data-label-for'));
-                if (forStep === step) lbl.classList.add('active');
-            });
-
-            for (let i = 1; i <= totalSteps; i++) {
-                const pane = document.getElementById('step-' + i);
-                if (!pane) continue;
-                if (i === step) pane.classList.remove('d-none'); else pane.classList.add('d-none');
-            }
-
-            const summaryCard = document.getElementById('summaryCard');
-            if (step >= 3) summaryCard.classList.remove('d-none'); else summaryCard.classList.add('d-none');
-
-            updateSummary();
-        }
-
-        function formatMoney(v){
-            if (v === null || v === undefined || isNaN(v)) return '0';
-            return Number(v).toLocaleString(undefined, {minimumFractionDigits: 0, maximumFractionDigits: 2});
-        }
-
-        function updateSummary() {
-
-            const registrationPrice = parseFloat((document.querySelector('.summary-price-txt').innerText || "0").replace("€", ""));
-            const accommodationPrice = parseFloat((document.querySelector('.summary-accprice-txt').innerText || "0").replace("€", ""));
-
-            // Tours
-            let tourTotal = 0;
-            let tourDetailsHTML = "";
-
-            document.querySelectorAll('#optional-add-ons input[type="checkbox"]').forEach(chk => {
-                if (chk.checked) {
-                    const label = chk.labels[0].innerText;
-                    const price = chk.closest('.option-box').querySelector('.price-text').innerText.replace("€", "");
-                    tourTotal += parseFloat(price.trim());
-
-                    tourDetailsHTML += `
-                        <div class="d-flex justify-content-between">
-                            <span>${label}</span>
-                            <strong>€${price}</strong>
-                        </div>
-                    `;
-                }
-            });
-
-            document.querySelector('.summary-tours-list').innerHTML = tourDetailsHTML;
-            document.querySelector('.summary-tourtotal-txt').innerText = `€${tourTotal}`;
-
-            // Final Total
-            const finalTotal = registrationPrice + accommodationPrice + tourTotal;
-            document.querySelector('.summary-total-txt').innerText = `€${finalTotal}`;
-        }
-
-
-
-
-
-
-        function newformatMoney(amount) {
-            return '€' + amount.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,');
-        }
-
-        registrationTypeRadios.forEach(radio => {
-            radio.addEventListener('change', updateSummary);
-        });
-
-        accommodationTypeRadios.forEach(radio => {
-            radio.addEventListener('change', updateSummary);
-        });
-
-        updateStepper(current);
-
-        document.addEventListener('click', function(e){
-            if (e.target.matches('.next-btn') || e.target.closest('.next-btn')) {
-                const btn = e.target.closest('.next-btn');
-                const next = btn.getAttribute('data-next');
-                if (next) {
-                    current = Number(next);
-                } else {
-                    current = clamp(current + 1, 1, totalSteps);
-                }
-                updateStepper(current);
-            }
-
-            if (e.target.matches('.prev-btn') || e.target.closest('.prev-btn')) {
-                const btn = e.target.closest('.prev-btn');
-                const prev = btn.getAttribute('data-prev');
-                if (prev) current = Number(prev);
-                else current = clamp(current - 1, 1, totalSteps);
-                updateStepper(current);
-            }
-        });
-
-        circles.forEach(c => {
-            c.addEventListener('click', () => {
-                const s = Number(c.getAttribute('data-step'));
-                current = s;
-                updateStepper(current);
-            });
-        });
-
-        const watched = Array.from(document.querySelectorAll('.summary-event, .summary-first, .summary-last, .summary-gender, .summary-org, .summary-price, .summary-acctype, .summary-accprice, .summary-meal'));
-        watched.forEach(w => w.addEventListener('input', updateSummary));
-        watched.forEach(w => w.addEventListener('change', updateSummary));
-
-        updateSummary();
-
-        /* ======================================================
-           NEW LOGIC REQUESTED (ONLY ADDED – NOTHING MODIFIED)
-        ====================================================== */
-
-        // Hide both shared & single by default
-        document.getElementById('shared').style.display = 'none';
-        document.getElementById('single').style.display = 'none';
-
-        const accShared = document.getElementById('accommodationType1');
-        const accSingle = document.getElementById('accommodationType2');
-
-        function updateAccommodationVisibility() {
-            if (accShared.checked) {
-                document.getElementById('shared').style.display = 'block';
-                document.getElementById('single').style.display = 'none';
-            } else if (accSingle.checked) {
-                document.getElementById('shared').style.display = 'none';
-                document.getElementById('single').style.display = 'block';
-            } else {
-                document.getElementById('shared').style.display = 'none';
-                document.getElementById('single').style.display = 'none';
-            }
-        }
-
-        accShared.addEventListener('change', updateAccommodationVisibility);
-        accSingle.addEventListener('change', updateAccommodationVisibility);
-
-        // Add selected accommodation type & price into summary
-        const chooseAccRadios = document.querySelectorAll('input[name="choose_accommodation_type"]');
-
-        chooseAccRadios.forEach(radio => {
-            radio.addEventListener('change', function () {
-                const box = radio.closest('.option-box');
-                const accName = box.querySelector('label').innerText;
-                const accPrice = box.querySelector('.price-text').innerText;
-
-                document.querySelector('.summary-acctype-txt').innerText = accName;
-                document.querySelector('.summary-price-txt').innerText = accPrice;
-
-                const regPrice = document.querySelector('.summary-regtype-txt')
-                    ? document.querySelector('.summary-regtype-txt').innerText
-                    : '0';
-
-                const total = (parseFloat(accPrice.replace('€','')) || 0) +
-                              (parseFloat(document.querySelector('.summary-price-txt').innerText.replace('€','')) || 0);
-
-                document.querySelector('.summary-total-txt').innerText = '€' + total;
-                document.querySelector('.summary-inline-total').innerText = '€' + total;
-                document.querySelector('.summary-inline-acctype').innerText = accName;
-            });
-        });
-
-    })();
-</script> -->
-
 @endsection
