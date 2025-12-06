@@ -956,52 +956,11 @@ document.getElementById("accompanyToggle").addEventListener("change", function (
     const section = document.getElementById("accompanyContainer");
     if (this.checked) {
         section.style.display = "block";
-         const persons = document.querySelectorAll('.accompany-card');
-         const container = document.getElementById("accompanySummary");
-    container.innerHTML = ""; 
-
-    if (persons.length > 0) {
-        container.innerHTML += `<h6><b>Accompanying Persons (${persons.length})</b></h6>`;
-    }
-
-    persons.forEach((p, index) => {
-        let dinnerTotal = p.dinner * p.nights;
-        let subtotal = p.registration + dinnerTotal + p.tours;
-
-        container.innerHTML += `
-            <div class="mb-2">
-                <b>Person ${index + 1}</b> Registration: €${p.registration}<br>
-                Dinner: €${p.dinner}/night × ${p.nights} = €${dinnerTotal}<br>
-                Tours: €${p.tours}<br>
-                <b>Subtotal:</b> €${subtotal}
-            </div>
-        `;
-    });
+        
     } else {
         section.style.display = "none";
         accompanyingPersons = []; // Reset persons
         updateSummary();
-         const persons = document.querySelectorAll('.accompany-card');
-         const container = document.getElementById("accompanySummary");
-    container.innerHTML = ""; 
-
-    if (persons.length > 0) {
-        container.innerHTML += `<h6><b>Accompanying Persons (${persons.length})</b></h6>`;
-    }
-
-    persons.forEach((p, index) => {
-        let dinnerTotal = p.dinner * p.nights;
-        let subtotal = p.registration + dinnerTotal + p.tours;
-
-        container.innerHTML += `
-            <div class="mb-2">
-                <b>Person ${index + 1}</b> Registration: €${p.registration}<br>
-                Dinner: €${p.dinner}/night × ${p.nights} = €${dinnerTotal}<br>
-                Tours: €${p.tours}<br>
-                <b>Subtotal:</b> €${subtotal}
-            </div>
-        `;
-    });
     }
 
 });
