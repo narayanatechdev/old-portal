@@ -962,17 +962,6 @@ document.getElementById("accompanyToggle").addEventListener("change", function (
     }
 });
 
-let accompanyingPersons = [];
-let maxPersons = 3;
-
-document.getElementById("addPersonBtn").addEventListener("click", function () {
-    if (accompanyingPersons.length < maxPersons) {
-        accompanyingPersons.push({ registration: 500, dinner: 75, nights: 2, tours: 150 });
-        updateSummary();
-        renderPersons();
-    }
-});
-
 
 addAccompanyBtn.addEventListener('click', () => {
 
