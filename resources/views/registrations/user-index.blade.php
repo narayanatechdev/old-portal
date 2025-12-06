@@ -952,7 +952,8 @@ const addAccompanyBtn = document.getElementById('addAccompanyBtn');
 // });
 
 document.getElementById("accompanyToggle").addEventListener("change", function () {
-    const section = document.getElementById("accompanySection");
+    accompanyContainer.classList.toggle('d-none', !accompanyToggle.checked);
+    const section = document.getElementById("accompanyContainer");
     if (this.checked) {
         section.style.display = "block";
     } else {
