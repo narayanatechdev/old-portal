@@ -1028,7 +1028,7 @@
 //     addAccompanyBtn.before(newPerson);
 // });
 
-
+let accompanyCount = 1;
 const accompanyToggle = document.getElementById('accompanyToggle');
 const accompanyContainer = document.getElementById('accompanyContainer');
 const addAccompanyBtn = document.getElementById('addAccompanyBtn');
