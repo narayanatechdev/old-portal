@@ -601,6 +601,33 @@
                 <div class="col-12">
                     <textarea name="accompany_dietary_1" class="form-control" rows="2" placeholder="Dietary Requirements (Optional)"></textarea>
                 </div>
+                <div id="dinner" class="registration-type-wrapper">
+                    <div class="option-box">
+                        <div class="radio-wrap">
+                            <input type="checkbox" name="accompany_choosedinner_1" id="accompany_choosedinner_1" checked>
+                            <label for="choosedinner">Dinner (Mandatory)</label>
+                        </div>
+                        <span class="price-text">€75/night</span>
+                    </div>
+                </div>
+                <div id="optional-add-ons" class="registration-type-wrapper mt-4">
+                <h6 class="fw-bold mb-3 text-dark">Optional Add-ons</h6>
+
+                <div class="option-box d-flex justify-content-between align-items-center">
+                    <div class="radio-wrap">
+                        <input type="checkbox" class="tour-check" value="Sightseeing Tour - Helsinki" data-price="75" id="accompany1_tour_1">
+                        <label for="tour1">Sightseeing Tour - Helsinki</label>
+                    </div>
+                    <span class="price-text">€75</span>
+                </div>
+
+                <div class="option-box d-flex justify-content-between align-items-center">
+                    <div class="radio-wrap">
+                        <input type="checkbox" class="tour-check" value="Sightseeing Tour - Stockholm" data-price="75" id="accompany1_tour_2">
+                        <label for="tour2">Sightseeing Tour – Stockholm</label>
+                    </div>
+                    <span class="price-text">€75</span>
+                </div>
             </div>
         </div>
 
