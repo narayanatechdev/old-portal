@@ -601,7 +601,15 @@
                 <div class="col-12">
                     <textarea name="accompany_dietary_1" class="form-control" rows="2" placeholder="Dietary Requirements (Optional)"></textarea>
                 </div>
-                
+                <div id="dinner" class="registration-type-wrapper">
+                    <div class="option-box">
+                        <div class="radio-wrap">
+                            <input type="checkbox" name="accompany_choosedinner1" id="accompany_choosedinner1" checked>
+                            <label for="accompany_choosedinner">Dinner (Mandatory)</label>
+                        </div>
+                        <span class="price-text">€75/night</span>
+                    </div>
+                </div>
             </div>
         </div>
 
