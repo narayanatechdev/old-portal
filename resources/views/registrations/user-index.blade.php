@@ -447,22 +447,29 @@
 
                                     <div class="option-box">
                                         <div class="radio-wrap">
-                                            <input type="radio" name="accommodation_type" id="accommodationType1" data-category="Shared Room (With same gender)" class="accommodation-category">
-                                            <label for="accommodationType1">Shared Room (With same gender)</label>
+                                            <input type="radio" name="accommodation_type" id="accommodationType1" data-category="Family Accommodation" class="accommodation-category">
+                                            <label for="accommodationType1">Family Accommodation (Automatically selected for accompanying persons)</label>
                                         </div>
                                     </div>
 
                                     <div class="option-box">
                                         <div class="radio-wrap">
-                                            <input type="radio" name="accommodation_type" id="accommodationType2" data-category="Single Room" class="accommodation-category">
-                                            <label for="accommodationType2">Single Room</label>
+                                            <input type="radio" name="accommodation_type" id="accommodationType2" data-category="Shared Room (With same gender)" class="accommodation-category">
+                                            <label for="accommodationType2">Shared Room (With same gender)</label>
+                                        </div>
+                                    </div>
+
+                                    <div class="option-box">
+                                        <div class="radio-wrap">
+                                            <input type="radio" name="accommodation_type" id="accommodationType3" data-category="Single Room" class="accommodation-category">
+                                            <label for="accommodationType3">Single Room</label>
                                         </div>
                                     </div>
                                 </div>   
 
                                 <label class="form-label fw-semibold mb-2 mt-3">Choose one Accommodation Type (selected accommodation type)</label>
 
-                                <div id="shared" class="registration-type-wrapper">
+                                <div id="familyaccommodation" class="registration-type-wrapper">
                                     <div class="option-box">
                                         <div class="radio-wrap">
                                             <input type="radio" name="choose_accommodation_type" id="chooseaccommodationType1">
@@ -486,43 +493,68 @@
                                     </div>
                                 </div>
 
-                                <div id="single" class="registration-type-wrapper">
+                                <div id="shared" class="registration-type-wrapper">
                                     <div class="option-box">
                                         <div class="radio-wrap">
                                             <input type="radio" name="choose_accommodation_type" id="chooseaccommodationType4">
                                             <label for="chooseaccommodationType4">Economy Room</label>
                                         </div>
-                                        <span class="price-text">€250/night</span>
+                                        <span class="price-text">€100/night</span>
                                     </div>
                                     <div class="option-box">
                                         <div class="radio-wrap">
                                             <input type="radio" name="choose_accommodation_type" id="chooseaccommodationType5">
                                             <label for="chooseaccommodationType5">Inside Room</label>
                                         </div>
-                                        <span class="price-text">€350/night</span>
+                                        <span class="price-text">€150/night</span>
                                     </div>
                                     <div class="option-box">
                                         <div class="radio-wrap">
                                             <input type="radio" name="choose_accommodation_type" id="chooseaccommodationType6">
                                             <label for="chooseaccommodationType6">Seaside Room</label>
                                         </div>
-                                        <span class="price-text">€450/night</span>
+                                        <span class="price-text">€250/night</span>
                                     </div>
+                                </div>
+
+                                <div id="single" class="registration-type-wrapper">
                                     <div class="option-box">
                                         <div class="radio-wrap">
                                             <input type="radio" name="choose_accommodation_type" id="chooseaccommodationType7">
-                                            <label for="chooseaccommodationType7">Premium Room</label>
+                                            <label for="chooseaccommodationType7">Economy Room</label>
                                         </div>
-                                        <span class="price-text">€550/night</span>
+                                        <span class="price-text">€250/night</span>
                                     </div>
                                     <div class="option-box">
                                         <div class="radio-wrap">
                                             <input type="radio" name="choose_accommodation_type" id="chooseaccommodationType8">
-                                            <label for="chooseaccommodationType8">Suite</label>
+                                            <label for="chooseaccommodationType8">Inside Room</label>
+                                        </div>
+                                        <span class="price-text">€350/night</span>
+                                    </div>
+                                    <div class="option-box">
+                                        <div class="radio-wrap">
+                                            <input type="radio" name="choose_accommodation_type" id="chooseaccommodationType9">
+                                            <label for="chooseaccommodationType9">Seaside Room</label>
+                                        </div>
+                                        <span class="price-text">€450/night</span>
+                                    </div>
+                                    <div class="option-box">
+                                        <div class="radio-wrap">
+                                            <input type="radio" name="choose_accommodation_type" id="chooseaccommodationType10">
+                                            <label for="chooseaccommodationType10">Premium Room</label>
+                                        </div>
+                                        <span class="price-text">€550/night</span>
+                                    </div>
+                                    <div class="option-box">
+                                        <div class="radio-wrap">
+                                            <input type="radio" name="choose_accommodation_type" id="chooseaccommodationType11">
+                                            <label for="chooseaccommodationType11">Suite</label>
                                         </div>
                                         <span class="price-text">€550/night</span>
                                     </div>
                                 </div>
+                                
                                 <div id="dinner" class="registration-type-wrapper">
                                     <div class="option-box">
                                         <div class="radio-wrap">
@@ -553,60 +585,60 @@
                                 </div>
                             </div>
                               <!-- Accompanying Persons -->
-<div class="registration-type-wrapper mt-4">
-    <label class="form-label fw-semibold mb-2">Will you have accompanying persons? (Max 3)</label>
-    <div class="form-check form-switch">
-        <input class="form-check-input" type="checkbox" id="accompanyToggle">
-        <label class="form-check-label" for="accompanyToggle">Yes</label>
-    </div>
+                            <div class="registration-type-wrapper mt-4">
+                                <label class="form-label fw-semibold mb-2">Will you have accompanying persons? (Max 3)</label>
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="accompanyToggle">
+                                    <label class="form-check-label" for="accompanyToggle">Yes</label>
+                                </div>
 
-    <div id="accompanyContainer" class="mt-3 d-none">
-        <!-- Accompanying Person 1 -->
-        <div class="card p-3 mb-3" style="border-radius:10px; background:#f8fbff;">
-            <h6 class="fw-semibold mb-3">Accompanying Person 1 Details</h6>
-            <div class="row g-3">
-                <div class="col-md-6">
-                    <input type="text" name="accompany_first_name_1" class="form-control" placeholder="First Name">
-                </div>
-                <div class="col-md-6">
-                    <input type="text" name="accompany_last_name_1" class="form-control" placeholder="Last Name">
-                </div>
-                <div class="col-md-6">
-                    <select name="accompany_gender_1" class="form-select">
-                        <option value="">Select Gender</option>
-                        <option>Male</option>
-                        <option>Female</option>
-                        <option>Other</option>
-                    </select>
-                </div>
-                <div class="col-md-6">
-                    <input type="date" name="accompany_dob_1" class="form-control" placeholder="Date of Birth">
-                </div>
-                <div class="col-md-6">
-                    <select name="accompany_nationality_1" class="form-select">
-                        <option value="">Select Nationality</option>
-                        <option>India</option>
-                        <option>United Kingdom</option>
-                        <option>United States</option>
-                    </select>
-                </div>
-                <div class="col-md-6">
-                    <select name="accompany_meal_1" class="form-select">
-                        <option value="">Meal Preference</option>
-                        <option>Veg</option>
-                        <option>Non-Veg</option>
-                        <option>Vegan</option>
-                    </select>
-                </div>
-                <div class="col-12">
-                    <textarea name="accompany_dietary_1" class="form-control" rows="2" placeholder="Dietary Requirements (Optional)"></textarea>
-                </div>
-            </div>
-        </div>
+                                <div id="accompanyContainer" class="mt-3 d-none">
+                                    <!-- Accompanying Person 1 -->
+                                    <div class="card p-3 mb-3" style="border-radius:10px; background:#f8fbff;">
+                                        <h6 class="fw-semibold mb-3">Accompanying Person 1 Details</h6>
+                                        <div class="row g-3">
+                                            <div class="col-md-6">
+                                                <input type="text" name="accompany_first_name_1" class="form-control" placeholder="First Name">
+                                            </div>
+                                            <div class="col-md-6">
+                                                <input type="text" name="accompany_last_name_1" class="form-control" placeholder="Last Name">
+                                            </div>
+                                            <div class="col-md-6">
+                                                <select name="accompany_gender_1" class="form-select">
+                                                    <option value="">Select Gender</option>
+                                                    <option>Male</option>
+                                                    <option>Female</option>
+                                                    <option>Other</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <input type="date" name="accompany_dob_1" class="form-control" placeholder="Date of Birth">
+                                            </div>
+                                            <div class="col-md-6">
+                                                <select name="accompany_nationality_1" class="form-select">
+                                                    <option value="">Select Nationality</option>
+                                                    <option>India</option>
+                                                    <option>United Kingdom</option>
+                                                    <option>United States</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <select name="accompany_meal_1" class="form-select">
+                                                    <option value="">Meal Preference</option>
+                                                    <option>Veg</option>
+                                                    <option>Non-Veg</option>
+                                                    <option>Vegan</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-12">
+                                                <textarea name="accompany_dietary_1" class="form-control" rows="2" placeholder="Dietary Requirements (Optional)"></textarea>
+                                            </div>
+                                        </div>
+                                    </div>
 
-        <button type="button" id="addAccompanyBtn" class="btn btn-outline-primary">+ Add Another Accompanying Person</button>
-    </div>
-</div>
+                                    <button type="button" id="addAccompanyBtn" class="btn btn-outline-primary">+ Add Another Accompanying Person</button>
+                                </div>
+                            </div>
 
 
                             </div>
@@ -672,51 +704,7 @@
 
                 </div>
             </div>
-        </div>
-
-        <!-- <div class="col-lg-4">
-            <div id="summaryCard" class="card shadow-sm d-none" style="position:sticky; top:24px; border-radius:12px;">
-                <div class="card-body">
-                    <h5 class="fw-semibold mb-3">Registration Summary</h5>
-
-                    <ul class="list-group list-group-flush small">
-                        <li class="list-group-item d-flex justify-content-between align-items-center">
-                            <span>Event</span>
-                            <strong class="summary-event-txt">—</strong>
-                        </li>
-                        <li class="list-group-item d-flex justify-content-between align-items-center">
-                            <span>Name</span>
-                            <strong class="summary-name-txt">—</strong>
-                        </li>
-                        <li class="list-group-item d-flex justify-content-between align-items-center">
-                            <span>Gender</span>
-                            <strong class="summary-gender-txt">—</strong>
-                        </li>
-                        <li class="list-group-item d-flex justify-content-between align-items-center">
-                            <span>Organization</span>
-                            <strong class="summary-org-txt">—</strong>
-                        </li>
-                        <li class="list-group-item d-flex justify-content-between align-items-center">
-                            <span>Registration</span>
-                            <strong class="summary-regtype-txt">—</strong>
-                        </li>
-                        <li class="list-group-item d-flex justify-content-between align-items-center">
-                            <span>Price</span>
-                            <strong class="summary-price-txt">0</strong>
-                        </li>
-                        <li class="list-group-item d-flex justify-content-between align-items-center">
-                            <span>Accommodation</span>
-                            <strong class="summary-acctype-txt">—</strong>
-                        </li>
-                        <li class="list-group-item d-flex justify-content-between align-items-center bg-light">
-                            <span class="fw-semibold">Total</span>
-                            <strong class="summary-total-txt fw-semibold">0</strong>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </div> -->
-        
+        </div> 
     <div class="col-lg-4">
         <div id="summaryCard" class="card shadow-sm d-none" style="position:sticky; top:24px; border-radius:12px;">
             <div class="card-body">
@@ -948,62 +936,6 @@
 })();
 
 
-// const accompanyToggle = document.getElementById('accompanyToggle');
-// const accompanyContainer = document.getElementById('accompanyContainer');
-// const addAccompanyBtn = document.getElementById('addAccompanyBtn');
-// let accompanyCount = 1;
-
-// accompanyToggle.addEventListener('change', () => {
-//     accompanyContainer.classList.toggle('d-none', !accompanyToggle.checked);
-// });
-
-// addAccompanyBtn.addEventListener('click', () => {
-//     if (accompanyCount >= 3) return alert('Maximum 3 accompanying persons allowed.');
-
-//     accompanyCount++;
-//     const newPerson = document.createElement('div');
-//     newPerson.classList.add('card', 'p-3', 'mb-3');
-//     newPerson.style.borderRadius = '10px';
-//     newPerson.style.background = '#f8fbff';
-//     newPerson.innerHTML = `
-//         <h6 class="fw-semibold mb-3">Accompanying Person ${accompanyCount} Details</h6>
-//         <div class="row g-3">
-//             <div class="col-md-6"><input type="text" name="accompany_first_name_${accompanyCount}" class="form-control" placeholder="First Name"></div>
-//             <div class="col-md-6"><input type="text" name="accompany_last_name_${accompanyCount}" class="form-control" placeholder="Last Name"></div>
-//             <div class="col-md-6">
-//                 <select name="accompany_gender_${accompanyCount}" class="form-select">
-//                     <option value="">Select Gender</option>
-//                     <option>Male</option>
-//                     <option>Female</option>
-//                     <option>Other</option>
-//                 </select>
-//             </div>
-//             <div class="col-md-6"><input type="date" name="accompany_dob_${accompanyCount}" class="form-control" placeholder="Date of Birth"></div>
-//             <div class="col-md-6">
-//                 <select name="accompany_nationality_${accompanyCount}" class="form-select">
-//                     <option value="">Select Nationality</option>
-//                     <option>India</option>
-//                     <option>United Kingdom</option>
-//                     <option>United States</option>
-//                 </select>
-//             </div>
-//             <div class="col-md-6">
-//                 <select name="accompany_meal_${accompanyCount}" class="form-select">
-//                     <option value="">Meal Preference</option>
-//                     <option>Veg</option>
-//                     <option>Non-Veg</option>
-//                     <option>Vegan</option>
-//                 </select>
-//             </div>
-//             <div class="col-12">
-//                 <textarea name="accompany_dietary_${accompanyCount}" class="form-control" rows="2" placeholder="Dietary Requirements (Optional)"></textarea>
-//             </div>
-//         </div>
-//     `;
-//     addAccompanyBtn.before(newPerson);
-// });
-
-
 const accompanyToggle = document.getElementById('accompanyToggle');
 const accompanyContainer = document.getElementById('accompanyContainer');
 const addAccompanyBtn = document.getElementById('addAccompanyBtn');
@@ -1079,201 +1011,5 @@ function updateAccompanyLabels() {
         count++;
     });
 }
-
-
-
 </script>
-<!-- <script>
-    (function () {
-        const totalSteps = 5;
-        let current = 1;
-
-        const circles = Array.from(document.querySelectorAll('.step-circle'));
-        const lines = Array.from(document.querySelectorAll('.step-line'));
-        const labels = Array.from(document.querySelectorAll('.step-label'));
-
-        const registrationTypeRadios = document.querySelectorAll('input[name="registration_type"]');
-        const accommodationTypeRadios = document.querySelectorAll('input[name="accommodation_type"]');
-
-        function clamp(n, min, max){ return Math.max(min, Math.min(max, n)); }
-
-        function updateStepper(step) {
-            step = clamp(step, 1, totalSteps);
-
-            circles.forEach(c => {
-                const s = Number(c.getAttribute('data-step'));
-                c.classList.remove('active', 'completed');
-                if (s < step) c.classList.add('completed');
-                else if (s === step) c.classList.add('active');
-            });
-
-            lines.forEach(l => {
-                const idx = Number(l.getAttribute('data-line'));
-                if (idx < step) l.classList.add('active'); else l.classList.remove('active');
-            });
-
-            labels.forEach(lbl => {
-                lbl.classList.remove('active');
-                const forStep = Number(lbl.getAttribute('data-label-for'));
-                if (forStep === step) lbl.classList.add('active');
-            });
-
-            for (let i = 1; i <= totalSteps; i++) {
-                const pane = document.getElementById('step-' + i);
-                if (!pane) continue;
-                if (i === step) pane.classList.remove('d-none'); else pane.classList.add('d-none');
-            }
-
-            const summaryCard = document.getElementById('summaryCard');
-            if (step >= 3) summaryCard.classList.remove('d-none'); else summaryCard.classList.add('d-none');
-
-            updateSummary();
-        }
-
-        function formatMoney(v){
-            if (v === null || v === undefined || isNaN(v)) return '0';
-            return Number(v).toLocaleString(undefined, {minimumFractionDigits: 0, maximumFractionDigits: 2});
-        }
-
-        function updateSummary() {
-
-            const registrationPrice = parseFloat((document.querySelector('.summary-price-txt').innerText || "0").replace("€", ""));
-            const accommodationPrice = parseFloat((document.querySelector('.summary-accprice-txt').innerText || "0").replace("€", ""));
-
-            // Tours
-            let tourTotal = 0;
-            let tourDetailsHTML = "";
-
-            document.querySelectorAll('#optional-add-ons input[type="checkbox"]').forEach(chk => {
-                if (chk.checked) {
-                    const label = chk.labels[0].innerText;
-                    const price = chk.closest('.option-box').querySelector('.price-text').innerText.replace("€", "");
-                    tourTotal += parseFloat(price.trim());
-
-                    tourDetailsHTML += `
-                        <div class="d-flex justify-content-between">
-                            <span>${label}</span>
-                            <strong>€${price}</strong>
-                        </div>
-                    `;
-                }
-            });
-
-            document.querySelector('.summary-tours-list').innerHTML = tourDetailsHTML;
-            document.querySelector('.summary-tourtotal-txt').innerText = `€${tourTotal}`;
-
-            // Final Total
-            const finalTotal = registrationPrice + accommodationPrice + tourTotal;
-            document.querySelector('.summary-total-txt').innerText = `€${finalTotal}`;
-        }
-
-
-
-
-
-
-        function newformatMoney(amount) {
-            return '€' + amount.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,');
-        }
-
-        registrationTypeRadios.forEach(radio => {
-            radio.addEventListener('change', updateSummary);
-        });
-
-        accommodationTypeRadios.forEach(radio => {
-            radio.addEventListener('change', updateSummary);
-        });
-
-        updateStepper(current);
-
-        document.addEventListener('click', function(e){
-            if (e.target.matches('.next-btn') || e.target.closest('.next-btn')) {
-                const btn = e.target.closest('.next-btn');
-                const next = btn.getAttribute('data-next');
-                if (next) {
-                    current = Number(next);
-                } else {
-                    current = clamp(current + 1, 1, totalSteps);
-                }
-                updateStepper(current);
-            }
-
-            if (e.target.matches('.prev-btn') || e.target.closest('.prev-btn')) {
-                const btn = e.target.closest('.prev-btn');
-                const prev = btn.getAttribute('data-prev');
-                if (prev) current = Number(prev);
-                else current = clamp(current - 1, 1, totalSteps);
-                updateStepper(current);
-            }
-        });
-
-        circles.forEach(c => {
-            c.addEventListener('click', () => {
-                const s = Number(c.getAttribute('data-step'));
-                current = s;
-                updateStepper(current);
-            });
-        });
-
-        const watched = Array.from(document.querySelectorAll('.summary-event, .summary-first, .summary-last, .summary-gender, .summary-org, .summary-price, .summary-acctype, .summary-accprice, .summary-meal'));
-        watched.forEach(w => w.addEventListener('input', updateSummary));
-        watched.forEach(w => w.addEventListener('change', updateSummary));
-
-        updateSummary();
-
-        /* ======================================================
-           NEW LOGIC REQUESTED (ONLY ADDED – NOTHING MODIFIED)
-        ====================================================== */
-
-        // Hide both shared & single by default
-        document.getElementById('shared').style.display = 'none';
-        document.getElementById('single').style.display = 'none';
-
-        const accShared = document.getElementById('accommodationType1');
-        const accSingle = document.getElementById('accommodationType2');
-
-        function updateAccommodationVisibility() {
-            if (accShared.checked) {
-                document.getElementById('shared').style.display = 'block';
-                document.getElementById('single').style.display = 'none';
-            } else if (accSingle.checked) {
-                document.getElementById('shared').style.display = 'none';
-                document.getElementById('single').style.display = 'block';
-            } else {
-                document.getElementById('shared').style.display = 'none';
-                document.getElementById('single').style.display = 'none';
-            }
-        }
-
-        accShared.addEventListener('change', updateAccommodationVisibility);
-        accSingle.addEventListener('change', updateAccommodationVisibility);
-
-        // Add selected accommodation type & price into summary
-        const chooseAccRadios = document.querySelectorAll('input[name="choose_accommodation_type"]');
-
-        chooseAccRadios.forEach(radio => {
-            radio.addEventListener('change', function () {
-                const box = radio.closest('.option-box');
-                const accName = box.querySelector('label').innerText;
-                const accPrice = box.querySelector('.price-text').innerText;
-
-                document.querySelector('.summary-acctype-txt').innerText = accName;
-                document.querySelector('.summary-price-txt').innerText = accPrice;
-
-                const regPrice = document.querySelector('.summary-regtype-txt')
-                    ? document.querySelector('.summary-regtype-txt').innerText
-                    : '0';
-
-                const total = (parseFloat(accPrice.replace('€','')) || 0) +
-                              (parseFloat(document.querySelector('.summary-price-txt').innerText.replace('€','')) || 0);
-
-                document.querySelector('.summary-total-txt').innerText = '€' + total;
-                document.querySelector('.summary-inline-total').innerText = '€' + total;
-                document.querySelector('.summary-inline-acctype').innerText = accName;
-            });
-        });
-
-    })();
-</script> -->
-
 @endsection
