@@ -554,11 +554,13 @@
                                </div>
                               <!-- Accompanying Persons -->
 <div class="registration-type-wrapper mt-4">
-    <label class="form-label fw-semibold mb-2">Will you have accompanying persons? (Max 3)</label>
-    <div class="form-check form-switch">
-        <input class="form-check-input" type="checkbox" id="accompanyToggle">
-        <label class="form-check-label" for="accompanyToggle">Yes</label>
-    </div>
+    <div style="flex-direction: row;justify-content: space-between;">
+        <label class="form-label fw-semibold mb-2">Will you have accompanying persons? (Max 3)</label>
+        <div class="form-check form-switch">
+            <input class="form-check-input" type="checkbox" id="accompanyToggle">
+            <label class="form-check-label" for="accompanyToggle">Yes</label>
+        </div>
+   </div>
 
     <div id="accompanyContainer" class="mt-3 d-none">
         <!-- Accompanying Person 1 -->
