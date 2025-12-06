@@ -973,28 +973,6 @@ document.getElementById("addPersonBtn").addEventListener("click", function () {
     }
 });
 
-function updateAccompanyingSummary() {
-    const container = document.getElementById("accompanySummary");
-    container.innerHTML = ""; 
-
-    if (accompanyingPersons.length > 0) {
-        container.innerHTML += `<h6><b>Accompanying Persons (${accompanyingPersons.length})</b></h6>`;
-    }
-
-    accompanyingPersons.forEach((p, index) => {
-        let dinnerTotal = p.dinner * p.nights;
-        let subtotal = p.registration + dinnerTotal + p.tours;
-
-        container.innerHTML += `
-            <div class="mb-2">
-                <b>Person ${index + 1}</b> Registration: €${p.registration}<br>
-                Dinner: €${p.dinner}/night × ${p.nights} = €${dinnerTotal}<br>
-                Tours: €${p.tours}<br>
-                <b>Subtotal:</b> €${subtotal}
-            </div>
-        `;
-    });
-}
 
 addAccompanyBtn.addEventListener('click', () => {
 
@@ -1100,6 +1078,28 @@ function updateAccompanyLabels() {
 
         index++;
     });
+    
+    const container = document.getElementById("accompanySummary");
+    container.innerHTML = ""; 
+
+    if (persons.length > 0) {
+        container.innerHTML += `<h6><b>Accompanying Persons (${accompanyingPersons.length})</b></h6>`;
+    }
+
+    persons.forEach((p, index) => {
+        let dinnerTotal = p.dinner * p.nights;
+        let subtotal = p.registration + dinnerTotal + p.tours;
+
+        container.innerHTML += `
+            <div class="mb-2">
+                <b>Person ${index + 1}</b> Registration: €${p.registration}<br>
+                Dinner: €${p.dinner}/night × ${p.nights} = €${dinnerTotal}<br>
+                Tours: €${p.tours}<br>
+                <b>Subtotal:</b> €${subtotal}
+            </div>
+        `;
+    });
+
 }
 </script>
 @endsection
