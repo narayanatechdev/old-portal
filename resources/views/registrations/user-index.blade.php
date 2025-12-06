@@ -845,7 +845,7 @@
         document.querySelector('.summary-acctype-txt').innerText = accName;
         document.querySelector('.summary-accprice-txt').innerText = `€${accPrice}`;
 
-        updateAccompanyingSummary();
+     
         // --- Tours ---
         let tourTotal = 0;
         let tourDetailsHTML = "";
