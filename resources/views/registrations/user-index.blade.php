@@ -759,6 +759,8 @@
                         <strong class="summary-tourtotal-txt fw-semibold">€0</strong>
                     </li>
 
+                    <div id="accompanySummary"></div>
+
                     <li class="list-group-item d-flex justify-content-between align-items-center bg-light">
                         <span class="fw-semibold">Total</span>
                         <strong class="summary-total-txt fw-semibold">€0</strong>
