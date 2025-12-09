@@ -1024,12 +1024,19 @@ document.getElementById("accompanyToggle").addEventListener("change", function (
                 addAccompanyingPersonSummary(document.querySelectorAll('.accompany-card'));
             });
         });
+        familyDiv.style.display = accFamily.checked ? 'block' : 'none';
+        // Auto-select first visible family accommodation
+        const familyOptions = familyDiv.querySelectorAll('input[name="choose_accommodation_type"]');
+        familyOptions.forEach((opt, idx) => opt.checked = idx === 0);
+        updateSummary();
     } else {
         section.style.display = "none";
         accompanyingPersons = []; // Reset persons
-        //updateSummary();
+       
+        familyDiv.style.display = 'none';
         addAccompanyingPersonSummary(document.querySelectorAll('.accompany-card'));
         addAccompanyingPersonSummary([]);
+         updateSummary();
     }
 
 });
