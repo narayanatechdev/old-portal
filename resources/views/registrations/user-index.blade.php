@@ -712,77 +712,93 @@
             </div>
         </div>
         
+  
     <div class="col-lg-4">
-        <div id="summaryCard" class="card shadow-sm d-none" style="position:sticky; top:24px; border-radius:12px;">
-            <div class="card-body">
+    <div id="summaryCard" class="card shadow-sm d-none" style="position:sticky; top:24px; border-radius:12px;">
+        <div class="card-body">
 
-                <h5 class="fw-semibold mb-3">Registration Summary</h5>
+            <h5 class="fw-semibold mb-3">Registration Summary</h5>
 
-                <ul class="list-group list-group-flush small">
-                    <li class="list-group-item d-flex justify-content-between align-items-center">
-                        <span>Event</span>
-                        <strong class="summary-event-txt">—</strong>
-                    </li>
+            <ul class="list-group list-group-flush small">
 
-                    <li class="list-group-item d-flex justify-content-between align-items-center">
-                        <span>Name</span>
-                        <strong class="summary-name-txt">—</strong>
-                    </li>
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <span>Event</span>
+                    <strong class="summary-event-txt">—</strong>
+                </li>
 
-                    <li class="list-group-item d-flex justify-content-between align-items-center">
-                        <span>Gender</span>
-                        <strong class="summary-gender-txt">—</strong>
-                    </li>
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <span>Name</span>
+                    <strong class="summary-name-txt">—</strong>
+                </li>
 
-                    <li class="list-group-item d-flex justify-content-between align-items-center">
-                        <span>Organization</span>
-                        <strong class="summary-org-txt">—</strong>
-                    </li>
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <span>Gender</span>
+                    <strong class="summary-gender-txt">—</strong>
+                </li>
 
-                    <li class="list-group-item d-flex justify-content-between align-items-center">
-                        <span>Registration Type</span>
-                        <strong class="summary-regtype-txt">—</strong>
-                    </li>
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <span>Organization</span>
+                    <strong class="summary-org-txt">—</strong>
+                </li>
 
-                    <li class="list-group-item d-flex justify-content-between align-items-center">
-                        <span>Registration Price</span>
-                        <strong class="summary-price-txt">€0</strong>
-                    </li>
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <span>Registration Type</span>
+                    <strong class="summary-regtype-txt">—</strong>
+                </li>
 
-                    <li class="list-group-item d-flex justify-content-between align-items-center">
-                        <span>Accommodation</span>
-                        <strong class="summary-acctype-txt">—</strong>
-                    </li>
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <span>Registration Price</span>
+                    <strong class="summary-price-txt">€0</strong>
+                </li>
 
-                    <li class="list-group-item d-flex justify-content-between align-items-center">
-                        <span>Accommodation Price</span>
-                        <strong class="summary-accprice-txt">€0</strong>
-                    </li>
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <span>Accommodation</span>
+                    <strong class="summary-acctype-txt">—</strong>
+                </li>
 
-                    <!-- Tours Section -->
-                    <li class="list-group-item">
-                        <span class="d-block mb-1">Tours</span>
-                        <div class="summary-tours-list small"></div> <!-- dynamically added items -->
-                    </li>
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <span>Accommodation Price</span>
+                    <strong class="summary-accprice-txt">€0</strong>
+                </li>
 
-                    <div id="accompanySummary"></div>
+                <!-- Tours Section -->
+                <li class="list-group-item">
+                    <span class="d-block mb-1">Tours</span>
+                    <div class="summary-tours-list small"></div> <!-- dynamically added items -->
+                </li>
 
-                    <li class="list-group-item d-flex justify-content-between align-items-center bg-light">
-                        <span class="fw-semibold">Tours Total</span>
-                        <strong class="summary-tourtotal-txt fw-semibold">€0</strong>
-                    </li>
+                <!-- Accompanying Persons Summary -->
+                <div id="accompanySummary"></div>
 
-                  
+                <li class="list-group-item d-flex justify-content-between align-items-center bg-light">
+                    <span class="fw-semibold">Tours Total</span>
+                    <strong class="summary-tourtotal-txt fw-semibold">€0</strong>
+                </li>
 
-                    <li class="list-group-item d-flex justify-content-between align-items-center bg-light">
-                        <span class="fw-semibold">Total</span>
-                        <strong class="summary-total-txt fw-semibold">€0</strong>
-                    </li>
-                </ul>
+                <!-- Sub Total -->
+                <li class="list-group-item d-flex justify-content-between align-items-center bg-light">
+                    <span class="fw-semibold">Sub Total</span>
+                    <strong class="summary-subtotal-txt fw-semibold">€0</strong>
+                </li>
 
-            </div>
+                <!-- Administrative Fee -->
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <span>Administrative & Processing Fee (8%)</span>
+                    <strong class="summary-fee-txt">€0</strong>
+                </li>
+
+                <!-- Grand Total -->
+                <li class="list-group-item d-flex justify-content-between align-items-center bg-light">
+                    <span class="fw-semibold">Grand Total</span>
+                    <strong class="summary-grandtotal-txt fw-semibold">€0</strong>
+                </li>
+
+            </ul>
+
         </div>
     </div>
+</div>
+
 
 </div>
 <script>
