@@ -961,12 +961,15 @@
     // --- Accommodation visibility & auto-select ---
     const sharedDiv = document.getElementById('shared');
     const singleDiv = document.getElementById('single');
+    const familyDiv = document.getElementById('single');
     const accShared = document.getElementById('accommodationType1');
     const accSingle = document.getElementById('accommodationType2');
+    const accFamily = document.getElementById('accommodationType3'); 
 
     function updateAccommodationVisibility() {
         sharedDiv.style.display = accShared.checked ? 'block' : 'none';
         singleDiv.style.display = accSingle.checked ? 'block' : 'none';
+        familyDiv.style.display = familyDiv.checked ? 'block' : 'none';
 
         // Auto-select first visible accommodation option
         const visibleOptions = document.querySelectorAll(
@@ -979,6 +982,7 @@
 
     accShared.addEventListener('change', updateAccommodationVisibility);
     accSingle.addEventListener('change', updateAccommodationVisibility);
+    accFamily.addEventListener('change', updateAccommodationVisibility);
 
     // --- Accommodation type selection ---
     document.querySelectorAll('input[name="choose_accommodation_type"]').forEach(r => {
@@ -988,6 +992,7 @@
     // Initial setup
     sharedDiv.style.display = 'none';
     singleDiv.style.display = 'none';
+    familyDiv.style.display = 'none';
     updateStepper(current);
 })();
 
