@@ -956,11 +956,12 @@ document.getElementById("accompanyToggle").addEventListener("change", function (
     const section = document.getElementById("accompanyContainer");
     if (this.checked) {
         section.style.display = "block";
-        
+         addAccompanyingPersonSummary(document.querySelectorAll('.accompany-card'));
     } else {
         section.style.display = "none";
         accompanyingPersons = []; // Reset persons
         updateSummary();
+        addAccompanyingPersonSummary(document.querySelectorAll('.accompany-card'));
     }
 
 });
