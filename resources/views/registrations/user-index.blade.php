@@ -1103,8 +1103,18 @@ function addAccompanyingPersonSummary(persons){
          const dinnerPrice = getPersonDinnerPrice(p);
         const nights = parseInt(2) || 0;
         let dinnerTotal = dinnerPrice * nights;
-        const tourPrice = p.tours ? parseFloat(p.tours) : 0;  // from checkbox
-        let subtotal = registration + dinnerTotal + tourPrice;
+
+         // Calculate Tour Total
+        let tourTotal = 0;
+        const tourChecks = card.querySelectorAll(".tour-check");
+        tourChecks.forEach(tourChk => {
+            if (tourChk.checked) {
+                tourTotal += Number(tourChk.dataset.price);
+            }
+        });
+
+        //const tourPrice = p.tours ? parseFloat(p.tours) : 0;  // from checkbox
+        let subtotal = registration + dinnerTotal + dataset;
 
         container.innerHTML += `
             <div class="mb-2">
