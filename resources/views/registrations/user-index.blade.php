@@ -1089,13 +1089,13 @@ function addAccompanyingPersonSummary(persons){
     persons.forEach((p, index) => {
          const dinnerPrice = getPersonDinnerPrice(p);
         const nights = parseInt(2) || 0;
-        let dinnerTotal = p.dinner * p.nights;
+        let dinnerTotal = dinnerPrice * nights;
         let subtotal = p.registration + dinnerTotal + p.tours;
 
         container.innerHTML += `
             <div class="mb-2">
-                <b>Person ${index + 1}</b> Registration: €${p.registration}<br>
-                Dinner: €${p.dinner}/night × ${p.nights} = €${dinnerTotal}<br>
+                <b>Person ${index + 1}</b> Registration: €${500}<br>
+                Dinner: €${dinnerPrice}/night × ${nights} = €${dinnerTotal}<br>
                 Tours: €${p.tours}<br>
                 <b>Subtotal:</b> €${subtotal}
             </div>
