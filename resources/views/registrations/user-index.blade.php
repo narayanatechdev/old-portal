@@ -221,6 +221,18 @@
     padding: 16px;
    }
 
+   #accompanySummary{
+    border-radius: 10px;
+    border: 1px solid #eee;
+    padding: 1rem;
+    margin: 0.5rem;
+   }
+
+   #accompanySummary h6 {
+    border-bottom: 1px solid #eee;
+    padding: 0 0 0.5rem 0;
+   }
+
 
     @media (max-width: 991px) {
         .step-item { min-width: 90px; width: 90px; }
@@ -1083,7 +1095,7 @@ function addAccompanyingPersonSummary(persons){
     container.innerHTML = ""; 
 
     if (persons.length > 0) {
-        container.innerHTML += `<h6><b>Accompanying Persons (${persons.length})</b></h6>`;
+        container.innerHTML += `<h6>Accompanying Persons (${persons.length})</h6>`;
     }
 
     persons.forEach((p, index) => {
@@ -1094,10 +1106,10 @@ function addAccompanyingPersonSummary(persons){
 
         container.innerHTML += `
             <div class="mb-2">
-                <b>Person ${index + 1}</b> Registration: €${500}<br>
+                Person ${index + 1} Registration: €${500}<br>
                 Dinner: €${dinnerPrice}/night × ${nights} = €${dinnerTotal}<br>
                 Tours: €${p.tours}<br>
-                <b>Subtotal:</b> €${subtotal}
+                Subtotal: €${subtotal}
             </div>
         `;
     });
