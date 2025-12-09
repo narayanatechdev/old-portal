@@ -774,7 +774,7 @@
                     </li>
 
                     <div id="accompanySummary"></div>
-                    
+
                     <div class="d-flex justify-content-between">
                         <span>Sub Total</span>
                         <strong class="summary-subtotal-txt">€0</strong>
@@ -839,78 +839,7 @@
         updateSummary();
     }
 
-    function updateSummary() {
-
-    // --- Registration ---
-    const selectedReg = document.querySelector('input[name="registration_type"]:checked');
-    let regName = '—';
-    let regPrice = 0;
-
-    if (selectedReg) {
-        const box = selectedReg.closest('.option-box');
-        regName = box.querySelector('label').innerText;
-        regPrice = parseFloat(box.querySelector('.price-text').innerText.replace('€','')) || 0;
-    }
-
-    document.querySelector('.summary-regtype-txt').innerText = regName;
-    document.querySelector('.summary-price-txt').innerText = `€${regPrice}`;
-
-    // --- Accommodation ---
-    const selectedAcc = document.querySelector('input[name="choose_accommodation_type"]:checked');
-    let accName = '—';
-    let accPrice = 0;
-
-    if (selectedAcc) {
-        const box = selectedAcc.closest('.option-box');
-        accName = box.querySelector('label').innerText;
-        accPrice = parseFloat(box.querySelector('.price-text').innerText.replace('€','')) || 0;
-    }
-
-    document.querySelector('.summary-acctype-txt').innerText = accName;
-    document.querySelector('.summary-accprice-txt').innerText = `€${accPrice}`;
-
-    // --- Tours ---
-    let tourTotal = 0;
-    let tourDetailsHTML = "";
-    document.querySelectorAll('#optional-add-ons input[type="checkbox"]').forEach(chk => {
-        if (chk.checked) {
-            const label = chk.labels[0].innerText;
-            const price = parseFloat(chk.closest('.option-box').querySelector('.price-text').innerText.replace('€','')) || 0;
-            tourTotal += price;
-
-            tourDetailsHTML += `
-                <div class="d-flex justify-content-between">
-                    <span>${label}</span>
-                    <strong>€${price}</strong>
-                </div>
-            `;
-        }
-    });
-
-    document.querySelector('.summary-tours-list').innerHTML = tourDetailsHTML;
-    document.querySelector('.summary-tourtotal-txt').innerText = `€${tourTotal}`;
-
-    // --- Accompanying Persons Total (read from HTML Subtotal lines) ---
-    let accompanyTotal = 0;
-    document.querySelectorAll('#accompanySummary div').forEach(div => {
-        const match = div.innerHTML.match(/Subtotal:\s*€(\d+)/);
-        if (match) {
-            accompanyTotal += parseFloat(match[1]);
-        }
-    });
-
-    // --- Sub Total ---
-    const subTotal = regPrice + accPrice + tourTotal + accompanyTotal;
-    document.querySelector('.summary-subtotal-txt').innerText = `€${subTotal}`;
-
-    // --- Admin Fee (8%) ---
-    const adminFee = (subTotal * 0.08).toFixed(2);
-    document.querySelector('.summary-adminfee-txt').innerText = `€${adminFee}`;
-
-    // --- Grand Total ---
-    const grandTotal = (subTotal + parseFloat(adminFee)).toFixed(2);
-    document.querySelector('.summary-total-txt').innerText = `€${grandTotal}`;
-}
+    
 
     function updateSummary1() {
         // --- Registration ---
@@ -1230,6 +1159,80 @@ function getPersonDinnerPrice(card) {
 function updateTourPrice(index, checkbox) {
     persons[index].tours = checkbox.checked ? Number(checkbox.value) : 0;
     addAccompanyingPersonSummary(persons);
+}
+
+
+function updateSummary() {
+
+    // --- Registration ---
+    const selectedReg = document.querySelector('input[name="registration_type"]:checked');
+    let regName = '—';
+    let regPrice = 0;
+
+    if (selectedReg) {
+        const box = selectedReg.closest('.option-box');
+        regName = box.querySelector('label').innerText;
+        regPrice = parseFloat(box.querySelector('.price-text').innerText.replace('€','')) || 0;
+    }
+
+    document.querySelector('.summary-regtype-txt').innerText = regName;
+    document.querySelector('.summary-price-txt').innerText = `€${regPrice}`;
+
+    // --- Accommodation ---
+    const selectedAcc = document.querySelector('input[name="choose_accommodation_type"]:checked');
+    let accName = '—';
+    let accPrice = 0;
+
+    if (selectedAcc) {
+        const box = selectedAcc.closest('.option-box');
+        accName = box.querySelector('label').innerText;
+        accPrice = parseFloat(box.querySelector('.price-text').innerText.replace('€','')) || 0;
+    }
+
+    document.querySelector('.summary-acctype-txt').innerText = accName;
+    document.querySelector('.summary-accprice-txt').innerText = `€${accPrice}`;
+
+    // --- Tours ---
+    let tourTotal = 0;
+    let tourDetailsHTML = "";
+    document.querySelectorAll('#optional-add-ons input[type="checkbox"]').forEach(chk => {
+        if (chk.checked) {
+            const label = chk.labels[0].innerText;
+            const price = parseFloat(chk.closest('.option-box').querySelector('.price-text').innerText.replace('€','')) || 0;
+            tourTotal += price;
+
+            tourDetailsHTML += `
+                <div class="d-flex justify-content-between">
+                    <span>${label}</span>
+                    <strong>€${price}</strong>
+                </div>
+            `;
+        }
+    });
+
+    document.querySelector('.summary-tours-list').innerHTML = tourDetailsHTML;
+    document.querySelector('.summary-tourtotal-txt').innerText = `€${tourTotal}`;
+
+    // --- Accompanying Persons Total (read from HTML Subtotal lines) ---
+    let accompanyTotal = 0;
+    document.querySelectorAll('#accompanySummary div').forEach(div => {
+        const match = div.innerHTML.match(/Subtotal:\s*€(\d+)/);
+        if (match) {
+            accompanyTotal += parseFloat(match[1]);
+        }
+    });
+
+    // --- Sub Total ---
+    const subTotal = regPrice + accPrice + tourTotal + accompanyTotal;
+    document.querySelector('.summary-subtotal-txt').innerText = `€${subTotal}`;
+
+    // --- Admin Fee (8%) ---
+    const adminFee = (subTotal * 0.08).toFixed(2);
+    document.querySelector('.summary-adminfee-txt').innerText = `€${adminFee}`;
+
+    // --- Grand Total ---
+    const grandTotal = (subTotal + parseFloat(adminFee)).toFixed(2);
+    document.querySelector('.summary-total-txt').innerText = `€${grandTotal}`;
 }
 </script>
 @endsection
