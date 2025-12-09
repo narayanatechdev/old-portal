@@ -1120,7 +1120,7 @@ function addAccompanyingPersonSummary(persons){
             <div class="mb-2">
                 Person ${index + 1} Registration: €${registration}<br>
                 Dinner: €${dinnerPrice}/night × ${nights} = €${dinnerTotal}<br>
-                Tours: €${tourPrice}<br>
+                Tours: €${tourTotal}<br>
                 Subtotal: €${subtotal}
             </div>
         `;
