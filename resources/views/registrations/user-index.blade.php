@@ -1091,6 +1091,7 @@ function updateAccompanyLabels() {
 
 function addAccompanyingPersonSummary(persons){
 
+    const registration =500;
     const container = document.getElementById("accompanySummary");
     container.innerHTML = ""; 
 
@@ -1102,13 +1103,14 @@ function addAccompanyingPersonSummary(persons){
          const dinnerPrice = getPersonDinnerPrice(p);
         const nights = parseInt(2) || 0;
         let dinnerTotal = dinnerPrice * nights;
-        let subtotal = p.registration + dinnerTotal + p.tours;
+        const tourPrice = p.tours ? parseFloat(p.tours) : 0;  // from checkbox
+        let subtotal = registration + dinnerTotal + tourPrice;
 
         container.innerHTML += `
             <div class="mb-2">
-                Person ${index + 1} Registration: €${500}<br>
+                Person ${index + 1} Registration: €${registration}<br>
                 Dinner: €${dinnerPrice}/night × ${nights} = €${dinnerTotal}<br>
-                Tours: €${p.tours}<br>
+                Tours: €${tourPrice}<br>
                 Subtotal: €${subtotal}
             </div>
         `;
@@ -1117,6 +1119,11 @@ function addAccompanyingPersonSummary(persons){
 function getPersonDinnerPrice(card) {
     const priceText = card.querySelector(".price-text").innerText; // "€75/night"
     return parseFloat(priceText.replace(/[^0-9.]/g, "")); // returns 75
+}
+
+function updateTourPrice(index, checkbox) {
+    persons[index].tours = checkbox.checked ? Number(checkbox.value) : 0;
+    addAccompanyingPersonSummary(persons);
 }
 </script>
 @endsection
