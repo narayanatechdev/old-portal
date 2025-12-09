@@ -1022,6 +1022,7 @@ document.getElementById("accompanyToggle").addEventListener("change", function (
     accompanyContainer.classList.toggle('d-none', !accompanyToggle.checked);
     const section = document.getElementById("accompanyContainer");
     const familyDiv = document.getElementById('family'); //
+    const accFamily = document.getElementById('accommodationType3');
     if (this.checked) {
         section.style.display = "block";
          addAccompanyingPersonSummary(document.querySelectorAll('.accompany-card'));
