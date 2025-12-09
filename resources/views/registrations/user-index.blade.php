@@ -1052,6 +1052,7 @@ addAccompanyBtn.addEventListener('click', () => {
     newPerson.querySelector('.removeAccompanyBtn').addEventListener('click', () => {
         newPerson.remove();
         updateAccompanyLabels();
+         addAccompanyingPersonSummary(document.querySelectorAll('.accompany-card'));
     });
     addAccompanyingPersonSummary(document.querySelectorAll('.accompany-card'));
 });
