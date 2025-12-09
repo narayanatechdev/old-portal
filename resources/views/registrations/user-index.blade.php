@@ -233,7 +233,6 @@
     padding: 0 0 0.5rem 0;
    }
 
-
     @media (max-width: 991px) {
         .step-item { min-width: 90px; width: 90px; }
         .stepper .step-wrapper { gap: 6px; }
@@ -536,9 +535,9 @@
                                     </div>
                                 </div>
                                 <div id="dinner" class="registration-type-wrapper">
-                                    <div class="option-box">
+                                    <div class="option-box pe-none">
                                         <div class="radio-wrap">
-                                            <input type="checkbox" name="choosedinner" id="choosedinner" checked>
+                                            <input type="checkbox" name="choosedinner" id="choosedinner" checked disabled>
                                             <label for="choosedinner">Dinner (Mandatory)</label>
                                         </div>
                                         <span class="price-text">€75/night</span>
@@ -616,9 +615,9 @@
                     <textarea name="accompany_dietary_1" class="form-control" rows="2" placeholder="Dietary Requirements (Optional)"></textarea>
                 </div>
                 <div id="dinner" class="registration-type-wrapper">
-                    <div class="option-box">
+                    <div class="option-box pe-none">
                         <div class="radio-wrap">
-                            <input type="checkbox" name="accompany_choosedinner1" id="accompany_choosedinner1" checked>
+                            <input type="checkbox" name="accompany_choosedinner1" id="accompany_choosedinner1" checked disabled>
                             <label for="accompany_choosedinner">Dinner (Mandatory)</label>
                         </div>
                         <span class="price-text">€75/night</span>
@@ -1129,7 +1128,7 @@ function addAccompanyingPersonSummary(persons){
         let subtotal = registration + dinnerTotal + tourTotal;
 
         container.innerHTML += `
-            <div class="mb-2">
+            <div class="mb-2 pb-2 border-bottom">
                 Person ${index + 1} Registration: €${registration}<br>
                 Dinner: €${dinnerPrice}/night × ${nights} = €${dinnerTotal}<br>
                 Tours: €${tourTotal}<br>
