@@ -1106,7 +1106,7 @@ function addAccompanyingPersonSummary(persons){
 
          // Calculate Tour Total
         let tourTotal = 0;
-        const tourChecks = card.querySelectorAll(".tour-check");
+        const tourChecks = p.querySelectorAll(".tour-check");
         tourChecks.forEach(tourChk => {
             if (tourChk.checked) {
                 tourTotal += Number(tourChk.dataset.price);
@@ -1126,6 +1126,7 @@ function addAccompanyingPersonSummary(persons){
         `;
     });
 }
+
 function getPersonDinnerPrice(card) {
     const priceText = card.querySelector(".price-text").innerText; // "€75/night"
     return parseFloat(priceText.replace(/[^0-9.]/g, "")); // returns 75
