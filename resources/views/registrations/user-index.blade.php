@@ -754,12 +754,14 @@
                         <div class="summary-tours-list small"></div> <!-- dynamically added items -->
                     </li>
 
+                    <div id="accompanySummary"></div>
+
                     <li class="list-group-item d-flex justify-content-between align-items-center bg-light">
                         <span class="fw-semibold">Tours Total</span>
                         <strong class="summary-tourtotal-txt fw-semibold">€0</strong>
                     </li>
 
-                    <div id="accompanySummary"></div>
+                  
 
                     <li class="list-group-item d-flex justify-content-between align-items-center bg-light">
                         <span class="fw-semibold">Total</span>
@@ -960,7 +962,7 @@ document.getElementById("accompanyToggle").addEventListener("change", function (
     } else {
         section.style.display = "none";
         accompanyingPersons = []; // Reset persons
-        updateSummary();
+        //updateSummary();
         addAccompanyingPersonSummary(document.querySelectorAll('.accompany-card'));
     }
 
