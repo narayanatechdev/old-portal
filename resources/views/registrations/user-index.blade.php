@@ -1109,7 +1109,7 @@ function addAccompanyingPersonSummary(persons){
         const tourChecks = p.querySelectorAll(".tour-check");
         tourChecks.forEach(tourChk => {
             if (tourChk.checked) {
-                tourTotal += Number(tourChk.dataset.price);
+                tourTotal += Number(tourChk.getAttribute("data-price")) || 0;
             }
         });
 
