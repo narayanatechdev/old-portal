@@ -458,6 +458,13 @@
 
                                     <div class="option-box">
                                         <div class="radio-wrap">
+                                            <input type="radio" name="accommodation_type" id="accommodationType3" data-category="Family Accommodation" class="accommodation-category">
+                                            <label for="accommodationType1">Family Accommodation</label>
+                                        </div>
+                                    </div>
+
+                                    <div class="option-box">
+                                        <div class="radio-wrap">
                                             <input type="radio" name="accommodation_type" id="accommodationType1" data-category="Shared Room (With same gender)" class="accommodation-category">
                                             <label for="accommodationType1">Shared Room (With same gender)</label>
                                         </div>
@@ -534,6 +541,31 @@
                                         <span class="price-text">€550/night</span>
                                     </div>
                                 </div>
+
+                                 <div id="family" class="registration-type-wrapper">
+                                    <div class="option-box">
+                                        <div class="radio-wrap">
+                                            <input type="radio" name="choose_accommodation_type" id="chooseaccommodationType9">
+                                            <label for="chooseaccommodationType9">Economy Room</label>
+                                        </div>
+                                        <span class="price-text">€400/night</span>
+                                    </div>
+                                    <div class="option-box">
+                                        <div class="radio-wrap">
+                                            <input type="radio" name="choose_accommodation_type" id="chooseaccommodationType10">
+                                            <label for="chooseaccommodationType10">Inside Room</label>
+                                        </div>
+                                        <span class="price-text">€450/night</span>
+                                    </div>
+                                    <div class="option-box">
+                                        <div class="radio-wrap">
+                                            <input type="radio" name="choose_accommodation_type" id="chooseaccommodationType11">
+                                            <label for="chooseaccommodationType11">Seaside Room</label>
+                                        </div>
+                                        <span class="price-text">€550/night</span>
+                                    </div>
+                                </div>
+
                                 <div id="dinner" class="registration-type-wrapper">
                                     <div class="option-box pe-none">
                                         <div class="radio-wrap">
