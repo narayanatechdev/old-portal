@@ -1070,6 +1070,12 @@ addAccompanyBtn.addEventListener('click', () => {
          addAccompanyingPersonSummary(document.querySelectorAll('.accompany-card'));
     });
     addAccompanyingPersonSummary(document.querySelectorAll('.accompany-card'));
+
+    newPerson.querySelectorAll('.tour-check').forEach(chk => {
+        chk.addEventListener('change', () => {
+            addAccompanyingPersonSummary(document.querySelectorAll('.accompany-card'));
+        });
+   });
 });
 
 // Re-index when removed
