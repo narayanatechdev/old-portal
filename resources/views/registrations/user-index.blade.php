@@ -971,12 +971,17 @@
         singleDiv.style.display = accSingle.checked ? 'block' : 'none';
         familyDiv.style.display = familyDiv.checked ? 'block' : 'none';
 
-        // Auto-select first visible accommodation option
-        const visibleOptions = document.querySelectorAll(
-            (accShared.checked ? '#shared ' : '#single ') + 'input[name="choose_accommodation_type"]'
-        );
+      // Auto-select first visible accommodation option
+    let visibleOptions = [];
+    if (accShared.checked) {
+        visibleOptions = sharedDiv.querySelectorAll('input[name="choose_accommodation_type"]');
+    } else if (accSingle.checked) {
+        visibleOptions = singleDiv.querySelectorAll('input[name="choose_accommodation_type"]');
+    } else if (accFamily.checked) {
+        visibleOptions = familyDiv.querySelectorAll('input[name="choose_accommodation_type"]');
+    }
 
-        visibleOptions.forEach((opt, idx) => opt.checked = idx === 0);
+    visibleOptions.forEach((opt, idx) => opt.checked = idx === 0);
         updateSummary();
     }
 
