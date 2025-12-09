@@ -1087,7 +1087,7 @@ function addAccompanyingPersonSummary(persons){
     }
 
     persons.forEach((p, index) => {
-         const dinnerPrice = getPersonDinnerPrice(card);
+         const dinnerPrice = getPersonDinnerPrice(p);
         const nights = parseInt(2) || 0;
         let dinnerTotal = p.dinner * p.nights;
         let subtotal = p.registration + dinnerTotal + p.tours;
