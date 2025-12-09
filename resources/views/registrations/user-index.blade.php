@@ -1041,7 +1041,7 @@ addAccompanyBtn.addEventListener('click', () => {
 
         <div class="option-box d-flex justify-content-between align-items-center mb-3">
             <div class="radio-wrap">
-                <input type="checkbox" name="accompany_dinner_${newIndex}" class="accompany-dinner" checked>
+                <input type="checkbox" name="accompany_dinner_${newIndex}" class="accompany-dinner" checked disabled>
                 <label>Dinner (Mandatory)</label>
             </div>
             <span class="price-text">€75/night</span>
@@ -1049,7 +1049,7 @@ addAccompanyBtn.addEventListener('click', () => {
 
         <h6 class="fw-bold mb-2 text-dark">Optional Add-ons</h6>
 
-        <div class="option-box d-flex justify-content-between align-items-center mb-2">
+        <div class="option-box d-flex justify-content-between align-items-center mb-2 pe-none">
             <div class="radio-wrap">
                 <input type="checkbox" class="tour-check" name="accompany_tour1_${newIndex}" value="Helsinki" data-price="75">
                 <label>Sightseeing Tour - Helsinki</label>
