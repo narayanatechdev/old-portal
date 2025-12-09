@@ -1021,6 +1021,7 @@ const addAccompanyBtn = document.getElementById('addAccompanyBtn');
 document.getElementById("accompanyToggle").addEventListener("change", function () {
     accompanyContainer.classList.toggle('d-none', !accompanyToggle.checked);
     const section = document.getElementById("accompanyContainer");
+    const familyDiv = document.getElementById('family'); //
     if (this.checked) {
         section.style.display = "block";
          addAccompanyingPersonSummary(document.querySelectorAll('.accompany-card'));
