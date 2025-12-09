@@ -961,7 +961,7 @@
     // --- Accommodation visibility & auto-select ---
     const sharedDiv = document.getElementById('shared');
     const singleDiv = document.getElementById('single');
-    const familyDiv = document.getElementById('single');
+    const familyDiv = document.getElementById('family');
     const accShared = document.getElementById('accommodationType1');
     const accSingle = document.getElementById('accommodationType2');
     const accFamily = document.getElementById('accommodationType3'); 
