@@ -1114,7 +1114,7 @@ function addAccompanyingPersonSummary(persons){
         });
 
         //const tourPrice = p.tours ? parseFloat(p.tours) : 0;  // from checkbox
-        let subtotal = registration + dinnerTotal + dataset;
+        let subtotal = registration + dinnerTotal + tourTotal;
 
         container.innerHTML += `
             <div class="mb-2">
