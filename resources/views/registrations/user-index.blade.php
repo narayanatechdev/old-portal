@@ -969,7 +969,7 @@
     function updateAccommodationVisibility() {
         sharedDiv.style.display = accShared.checked ? 'block' : 'none';
         singleDiv.style.display = accSingle.checked ? 'block' : 'none';
-        familyDiv.style.display = familyDiv.checked ? 'block' : 'none';
+        familyDiv.style.display = accFamily.checked ? 'block' : 'none';
 
       // Auto-select first visible accommodation option
     let visibleOptions = [];
