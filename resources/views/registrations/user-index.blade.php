@@ -766,13 +766,15 @@
                         <div class="summary-tours-list small"></div> <!-- dynamically added items -->
                     </li>
 
-                    <div id="accompanySummary"></div>
+                    
 
                     <li class="list-group-item d-flex justify-content-between align-items-center bg-light">
                         <span class="fw-semibold">Tours Total</span>
                         <strong class="summary-tourtotal-txt fw-semibold">€0</strong>
                     </li>
 
+                    <div id="accompanySummary"></div>
+                    
                     <div class="d-flex justify-content-between">
                         <span>Sub Total</span>
                         <strong class="summary-subtotal-txt">€0</strong>
@@ -1217,6 +1219,7 @@ function addAccompanyingPersonSummary(persons){
             </div>
         `;
     });
+    updateSummary();
 }
 
 function getPersonDinnerPrice(card) {
