@@ -1087,6 +1087,8 @@ function addAccompanyingPersonSummary(persons){
     }
 
     persons.forEach((p, index) => {
+         const dinnerPrice = getPersonDinnerPrice(card);
+        const nights = parseInt(2) || 0;
         let dinnerTotal = p.dinner * p.nights;
         let subtotal = p.registration + dinnerTotal + p.tours;
 
@@ -1099,6 +1101,10 @@ function addAccompanyingPersonSummary(persons){
             </div>
         `;
     });
+}
+function getPersonDinnerPrice(card) {
+    const priceText = card.querySelector(".price-text").innerText; // "€75/night"
+    return parseFloat(priceText.replace(/[^0-9.]/g, "")); // returns 75
 }
 </script>
 @endsection
