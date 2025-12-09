@@ -459,7 +459,7 @@
                                     <div class="option-box">
                                         <div class="radio-wrap">
                                             <input type="radio" name="accommodation_type" id="accommodationType3" data-category="Family Accommodation" class="accommodation-category">
-                                            <label for="accommodationType1">Family Accommodation</label>
+                                            <label for="accommodationType3">Family Accommodation</label>
                                         </div>
                                     </div>
 
