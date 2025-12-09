@@ -1053,6 +1053,7 @@ addAccompanyBtn.addEventListener('click', () => {
         newPerson.remove();
         updateAccompanyLabels();
     });
+    addAccompanyingPersonSummary(document.querySelectorAll('.accompany-card'));
 });
 
 // Re-index when removed
@@ -1070,7 +1071,10 @@ function updateAccompanyLabels() {
 
         index++;
     });
-    
+}
+
+function addAccompanyingPersonSummary(persons){
+
     const container = document.getElementById("accompanySummary");
     container.innerHTML = ""; 
 
@@ -1091,7 +1095,6 @@ function updateAccompanyLabels() {
             </div>
         `;
     });
-
 }
 </script>
 @endsection
