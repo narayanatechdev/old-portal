@@ -690,26 +690,43 @@
                         <!-- STEP 4 -->
                         <div class="step-pane d-none" id="step-4">
                             <h3 class="mb-3" style="color:#143f60;">Pre & Post Conference Bookings</h3>
-
                             <div class="row g-3">
-                                <div class="col-md-6">
-                                    <label class="form-label small fw-semibold">Accommodation Type</label>
-                                    <select class="form-select summary-acctype" name="accommodation_type">
-                                        <option value="">Select type</option>
-                                        <option value="none">None</option>
-                                        <option value="single">Single Room</option>
-                                        <option value="double">Double Room</option>
-                                    </select>
-                                </div>
-
-                                <div class="col-md-6">
-                                    <label class="form-label small fw-semibold">Accommodation Price</label>
-                                    <input class="form-control summary-accprice" name="accommodation_price" type="number" placeholder="0">
-                                </div>
-
+                                <!-- Hotel Options -->
                                 <div class="col-12">
-                                    <label class="form-label small fw-semibold">Extra notes</label>
-                                    <textarea class="form-control summary-acccmt" name="accommodation_notes" rows="2" placeholder="Any notes regarding accommodation"></textarea>
+                                    <label class="form-label fw-semibold">Hotel Options</label>
+
+                                    <div class="form-check">
+                                        <input class="form-check-input prepost-opt" type="checkbox" id="nightBefore" data-label="Hotel Before" data-price="150">
+                                        <label class="form-check-label" for="nightBefore">
+                                            Night Before the Event (€150)
+                                        </label>
+                                    </div>
+
+                                    <div class="form-check">
+                                        <input class="form-check-input prepost-opt" type="checkbox" id="nightAfter" data-label="Hotel After" data-price="150">
+                                        <label class="form-check-label" for="nightAfter">
+                                            Night After the Event (€150)
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Airport Transfers -->
+                                <div class="col-12 mt-3">
+                                    <label class="form-label fw-semibold">Airport Transfers</label>
+
+                                    <div class="form-check">
+                                        <input class="form-check-input prepost-opt" type="checkbox" id="airportToHotel" data-label="Airport to Hotel" data-price="40">
+                                        <label class="form-check-label" for="airportToHotel">
+                                            From Airport to Hotel (€40)
+                                        </label>
+                                    </div>
+
+                                    <div class="form-check">
+                                        <input class="form-check-input prepost-opt" type="checkbox" id="hotelToAirport" data-label="Hotel to Airport" data-price="40">
+                                        <label class="form-check-label" for="hotelToAirport">
+                                            From Hotel to Airport (€40)
+                                        </label>
+                                    </div>
                                 </div>
                             </div>
 
@@ -717,6 +734,7 @@
                                 <button type="button" class="btn btn-prev prev-btn" data-prev="3">Back</button>
                                 <button type="button" class="btn btn-next next-btn" data-next="5">Next</button>
                             </div>
+
                         </div>
 
                         <!-- STEP 5 -->
@@ -806,6 +824,11 @@
                     </li>
 
                     <div id="accompanySummary"></div>
+                    
+                    <div class="summary-section">
+                    <strong>Accommodation</strong><br>
+                    <div class="summary-accommodation">None</div>
+                    </div>
 
                     <div class="d-flex justify-content-between">
                         <span>Sub Total</span>
