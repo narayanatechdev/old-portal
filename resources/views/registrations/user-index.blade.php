@@ -233,6 +233,18 @@
     padding: 0 0 0.5rem 0;
    }
 
+   #summary-section{
+    border-radius: 10px;
+    border: 1px solid #eee;
+    padding: 1rem;
+    margin: 0.5rem;
+   }
+
+   #summary-section h6 {
+    border-bottom: 1px solid #eee;
+    padding: 0 0 0.5rem 0;
+   }
+
     @media (max-width: 991px) {
         .step-item { min-width: 90px; width: 90px; }
         .stepper .step-wrapper { gap: 6px; }
@@ -849,7 +861,7 @@
 
                     <div class="summary-section">
                     <strong>Accommodation</strong><br>
-                    <div class="summary-accommodation">None</div>
+                    <div class="summary-accommodation"></div>
                     </div>
 
                     <div class="d-flex justify-content-between">
