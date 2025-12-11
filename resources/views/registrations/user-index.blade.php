@@ -456,7 +456,7 @@
 
                                     <label class="form-label fw-semibold mb-2">Select Accommodation Category</label>
 
-                                    <div class="option-box">
+                                    <div class="option-box none">
                                         <div class="radio-wrap">
                                             <input type="radio" name="accommodation_type" id="accommodationType3" data-category="Family Accommodation" class="accommodation-category">
                                             <label for="accommodationType3">Family Accommodation</label>
@@ -869,6 +869,7 @@
         if (step >= 3) summaryCard.classList.remove('d-none'); else summaryCard.classList.add('d-none');
 
         updateSummary();
+        updateAccommodationCategory();
     }
 
     
