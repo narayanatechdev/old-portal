@@ -1034,8 +1034,8 @@ function updateAccommodationCategory() {
 
     } else {
 
-        // SHOW ALL
-        boxFamily.style.display = "block";
+        // SHOW ALLßßß
+        boxFamily.style.display = "none";
         boxShared.style.display = "block";
         boxSingle.style.display = "block";
 
