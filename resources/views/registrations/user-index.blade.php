@@ -887,31 +887,99 @@
 <script>
     (function () {
 
-    const prepostOptions = document.querySelectorAll(".prepost-opt");
-const summaryBox = document.querySelector(".registration-summary"); // main container
-const summaryAccommodation = document.querySelector(".summary-accommodation"); // inside summary
+//     const prepostOptions = document.querySelectorAll(".prepost-opt");
+// const summaryBox = document.querySelector(".registration-summary"); // main container
+// const summaryAccommodation = document.querySelector(".summary-accommodation"); // inside summary
+
+// function updatePrePostSummary() {
+//     let html = "";
+//     let total = 0;
+
+//     prepostOptions.forEach(opt => {
+//         if (opt.checked) {
+//             let label = opt.dataset.label;
+//             let price = parseInt(opt.dataset.price);
+
+//             html += `${label} (€${price})<br>`;
+//             total += price;
+//         }
+//     });
+
+//     summaryAccommodation.innerHTML = html ? html : "None";
+//     updateSummary();
+// }
+
+// prepostOptions.forEach(opt => {
+//     opt.addEventListener("change", updatePrePostSummary);
+// });
+
 
 function updatePrePostSummary() {
+
+    const summaryBox = document.getElementById("prePostSummary");
+    if (!summaryBox) return;
+
+    // --- Dinner ---
+    const dinnerNights = parseInt(document.querySelector(".summary-dinnernights")?.value || 0);
+    const dinnerPrice = parseFloat(document.querySelector(".summary-dinnerprice")?.value || 0);
+    const dinnerTotal = dinnerNights * dinnerPrice;
+
+    // --- Accommodation (Hotel Before) ---
+    const beforeType = document.querySelector(".summary-acctype-before")?.value || "";
+    const beforePrice = parseFloat(document.querySelector(".summary-accprice-before")?.value || 0);
+
+    // --- Accommodation (Hotel After) ---
+    const afterType = document.querySelector(".summary-acctype-after")?.value || "";
+    const afterPrice = parseFloat(document.querySelector(".summary-accprice-after")?.value || 0);
+
+    // --- Airport Transfers ---
+    const airportToHotel = parseFloat(document.querySelector(".summary-airport-to-hotel")?.value || 0);
+    const hotelToAirport = parseFloat(document.querySelector(".summary-hotel-to-airport")?.value || 0);
+
+    // Build summary HTML
     let html = "";
-    let total = 0;
 
-    prepostOptions.forEach(opt => {
-        if (opt.checked) {
-            let label = opt.dataset.label;
-            let price = parseInt(opt.dataset.price);
+    // ---------------- Dinner ----------------
+    if (dinnerNights > 0 && dinnerPrice > 0) {
+        html += `
+            <div class="mb-2">
+                <strong>Dinner (Mandatory)</strong><br>
+                €${dinnerPrice}/night × ${dinnerNights} nights = <strong>€${dinnerTotal}</strong>
+            </div>
+        `;
+    }
 
-            html += `${label} (€${price})<br>`;
-            total += price;
-        }
-    });
+    // ---------------- Accommodation ----------------
+    html += `<div class="mt-3"><strong>Accommodation</strong></div>`;
 
-    summaryAccommodation.innerHTML = html ? html : "None";
+    if (beforeType && beforeType !== "none") {
+        html += `
+            <div class="ms-2">Hotel Before (€${beforePrice})</div>
+        `;
+    }
+
+    if (afterType && afterType !== "none") {
+        html += `
+            <div class="ms-2">Hotel After (€${afterPrice})</div>
+        `;
+    }
+
+    // ---------------- Airport Transfers ----------------
+    html += `<div class="mt-3"><strong>Airport Transfers</strong></div>`;
+
+    if (airportToHotel > 0) {
+        html += `<div class="ms-2">Airport to Hotel (€${airportToHotel})</div>`;
+    }
+
+    if (hotelToAirport > 0) {
+        html += `<div class="ms-2">Hotel to Airport (€${hotelToAirport})</div>`;
+    }
+
+    // Inject summary
+    summaryBox.innerHTML = html.trim();
     updateSummary();
 }
 
-prepostOptions.forEach(opt => {
-    opt.addEventListener("change", updatePrePostSummary);
-});
 
     const totalSteps = 5;
     let current = 1;
