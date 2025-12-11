@@ -887,9 +887,9 @@
 <script>
     (function () {
 
-//     const prepostOptions = document.querySelectorAll(".prepost-opt");
-// const summaryBox = document.querySelector(".registration-summary"); // main container
-// const summaryAccommodation = document.querySelector(".summary-accommodation"); // inside summary
+   const prepostOptions = document.querySelectorAll(".prepost-opt");
+  const summaryBox = document.querySelector(".registration-summary"); // main container
+ const summaryAccommodation = document.querySelector(".summary-accommodation"); // inside summary
 
 // function updatePrePostSummary() {
 //     let html = "";
@@ -909,9 +909,7 @@
 //     updateSummary();
 // }
 
-// prepostOptions.forEach(opt => {
-//     opt.addEventListener("change", updatePrePostSummary);
-// });
+
 
 
 function updatePrePostSummary() {
@@ -979,6 +977,10 @@ function updatePrePostSummary() {
     summaryBox.innerHTML = html.trim();
     updateSummary();
 }
+
+prepostOptions.forEach(opt => {
+    opt.addEventListener("change", updatePrePostSummary);
+});
 
 
     const totalSteps = 5;
