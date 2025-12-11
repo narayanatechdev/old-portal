@@ -860,8 +860,8 @@
                     <div id="accompanySummary"></div>
 
                     <div class="summary-section">
-                    <strong>Accommodation</strong><br>
-                    <div class="summary-accommodation"></div>
+                        <strong>Pre & Post Conference Bookings</strong><br>
+                        <div class="summary-accommodation"></div>
                     </div>
 
                     <div class="d-flex justify-content-between">
@@ -1434,8 +1434,152 @@ function updateTourPrice(index, checkbox) {
     addAccompanyingPersonSummary(persons);
 }
 
-
 function updateSummary() {
+
+    /* ----------------------------------------
+       1) MAIN REGISTRATION
+    -----------------------------------------*/
+    const selectedReg = document.querySelector('input[name="registration_type"]:checked');
+    let regName = '—';
+    let regPrice = 0;
+
+    if (selectedReg) {
+        const box = selectedReg.closest('.option-box');
+        regName = box.querySelector('label').innerText;
+        regPrice = parseFloat(box.querySelector('.price-text').innerText.replace('€','')) || 0;
+    }
+
+    document.querySelector('.summary-regtype-txt').innerText = regName;
+    document.querySelector('.summary-price-txt').innerText = `€${regPrice}`;
+
+
+    /* ----------------------------------------
+       2) ACCOMMODATION (Main Part of Step 3)
+    -----------------------------------------*/
+    const selectedAcc = document.querySelector('input[name="choose_accommodation_type"]:checked');
+    let accName = '—';
+    let accPrice = 0;
+
+    if (selectedAcc) {
+        const box = selectedAcc.closest('.option-box');
+        accName = box.querySelector('label').innerText;
+        accPrice = parseFloat(box.querySelector('.price-text').innerText.replace('€','')) || 0;
+    }
+
+    document.querySelector('.summary-acctype-txt').innerText = accName;
+    document.querySelector('.summary-accprice-txt').innerText = `€${accPrice}`;
+
+
+    /* ----------------------------------------
+       3) OPTIONAL TOURS
+    -----------------------------------------*/
+    let tourTotal = 0;
+    let tourDetailsHTML = "";
+
+    document.querySelectorAll('#optional-add-ons input[type="checkbox"]').forEach(chk => {
+        if (chk.checked) {
+            const price = parseFloat(chk.closest('.option-box').querySelector('.price-text').innerText.replace('€','')) || 0;
+            const label = chk.labels[0].innerText;
+
+            tourTotal += price;
+            tourDetailsHTML += `
+                <div class="d-flex justify-content-between">
+                    <span>${label}</span>
+                    <strong>€${price}</strong>
+                </div>
+            `;
+        }
+    });
+
+    document.querySelector('.summary-tours-list').innerHTML = tourDetailsHTML;
+    document.querySelector('.summary-tourtotal-txt').innerText = `€${tourTotal}`;
+
+
+
+    /* ----------------------------------------
+       4) ACCOMPANYING PERSONS
+       (Reading subtotal from HTML lines)
+    -----------------------------------------*/
+    let accompanyTotal = 0;
+
+    document.querySelectorAll('#accompanySummary div').forEach(div => {
+        const match = div.innerHTML.match(/Subtotal:\s*€(\d+)/);
+        if (match) accompanyTotal += parseFloat(match[1]);
+    });
+
+
+
+    /* ----------------------------------------
+       5) PRE+POST Conference — Dinner
+    -----------------------------------------*/
+    let dinnerTotal = 0;
+
+    const dinnerToggle = document.getElementById("dinnerToggle");
+    const dinnerNights = parseInt(document.getElementById("dinnerNights")?.value || 0);
+
+    if (dinnerToggle && dinnerToggle.checked) {
+        dinnerTotal = 75 * dinnerNights;
+    }
+
+
+
+    /* ----------------------------------------
+       6) PRE+POST — Hotel Before / After
+    -----------------------------------------*/
+    let prepostHotelTotal = 0;
+
+    const hotelBefore = document.getElementById("hotelBefore");
+    const hotelAfter  = document.getElementById("hotelAfter");
+
+    if (hotelBefore && hotelBefore.checked) {
+        prepostHotelTotal += parseFloat(hotelBefore.dataset.price || 0);
+    }
+    if (hotelAfter && hotelAfter.checked) {
+        prepostHotelTotal += parseFloat(hotelAfter.dataset.price || 0);
+    }
+
+
+
+    /* ----------------------------------------
+       7) PRE+POST — Airport Transfers
+    -----------------------------------------*/
+    let transferTotal = 0;
+
+    const airportToHotel = document.getElementById("airportToHotel");
+    const hotelToAirport = document.getElementById("hotelToAirport");
+
+    if (airportToHotel && airportToHotel.checked) {
+        transferTotal += parseFloat(airportToHotel.dataset.price || 0);
+    }
+    if (hotelToAirport && hotelToAirport.checked) {
+        transferTotal += parseFloat(hotelToAirport.dataset.price || 0);
+    }
+
+
+
+    /* ----------------------------------------
+       8) FINAL TOTALS
+    -----------------------------------------*/
+    const subTotal =
+        regPrice +
+        accPrice +
+        tourTotal +
+        accompanyTotal +
+        dinnerTotal +
+        prepostHotelTotal +
+        transferTotal;
+
+    document.querySelector('.summary-subtotal-txt').innerText = `€${subTotal}`;
+
+    const adminFee = (subTotal * 0.08).toFixed(2);
+    document.querySelector('.summary-adminfee-txt').innerText = `€${adminFee}`;
+
+    const grandTotal = (subTotal + parseFloat(adminFee)).toFixed(2);
+    document.querySelector('.summary-total-txt').innerText = `€${grandTotal}`;
+}
+
+
+function updateSummary2() {
 
     // --- Registration ---
     const selectedReg = document.querySelector('input[name="registration_type"]:checked');
