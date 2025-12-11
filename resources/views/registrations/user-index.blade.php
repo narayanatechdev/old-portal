@@ -891,28 +891,28 @@
   const summaryBox = document.querySelector(".registration-summary"); // main container
  const summaryAccommodation = document.querySelector(".summary-accommodation"); // inside summary
 
-// function updatePrePostSummary() {
-//     let html = "";
-//     let total = 0;
-
-//     prepostOptions.forEach(opt => {
-//         if (opt.checked) {
-//             let label = opt.dataset.label;
-//             let price = parseInt(opt.dataset.price);
-
-//             html += `${label} (€${price})<br>`;
-//             total += price;
-//         }
-//     });
-
-//     summaryAccommodation.innerHTML = html ? html : "None";
-//     updateSummary();
-// }
-
-
-
-
 function updatePrePostSummary() {
+    let html = "";
+    let total = 0;
+
+    prepostOptions.forEach(opt => {
+        if (opt.checked) {
+            let label = opt.dataset.label;
+            let price = parseInt(opt.dataset.price);
+
+            html += `${label} (€${price})<br>`;
+            total += price;
+        }
+    });
+
+    summaryAccommodation.innerHTML = html ? html : "";
+    updateSummary();
+}
+
+
+
+
+function updatePrePostSummary2() {
 
     const summaryBox = document.getElementById("prePostSummary");
     if (!summaryBox) return;
@@ -978,9 +978,9 @@ function updatePrePostSummary() {
     updateSummary();
 }
 
-prepostOptions.forEach(opt => {
-    opt.addEventListener("change", updatePrePostSummary);
-});
+// prepostOptions.forEach(opt => {
+//     opt.addEventListener("change", updatePrePostSummary);
+// });
 
 
     const totalSteps = 5;
