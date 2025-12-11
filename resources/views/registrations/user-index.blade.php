@@ -233,14 +233,14 @@
     padding: 0 0 0.5rem 0;
    }
 
-   #summary-section{
+   .summary-section{
     border-radius: 10px;
     border: 1px solid #eee;
     padding: 1rem;
     margin: 0.5rem;
    }
 
-   #summary-section h6 {
+   .summary-section h6 {
     border-bottom: 1px solid #eee;
     padding: 0 0 0.5rem 0;
    }
