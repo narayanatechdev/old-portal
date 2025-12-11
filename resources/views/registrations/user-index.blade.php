@@ -909,7 +909,9 @@ function updatePrePostSummary() {
     updateSummary();
 }
 
-
+prepostOptions.forEach(opt => {
+    opt.addEventListener("change", updatePrePostSummary);
+});
 
 
 function updatePrePostSummary2() {
@@ -978,9 +980,7 @@ function updatePrePostSummary2() {
     updateSummary();
 }
 
-// prepostOptions.forEach(opt => {
-//     opt.addEventListener("change", updatePrePostSummary);
-// });
+
 
 
     const totalSteps = 5;
