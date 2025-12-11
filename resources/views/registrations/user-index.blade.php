@@ -1060,7 +1060,7 @@ function updateAccommodationVisibility() {
 
     updateSummary();
 }
-})();
+
 // Listeners
 accShared.addEventListener('change', updateAccommodationVisibility);
 accSingle.addEventListener('change', updateAccommodationVisibility);
@@ -1080,7 +1080,7 @@ familyDiv.style.display = 'none';
 
 updateStepper(current);
 
-
+})();
 let accompanyCount = 1;
 const accompanyToggle = document.getElementById('accompanyToggle');
 const accompanyContainer = document.getElementById('accompanyContainer');
