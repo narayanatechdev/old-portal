@@ -1016,44 +1016,56 @@ const accompanyToggle = document.getElementById('accompanyToggle');
 
 function updateAccommodationVisibility() {
 
-    // --------------------------
-    // CASE 1: Accompanying Enabled
-    // --------------------------
+    // CASE 1 — Accompanying Persons ON → FAMILY ONLY
     if (accompanyToggle.checked) {
 
-        // Force selection = Family
+        // Select Family accommodation
         accFamily.checked = true;
+
+        // Hide shared and single
         accShared.checked = false;
         accSingle.checked = false;
 
-        sharedDiv.style.display = "none";
-        singleDiv.style.display = "none";
-        familyDiv.style.display = "block";
+        sharedDiv.style.display = 'none';
+        singleDiv.style.display = 'none';
 
-        // Auto-select first family option
-        let familyOptions = familyDiv.querySelectorAll('input[name="choose_accommodation_type"]');
-        familyOptions.forEach((opt, idx) => opt.checked = idx === 0);
+        // Show only family accommodation options
+        familyDiv.style.display = 'block';
+
+        // Auto-select first Family option
+        const familyOptions = familyDiv.querySelectorAll('input[name="choose_accommodation_type"]');
+        if (familyOptions.length > 0) {
+            familyOptions.forEach((opt, idx) => opt.checked = idx === 0);
+        }
 
         updateSummary();
         return;
     }
 
-    // --------------------------
-    // CASE 2: No Accompanying Persons
-    // --------------------------
+    // CASE 2 — Accompanying OFF → normal accommodation logic
+
+    // Hide Family section and uncheck Family radio
+    familyDiv.style.display = 'none';
+    accFamily.checked = false;
+
+    // Show Shared or Single depending on radio selection
     sharedDiv.style.display = accShared.checked ? 'block' : 'none';
     singleDiv.style.display = accSingle.checked ? 'block' : 'none';
-    familyDiv.style.display = accFamily.checked ? 'block' : 'none';
 
-    // Auto-select first visible accommodation option
+    // If nothing selected → default to Shared
+    if (!accShared.checked && !accSingle.checked) {
+        accShared.checked = true;
+        sharedDiv.style.display = 'block';
+        singleDiv.style.display = 'none';
+    }
+
+    // Auto-select option inside visible section
     let visibleOptions = [];
 
     if (accShared.checked) {
         visibleOptions = sharedDiv.querySelectorAll('input[name="choose_accommodation_type"]');
     } else if (accSingle.checked) {
         visibleOptions = singleDiv.querySelectorAll('input[name="choose_accommodation_type"]');
-    } else if (accFamily.checked) {
-        visibleOptions = familyDiv.querySelectorAll('input[name="choose_accommodation_type"]');
     }
 
     visibleOptions.forEach((opt, idx) => opt.checked = idx === 0);
