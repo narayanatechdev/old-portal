@@ -690,46 +690,68 @@
                         <!-- STEP 4 -->
                         <div class="step-pane d-none" id="step-4">
                             <h3 class="mb-3" style="color:#143f60;">Pre & Post Conference Bookings</h3>
-                            <div class="row g-3">
-                                <!-- Hotel Options -->
-                                <div class="col-12">
-                                    <label class="form-label fw-semibold">Hotel Options</label>
 
-                                    <div class="form-check">
-                                        <input class="form-check-input prepost-opt" type="checkbox" id="nightBefore" data-label="Hotel Before" data-price="150">
-                                        <label class="form-check-label" for="nightBefore">
-                                            Night Before the Event (€150)
-                                        </label>
-                                    </div>
+                            <!-- HOTEL OPTIONS -->
+                            <div class="mb-4">
 
-                                    <div class="form-check">
-                                        <input class="form-check-input prepost-opt" type="checkbox" id="nightAfter" data-label="Hotel After" data-price="150">
-                                        <label class="form-check-label" for="nightAfter">
-                                            Night After the Event (€150)
-                                        </label>
-                                    </div>
+                                <div class="d-flex align-items-center mb-2">
+                                    <i class="bi bi-building fs-4"></i>
+                                    <h5 class="ms-2 mb-0">Hotel Options</h5>
                                 </div>
 
-                                <!-- Airport Transfers -->
-                                <div class="col-12 mt-3">
-                                    <label class="form-label fw-semibold">Airport Transfers</label>
+                                <div class="form-check mb-1">
+                                    <input class="form-check-input prepost-opt" type="checkbox"
+                                        id="nightBefore" data-label="Hotel Before" data-price="150">
+                                    <label class="form-check-label" for="nightBefore">
+                                        Night Before the Event (€150)
+                                    </label>
+                                </div>
 
-                                    <div class="form-check">
-                                        <input class="form-check-input prepost-opt" type="checkbox" id="airportToHotel" data-label="Airport to Hotel" data-price="40">
-                                        <label class="form-check-label" for="airportToHotel">
-                                            From Airport to Hotel (€40)
-                                        </label>
-                                    </div>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input prepost-opt" type="checkbox"
+                                        id="nightAfter" data-label="Hotel After" data-price="150">
+                                    <label class="form-check-label" for="nightAfter">
+                                        Night After the Event (€150)
+                                    </label>
+                                </div>
 
-                                    <div class="form-check">
-                                        <input class="form-check-input prepost-opt" type="checkbox" id="hotelToAirport" data-label="Hotel to Airport" data-price="40">
-                                        <label class="form-check-label" for="hotelToAirport">
-                                            From Hotel to Airport (€40)
-                                        </label>
-                                    </div>
+                                <div class="alert alert-light py-2 small border">
+                                    <strong>Note:</strong> Hotel accommodation includes breakfast and
+                                    transportation to the Congress Venue.
                                 </div>
                             </div>
 
+                            <!-- AIRPORT TRANSFERS -->
+                            <div class="mb-4">
+
+                                <div class="d-flex align-items-center mb-2">
+                                    <i class="bi bi-airplane fs-4"></i>
+                                    <h5 class="ms-2 mb-0">Airport Transfers</h5>
+                                </div>
+
+                                <div class="form-check mb-1">
+                                    <input class="form-check-input prepost-opt" type="checkbox"
+                                        id="airportToHotel" data-label="Airport to Hotel" data-price="40">
+                                    <label class="form-check-label" for="airportToHotel">
+                                        From Airport to Hotel (€40)
+                                    </label>
+                                </div>
+
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input prepost-opt" type="checkbox"
+                                        id="hotelToAirport" data-label="Hotel to Airport" data-price="40">
+                                    <label class="form-check-label" for="hotelToAirport">
+                                        From Hotel to Airport (€40)
+                                    </label>
+                                </div>
+
+                                <div class="alert alert-light py-2 small border">
+                                    <strong>Note:</strong> Private transfers are available from Arlanda Airport (ARN).
+                                    Transfer time is approximately 45 minutes.
+                                </div>
+                            </div>
+
+                            <!-- NEXT/PREV BUTTONS -->
                             <div class="mt-4 d-flex justify-content-between">
                                 <button type="button" class="btn btn-prev prev-btn" data-prev="3">Back</button>
                                 <button type="button" class="btn btn-next next-btn" data-next="5">Next</button>
@@ -824,7 +846,7 @@
                     </li>
 
                     <div id="accompanySummary"></div>
-                    
+
                     <div class="summary-section">
                     <strong>Accommodation</strong><br>
                     <div class="summary-accommodation">None</div>
@@ -852,6 +874,33 @@
 </div>
 <script>
     (function () {
+
+    const prepostOptions = document.querySelectorAll(".prepost-opt");
+const summaryBox = document.querySelector(".registration-summary"); // main container
+const summaryAccommodation = document.querySelector(".summary-accommodation"); // inside summary
+
+function updatePrePostSummary() {
+    let html = "";
+    let total = 0;
+
+    prepostOptions.forEach(opt => {
+        if (opt.checked) {
+            let label = opt.dataset.label;
+            let price = parseInt(opt.dataset.price);
+
+            html += `${label} (€${price})<br>`;
+            total += price;
+        }
+    });
+
+    summaryAccommodation.innerHTML = html ? html : "None";
+    updateSummary();
+}
+
+prepostOptions.forEach(opt => {
+    opt.addEventListener("change", updatePrePostSummary);
+});
+
     const totalSteps = 5;
     let current = 1;
 
