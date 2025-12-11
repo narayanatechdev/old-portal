@@ -1008,7 +1008,7 @@
 const accCatFamily  = document.getElementById("accommodationType3");
 const accCatShared  = document.getElementById("accommodationType1");
 const accCatSingle  = document.getElementById("accommodationType2");
-
+const accompanyToggle = document.getElementById('accompanyToggle');
 // Helper → returns the parent .option-box
 function getOptionBox(input) {
     return input.closest(".option-box");
@@ -1056,7 +1056,7 @@ const accShared = document.getElementById('accommodationType1');
 const accSingle = document.getElementById('accommodationType2');
 const accFamily = document.getElementById('accommodationType3');
 
-const accompanyToggle = document.getElementById('accompanyToggle');
+
 
 function updateAccommodationVisibility() {
 
