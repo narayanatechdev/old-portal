@@ -1004,6 +1004,50 @@
 
 // --- Accommodation visibility & auto-select ---
 
+
+const accCatFamily  = document.getElementById("accommodationType3");
+const accCatShared  = document.getElementById("accommodationType1");
+const accCatSingle  = document.getElementById("accommodationType2");
+
+// Helper → returns the parent .option-box
+function getOptionBox(input) {
+    return input.closest(".option-box");
+}
+
+function updateAccommodationCategory() {
+
+    const boxFamily = getOptionBox(accCatFamily);
+    const boxShared = getOptionBox(accCatShared);
+    const boxSingle = getOptionBox(accCatSingle);
+
+    if (accompanyToggle.checked) {
+
+        // SHOW ONLY FAMILY
+        boxFamily.style.display = "block";
+        boxShared.style.display = "none";
+        boxSingle.style.display = "none";
+
+        // AUTO-SELECT FAMILY
+        accCatFamily.checked = true;
+        accCatShared.checked = false;
+        accCatSingle.checked = false;
+
+    } else {
+
+        // SHOW ALL
+        boxFamily.style.display = "block";
+        boxShared.style.display = "block";
+        boxSingle.style.display = "block";
+
+        // If none selected → default to Shared
+        if (!accCatFamily.checked && !accCatShared.checked && !accCatSingle.checked) {
+            accCatShared.checked = true;
+        }
+    }
+}
+
+
+
 const sharedDiv = document.getElementById('shared');
 const singleDiv = document.getElementById('single');
 const familyDiv = document.getElementById('family');
@@ -1079,6 +1123,7 @@ accSingle.addEventListener('change', updateAccommodationVisibility);
 accFamily.addEventListener('change', updateAccommodationVisibility);
 
 accompanyToggle.addEventListener("change", updateAccommodationVisibility);
+accompanyToggle.addEventListener("change", updateAccommodationCategory);
 
 // Accommodation type change
 document.querySelectorAll('input[name="choose_accommodation_type"]').forEach(r => {
