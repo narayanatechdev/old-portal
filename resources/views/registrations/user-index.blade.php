@@ -1782,10 +1782,29 @@ function updateReviewPage() {
     document.querySelector('.review-nationality').innerText = nationalityField?.value || '—';
     document.querySelector('.review-meal').innerText = mealField?.value || '—';
 
+    // STEP 2 – Organization & Invoice Details
+    const orgName      = document.querySelector('input[name="organization"]')?.value.trim() || '';
+    const orgDept      = document.querySelector('input[name="department"]')?.value.trim() || '';
+    const orgDesig     = document.querySelector('input[name="designation"]')?.value.trim() || '';
+    const orgVAT       = document.querySelector('input[name="vat"]')?.value.trim() || '';
+    const orgNotes     = document.querySelector('textarea[name="invoice_notes"]')?.value.trim() || '';
 
-    // STEP 2 – Organization
-    const org = document.querySelector('input[name="org_name"]').value;
-    document.querySelector('.review-org-details').innerText = org ? org : 'No organization details provided';
+    let orgHTML = "";
+
+    // Add fields ONLY if they have a value
+    if (orgName)  orgHTML += `<div><span class="review-label">Organization:</span> ${orgName}</div>`;
+    if (orgDept)  orgHTML += `<div><span class="review-label">Department:</span> ${orgDept}</div>`;
+    if (orgDesig) orgHTML += `<div><span class="review-label">Position:</span> ${orgDesig}</div>`;
+    if (orgVAT)   orgHTML += `<div><span class="review-label">VAT Number:</span> ${orgVAT}</div>`;
+    if (orgNotes) orgHTML += `<div><span class="review-label">Invoice Notes:</span> ${orgNotes}</div>`;
+
+    // If ALL empty → show default message
+    if (orgHTML === "") {
+        orgHTML = `<div>No organization details provided</div>`;
+    }
+
+    document.querySelector('.review-org-details').innerHTML = orgHTML;
+
 
     // STEP 3 – Registration
     document.querySelector('.review-reg').innerText = document.querySelector('.summary-price-txt').innerText;
