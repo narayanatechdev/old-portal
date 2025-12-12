@@ -925,7 +925,7 @@
                                 </div>
 
                                 <div class="d-flex justify-content-between mt-4">
-                                    <button class="btn btn-prev btn-secondary" data-prev="4">Back</button>
+                                    <button type="button" class="btn btn-prev prev-btn" data-prev="4">Back</button>
                                     <button type="submit" class="btn btn-primary">Proceed to Payment</button>
                                 </div>
 
