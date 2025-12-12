@@ -1719,8 +1719,7 @@ function updateSummary() {
 document.querySelectorAll('.btn-next').forEach(btn => {
     btn.addEventListener('click', function() {
 
-        updateSummary();            // your function
-        updatePrePostSummary();     // accommodation/hotel/transfer
+        updateSummary();            
         updateReviewPage();         // NEW
 
     });
@@ -1779,8 +1778,6 @@ function updateReviewPage() {
     document.querySelector('.review-grandtotal').innerText =
         document.querySelector('.summary-total-txt')?.innerText || '€0';
 }
-
-
 
 </script>
 @endsection
