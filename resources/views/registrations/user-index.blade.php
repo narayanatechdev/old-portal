@@ -1196,52 +1196,6 @@ prepostOptions.forEach(opt => {
     // --- Tours change ---
     document.querySelectorAll('#optional-add-ons input[type="checkbox"]').forEach(c => c.addEventListener('change', updateSummary));
 
-    // --- Accommodation visibility & auto-select ---
-    
-    // const sharedDiv = document.getElementById('shared');
-    // const singleDiv = document.getElementById('single');
-    // const familyDiv = document.getElementById('family');
-    // const accShared = document.getElementById('accommodationType1');
-    // const accSingle = document.getElementById('accommodationType2');
-    // const accFamily = document.getElementById('accommodationType3'); 
-
-    // function updateAccommodationVisibility() {
-    //     sharedDiv.style.display = accShared.checked ? 'block' : 'none';
-    //     singleDiv.style.display = accSingle.checked ? 'block' : 'none';
-    //     familyDiv.style.display = accFamily.checked ? 'block' : 'none';
-
-    //   // Auto-select first visible accommodation option
-    // let visibleOptions = [];
-    // if (accShared.checked) {
-    //     visibleOptions = sharedDiv.querySelectorAll('input[name="choose_accommodation_type"]');
-    // } else if (accSingle.checked) {
-    //     visibleOptions = singleDiv.querySelectorAll('input[name="choose_accommodation_type"]');
-    // } else if (accFamily.checked) {
-    //     visibleOptions = familyDiv.querySelectorAll('input[name="choose_accommodation_type"]');
-    // }
-
-    // visibleOptions.forEach((opt, idx) => opt.checked = idx === 0);
-    //     updateSummary();
-    // }
-
-    // accShared.addEventListener('change', updateAccommodationVisibility);
-    // accSingle.addEventListener('change', updateAccommodationVisibility);
-    // accFamily.addEventListener('change', updateAccommodationVisibility);
-
-    // --- Accommodation type selection ---
-    // document.querySelectorAll('input[name="choose_accommodation_type"]').forEach(r => {
-    //     r.addEventListener('change', updateSummary);
-    // });
-
-    // Initial setup
-    // sharedDiv.style.display = 'none';
-    // singleDiv.style.display = 'none';
-    // familyDiv.style.display = 'none';
-    // updateStepper(current);
-
-
-// --- Accommodation visibility & auto-select ---
-
 
 const accCatFamily  = document.getElementById("accommodationType3");
 const accCatShared  = document.getElementById("accommodationType1");
@@ -1381,17 +1335,7 @@ const accompanyToggle = document.getElementById('accompanyToggle');
 const accompanyContainer = document.getElementById('accompanyContainer');
 const addAccompanyBtn = document.getElementById('addAccompanyBtn');
 
-// accompanyToggle.addEventListener('change', () => {
-//     //accompanyContainer.classList.toggle('d-none', !accompanyToggle.checked);
-//     const section = document.getElementById("accompanySection");
-//     if (this.checked) {
-//         section.style.display = "block";
-//     } else {
-//         section.style.display = "none";
-//         accompanyingPersons = []; // Reset persons
-//         updateSummary();
-//     }
-// });
+
 
 document.getElementById("accompanyToggle").addEventListener("change", function () {
     accompanyContainer.classList.toggle('d-none', !accompanyToggle.checked);
