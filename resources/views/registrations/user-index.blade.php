@@ -773,21 +773,81 @@
 
                         <!-- STEP 5 -->
                         <div class="step-pane d-none" id="step-5">
-                            <h3 class="mb-3" style="color:#143f60;">Review & Confirmation</h3>
+                                <h3 class="mb-3" style="color:#143f60;">Review & Confirmation</h3>
+                                <p class="text-muted">Please review all information before proceeding to payment.</p>
 
-                            <p class="text-muted">Please review your details below and click Submit to finalize your registration.</p>
+                                <!-- QUICK SUMMARY CARD -->
+                                <div class="card p-3 mb-3" style="border-radius:10px; background:#f8fbff;">
+                                    <div><strong>Participant:</strong> <span class="summary-inline-name">—</span></div>
+                                    <div><strong>Registration:</strong> <span class="summary-inline-regtype">—</span></div>
+                                    <div><strong>Accommodation:</strong> <span class="summary-inline-acctype">—</span></div>
+                                    <div><strong>Total:</strong> <span class="summary-inline-total">—</span></div>
+                                </div>
 
-                            <div class="card p-3 mb-3" style="border-radius:10px; background:#f8fbff;">
-                                <div><strong>Participant:</strong> <span class="summary-inline-name">—</span></div>
-                                <div><strong>Registration:</strong> <span class="summary-inline-regtype">—</span></div>
-                                <div><strong>Accommodation:</strong> <span class="summary-inline-acctype">—</span></div>
-                                <div><strong>Total:</strong> <span class="summary-inline-total">—</span></div>
-                            </div>
+                                <hr>
 
-                            <div class="mt-4 d-flex justify-content-between">
-                                <button type="button" class="btn btn-prev prev-btn" data-prev="4">Back</button>
-                                <button type="submit" class="btn btn-next">Submit</button>
-                            </div>
+                                <!-- FULL REVIEW WITH EDIT BUTTONS -->
+                                <h5 class="mt-3">Participant Details 
+                                    <button class="btn btn-sm btn-link edit-step-btn" data-step="1">✏️ Edit</button>
+                                </h5>
+                                <div class="ps-3">
+                                    <div>Congress Name: <span class="review-congress">—</span></div>
+                                    <div>Name: <span class="review-name">—</span></div>
+                                    <div>Gender: <span class="review-gender">—</span></div>
+                                    <div>Date of Birth: <span class="review-dob">—</span></div>
+                                    <div>Nationality: <span class="review-nationality">—</span></div>
+                                    <div>Meal Option: <span class="review-meal">—</span></div>
+                                </div>
+
+                                <hr>
+
+                                <h5 class="mt-3">Registration Summary 
+                                    <button class="btn btn-sm btn-link edit-step-btn" data-step="2">✏️ Edit</button>
+                                </h5>
+
+                                <div class="ps-3">
+
+                                    <div class="d-flex justify-content-between">
+                                        <span>Dinner (Mandatory)</span>
+                                        <strong class="review-dinner">€0</strong>
+                                    </div>
+
+                                    <div class="d-flex justify-content-between">
+                                        <span>Hotel Accommodation</span>
+                                        <strong class="review-accommodation">€0</strong>
+                                    </div>
+
+                                    <div class="d-flex justify-content-between">
+                                        <span>Airport Transfers</span>
+                                        <strong class="review-airport-transfer">€0</strong>
+                                    </div>
+
+                                    <hr>
+
+                                    <div class="d-flex justify-content-between">
+                                        <span>Sub Total</span>
+                                        <strong class="review-subtotal">€0</strong>
+                                    </div>
+
+                                    <div class="d-flex justify-content-between">
+                                        <span>Administrative & Processing Fee (8%)</span>
+                                        <strong class="review-adminfee">€0</strong>
+                                    </div>
+
+                                    <div class="d-flex justify-content-between mt-1">
+                                        <h5>Total Amount</h5>
+                                        <h5 class="review-grandtotal">€0</h5>
+                                    </div>
+
+                                </div>
+
+                                <hr>
+
+                                <div class="mt-4 d-flex justify-content-between">
+                                    <button type="button" class="btn btn-prev prev-btn" data-prev="4">Back</button>
+                                    <button type="submit" class="btn btn-next">Proceed to Payment</button>
+                                </div>
+
                         </div>
 
                     </form>
@@ -886,6 +946,14 @@
 </div>
 <script>
     (function () {
+
+document.querySelectorAll('.edit-step-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+        const step = this.getAttribute('data-step');
+        showStep(step);      // your existing step navigation function
+    });
+});
+
 
    const prepostOptions = document.querySelectorAll(".prepost-opt");
   const summaryBox = document.querySelector(".registration-summary"); // main container
@@ -1648,78 +1716,71 @@ function updateSummary() {
     document.querySelector('.summary-total-txt').innerText = `€${grandTotal}`;
 }
 
+document.querySelectorAll('.btn-next').forEach(btn => {
+    btn.addEventListener('click', function() {
 
-function updateSummary2() {
+        updateSummary();            // your function
+        updatePrePostSummary();     // accommodation/hotel/transfer
+        updateReviewPage();         // NEW
 
-    // --- Registration ---
-    const selectedReg = document.querySelector('input[name="registration_type"]:checked');
-    let regName = '—';
-    let regPrice = 0;
-
-    if (selectedReg) {
-        const box = selectedReg.closest('.option-box');
-        regName = box.querySelector('label').innerText;
-        regPrice = parseFloat(box.querySelector('.price-text').innerText.replace('€','')) || 0;
-    }
-
-    document.querySelector('.summary-regtype-txt').innerText = regName;
-    document.querySelector('.summary-price-txt').innerText = `€${regPrice}`;
-
-    // --- Accommodation ---
-    const selectedAcc = document.querySelector('input[name="choose_accommodation_type"]:checked');
-    let accName = '—';
-    let accPrice = 0;
-
-    if (selectedAcc) {
-        const box = selectedAcc.closest('.option-box');
-        accName = box.querySelector('label').innerText;
-        accPrice = parseFloat(box.querySelector('.price-text').innerText.replace('€','')) || 0;
-    }
-
-    document.querySelector('.summary-acctype-txt').innerText = accName;
-    document.querySelector('.summary-accprice-txt').innerText = `€${accPrice}`;
-
-    // --- Tours ---
-    let tourTotal = 0;
-    let tourDetailsHTML = "";
-    document.querySelectorAll('#optional-add-ons input[type="checkbox"]').forEach(chk => {
-        if (chk.checked) {
-            const label = chk.labels[0].innerText;
-            const price = parseFloat(chk.closest('.option-box').querySelector('.price-text').innerText.replace('€','')) || 0;
-            tourTotal += price;
-
-            tourDetailsHTML += `
-                <div class="d-flex justify-content-between">
-                    <span>${label}</span>
-                    <strong>€${price}</strong>
-                </div>
-            `;
-        }
     });
+});
 
-    document.querySelector('.summary-tours-list').innerHTML = tourDetailsHTML;
-    document.querySelector('.summary-tourtotal-txt').innerText = `€${tourTotal}`;
+function updateReviewPage() {
 
-    // --- Accompanying Persons Total (read from HTML Subtotal lines) ---
-    let accompanyTotal = 0;
-    document.querySelectorAll('#accompanySummary div').forEach(div => {
-        const match = div.innerHTML.match(/Subtotal:\s*€(\d+)/);
-        if (match) {
-            accompanyTotal += parseFloat(match[1]);
-        }
-    });
+    // ---- Quick summary card ----
+    document.querySelector('.summary-inline-name').innerText =
+        document.querySelector('input[name="name"]')?.value || '—';
 
-    // --- Sub Total ---
-    const subTotal = regPrice + accPrice + tourTotal + accompanyTotal;
-    document.querySelector('.summary-subtotal-txt').innerText = `€${subTotal}`;
+    document.querySelector('.summary-inline-regtype').innerText =
+        document.querySelector('.summary-regtype-txt')?.innerText || '—';
 
-    // --- Admin Fee (8%) ---
-    const adminFee = (subTotal * 0.08).toFixed(2);
-    document.querySelector('.summary-adminfee-txt').innerText = `€${adminFee}`;
+    document.querySelector('.summary-inline-acctype').innerText =
+        document.querySelector('.summary-acctype-txt')?.innerText || '—';
 
-    // --- Grand Total ---
-    const grandTotal = (subTotal + parseFloat(adminFee)).toFixed(2);
-    document.querySelector('.summary-total-txt').innerText = `€${grandTotal}`;
+    document.querySelector('.summary-inline-total').innerText =
+        document.querySelector('.summary-total-txt')?.innerText || '€0';
+
+    // ---- Full participant info ----
+    document.querySelector('.review-congress').innerText =
+        document.querySelector('input[name="congress_name"]')?.value || '—';
+
+    document.querySelector('.review-name').innerText =
+        document.querySelector('input[name="name"]')?.value || '—';
+
+    document.querySelector('.review-gender').innerText =
+        document.querySelector('input[name="gender"]:checked')?.value || '—';
+
+    document.querySelector('.review-dob').innerText =
+        document.querySelector('input[name="dob"]')?.value || '—';
+
+    document.querySelector('.review-nationality').innerText =
+        document.querySelector('input[name="nationality"]')?.value || '—';
+
+    document.querySelector('.review-meal').innerText =
+        document.querySelector('input[name="meal_option"]:checked')?.value || '—';
+
+    // ---- Registration Summary ----
+    document.querySelector('.review-dinner').innerText =
+        document.querySelector('.summary-dinner-total')?.innerText || '€0';
+
+    document.querySelector('.review-accommodation').innerText =
+        document.querySelector('.summary-accprice-txt')?.innerText || '€0';
+
+    document.querySelector('.review-airport-transfer').innerText =
+        document.querySelector('.summary-transfer-total')?.innerText || '€0';
+
+    document.querySelector('.review-subtotal').innerText =
+        document.querySelector('.summary-subtotal-txt')?.innerText || '€0';
+
+    document.querySelector('.review-adminfee').innerText =
+        document.querySelector('.summary-adminfee-txt')?.innerText || '€0';
+
+    document.querySelector('.review-grandtotal').innerText =
+        document.querySelector('.summary-total-txt')?.innerText || '€0';
 }
+
+
+
 </script>
 @endsection
