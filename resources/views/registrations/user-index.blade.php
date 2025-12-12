@@ -1764,11 +1764,24 @@ document.querySelectorAll('.btn-next').forEach(btn => {
 function updateReviewPage() {
 
     // STEP 1 – Participant
-    document.querySelector('.review-name').innerText = document.querySelector('input[name="fullname"]').value || '—';
-    document.querySelector('.review-gender').innerText = document.querySelector('select[name="gender"]').value || '—';
-    document.querySelector('.review-dob').innerText = document.querySelector('input[name="dob"]').value || '—';
-    document.querySelector('.review-nationality').innerText = document.querySelector('select[name="nationality"]').value || '—';
-    document.querySelector('.review-meal').innerText = document.querySelector('select[name="meal"]').value || '—';
+    // STEP 1 – Participant (SAFE VERSION)
+    const firstnameField   = document.querySelector('input[name="first_name"]');
+    const lastnameField    = document.querySelector('input[name="last_name"]');
+    const genderField      = document.querySelector('select[name="gender"]');
+    const dobField         = document.querySelector('input[name="dob"]');
+    const nationalityField = document.querySelector('select[name="nationality"]');
+    const mealField        = document.querySelector('select[name="meal"]');
+
+    // FULL NAME
+    const fullName =
+        (firstnameField?.value || '') + ' ' + (lastnameField?.value || '');
+
+    document.querySelector('.review-name').innerText = fullName.trim() || '—';
+    document.querySelector('.review-gender').innerText = genderField?.value || '—';
+    document.querySelector('.review-dob').innerText = dobField?.value || '—';
+    document.querySelector('.review-nationality').innerText = nationalityField?.value || '—';
+    document.querySelector('.review-meal').innerText = mealField?.value || '—';
+
 
     // STEP 2 – Organization
     const org = document.querySelector('input[name="org_name"]').value;
