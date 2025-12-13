@@ -16,7 +16,7 @@
     <!-- Filters -->
     <div class="card mb-4 shadow-sm">
         <div class="card-body">
-            <form method="GET" action="{{ route('stripe.invoices.search') }}">
+            <form method="GET" action="{{ route('stripe.invoices') }}">
                 <div class="row g-3 align-items-end">
 
                     <div class="col-md-4">
@@ -24,7 +24,7 @@
                         <input type="text" name="registernumber"
                                value="{{ request('registernumber') }}"
                                class="form-control"
-                               placeholder="AMC-A2005">
+                               placeholder="">
                     </div>
 
                     <div class="col-md-4">
