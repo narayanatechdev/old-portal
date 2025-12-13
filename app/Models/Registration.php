@@ -42,7 +42,11 @@ class Registration extends Model
         'duedate',
         'reminder_count',
         'reminder_date',
-        'reminder_type'
+        'reminder_type',
+        'participant_details',
+        'organization_details',
+        'accompanying_details',
+        'prepost_details'
     ];
 
     
