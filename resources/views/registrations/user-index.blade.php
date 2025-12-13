@@ -667,87 +667,87 @@
                                 </div>
                                </div>
                               <!-- Accompanying Persons -->
-<div class="registration-type-wrapper mt-4">
-    <div style="flex-direction: row;justify-content: space-between;display:flex;">
-        <label class="form-label fw-semibold mb-2">Will you have accompanying persons? (Max 3)</label>
-        <div class="form-check form-switch">
-            <input class="form-check-input" type="checkbox" id="accompanyToggle">
-            <label class="form-check-label" for="accompanyToggle">Yes</label>
-        </div>
-   </div>
+                            <div class="registration-type-wrapper mt-4">
+                                <div style="flex-direction: row;justify-content: space-between;display:flex;">
+                                    <label class="form-label fw-semibold mb-2">Will you have accompanying persons? (Max 3)</label>
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" id="accompanyToggle">
+                                        <label class="form-check-label" for="accompanyToggle">Yes</label>
+                                    </div>
+                            </div>
 
-    <div id="accompanyContainer" class="mt-3 d-none">
-        <!-- Accompanying Person 1 -->
-        <div class="card p-3 mb-3 accompany-card" style="border-radius:10px; background:#f8fbff;">
-            <h6 class="fw-semibold mb-3">Accompanying Person 1 Details</h6>
-            <div class="row g-3">
-                <div class="col-md-6">
-                    <input type="text" name="accompany_first_name_1" class="form-control" placeholder="First Name">
-                </div>
-                <div class="col-md-6">
-                    <input type="text" name="accompany_last_name_1" class="form-control" placeholder="Last Name">
-                </div>
-                <div class="col-md-6">
-                    <select name="accompany_gender_1" class="form-select">
-                        <option value="">Select Gender</option>
-                        <option>Male</option>
-                        <option>Female</option>
-                        <option>Other</option>
-                    </select>
-                </div>
-                <div class="col-md-6">
-                    <input type="date" name="accompany_dob_1" class="form-control" placeholder="Date of Birth">
-                </div>
-                <div class="col-md-6">
-                    <select name="accompany_nationality_1" class="form-select">
-                        <option value="">Select Nationality</option>
-                        <option>India</option>
-                        <option>United Kingdom</option>
-                        <option>United States</option>
-                    </select>
-                </div>
-                <div class="col-md-6">
-                    <select name="accompany_meal_1" class="form-select">
-                        <option value="">Meal Preference</option>
-                        <option>Veg</option>
-                        <option>Non-Veg</option>
-                        <option>Vegan</option>
-                    </select>
-                </div>
-                <div class="col-12">
-                    <textarea name="accompany_dietary_1" class="form-control" rows="2" placeholder="Dietary Requirements (Optional)"></textarea>
-                </div>
-                <div id="dinner" class="registration-type-wrapper">
-                    <div class="option-box pe-none">
-                        <div class="radio-wrap">
-                            <input type="checkbox" name="accompany_choosedinner1" id="accompany_choosedinner1" checked disabled>
-                            <label for="accompany_choosedinner">Dinner (Mandatory)</label>
+                            <div id="accompanyContainer" class="mt-3 d-none">
+                                <!-- Accompanying Person 1 -->
+                                <div class="card p-3 mb-3 accompany-card" style="border-radius:10px; background:#f8fbff;">
+                                    <h6 class="fw-semibold mb-3">Accompanying Person 1 Details</h6>
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <input type="text" name="accompany_first_name_1" class="form-control" placeholder="First Name">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <input type="text" name="accompany_last_name_1" class="form-control" placeholder="Last Name">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <select name="accompany_gender_1" class="form-select">
+                                                <option value="">Select Gender</option>
+                                                <option>Male</option>
+                                                <option>Female</option>
+                                                <option>Other</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <input type="date" name="accompany_dob_1" class="form-control" placeholder="Date of Birth">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <select name="accompany_nationality_1" class="form-select">
+                                                <option value="">Select Nationality</option>
+                                                <option>India</option>
+                                                <option>United Kingdom</option>
+                                                <option>United States</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <select name="accompany_meal_1" class="form-select">
+                                                <option value="">Meal Preference</option>
+                                                <option>Veg</option>
+                                                <option>Non-Veg</option>
+                                                <option>Vegan</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-12">
+                                            <textarea name="accompany_dietary_1" class="form-control" rows="2" placeholder="Dietary Requirements (Optional)"></textarea>
+                                        </div>
+                                        <div id="dinner" class="registration-type-wrapper">
+                                            <div class="option-box pe-none">
+                                                <div class="radio-wrap">
+                                                    <input type="checkbox" name="accompany_choosedinner1" id="accompany_choosedinner1" checked disabled>
+                                                    <label for="accompany_choosedinner">Dinner (Mandatory)</label>
+                                                </div>
+                                                <span class="price-text">€75/night</span>
+                                            </div>
+                                        </div>
+                                        <h6 class="fw-bold mb-3 text-dark">Optional Add-ons</h6>
+                                        <div class="option-box d-flex justify-content-between align-items-center">
+                                            <div class="radio-wrap">
+                                                <input type="checkbox" class="tour-check" value="Sightseeing Tour - Helsinki" data-price="75" id="tour1">
+                                                <label for="tour1">Sightseeing Tour - Helsinki</label>
+                                            </div>
+                                            <span class="price-text">€75</span>
+                                        </div>
+
+                                        <div class="option-box d-flex justify-content-between align-items-center">
+                                            <div class="radio-wrap">
+                                                <input type="checkbox" class="tour-check" value="Sightseeing Tour - Stockholm" data-price="75" id="tour2">
+                                                <label for="tour2">Sightseeing Tour - Stockholm</label>
+                                            </div>
+                                            <span class="price-text">€75</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <button type="button" id="addAccompanyBtn" class="btn btn-outline-primary">+ Add Another Accompanying Person</button>
+                            </div>
                         </div>
-                        <span class="price-text">€75/night</span>
-                    </div>
-                </div>
-                <h6 class="fw-bold mb-3 text-dark">Optional Add-ons</h6>
-                <div class="option-box d-flex justify-content-between align-items-center">
-                    <div class="radio-wrap">
-                        <input type="checkbox" class="tour-check" value="Sightseeing Tour - Helsinki" data-price="75" id="tour1">
-                        <label for="tour1">Sightseeing Tour - Helsinki</label>
-                    </div>
-                    <span class="price-text">€75</span>
-                </div>
-
-                <div class="option-box d-flex justify-content-between align-items-center">
-                    <div class="radio-wrap">
-                        <input type="checkbox" class="tour-check" value="Sightseeing Tour - Stockholm" data-price="75" id="tour2">
-                        <label for="tour2">Sightseeing Tour - Stockholm</label>
-                    </div>
-                    <span class="price-text">€75</span>
-                </div>
-            </div>
-        </div>
-
-        <button type="button" id="addAccompanyBtn" class="btn btn-outline-primary">+ Add Another Accompanying Person</button>
-    </div>
-</div>
 
 
                             </div>
@@ -907,10 +907,13 @@
                             </div>
 
                         </div>
-
-
+                            <input type="hidden" name="reg_price" class="summary-price-input">
+                            <input type="hidden" name="accommodation_price" class="summary-acc-input">
+                            <input type="hidden" name="dinner_price" class="summary-dinner-input">
+                            <input type="hidden" name="tour_price" class="summary-tour-input">
+                            <input type="hidden" name="sub_total" class="summary-subtotal-input">
+                            <input type="hidden" name="total_price" class="summary-total-input">
                     </form>
-
                 </div>
             </div>
         </div>
