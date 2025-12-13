@@ -68,7 +68,7 @@ class StripeController extends Controller
             $query->where('event_id', $request->event_id);
         }
 
-        return view('nvoices.index', [
+        return view('invoices.index', [
             'registrations' => $query->paginate(10)->withQueryString(),
             'events'        => Event::orderBy('name')->get()
         ]);
