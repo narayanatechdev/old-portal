@@ -1038,12 +1038,12 @@
                     </li>
 
                     <li class="list-group-item d-flex justify-content-between align-items-center">
-                        <span>Accommodation Price</span>
-                        <strong class="summary-accprice-txt">€0 (2 Nights)</strong>
+                        <span>Accommodation Price (2 Nights)</span>
+                        <strong class="summary-accprice-txt">€0 </strong>
                     </li>
                      <li class="list-group-item d-flex justify-content-between align-items-center">
-                        <span>Dinner (Mandatory)</span>
-                        <strong class="summary-dinnertotal-txt">€150 (2 Nights)</strong>
+                        <span>Dinner (Mandatory) (2 Nights)</span>
+                        <strong class="summary-dinnertotal-txt">€150</strong>
                     </li>
                     <!-- Tours Section -->
                     <li class="list-group-item">
