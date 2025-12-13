@@ -1077,40 +1077,61 @@ prepostOptions.forEach(opt => {
     }
 
     // Stepper controls
-    document.addEventListener('click', function(e){
-        if (e.target.matches('.next-btn') || e.target.closest('.next-btn')) {
-            // const btn = e.target.closest('.next-btn');
-            // const next = btn.getAttribute('data-next');
-            // current = next ? Number(next) : clamp(current + 1, 1, totalSteps);
+    // document.addEventListener('click', function(e){
+    //     if (e.target.matches('.next-btn') || e.target.closest('.next-btn')) {
+    //         const btn = e.target.closest('.next-btn');
+    //         const next = btn.getAttribute('data-next');
+    //         current = next ? Number(next) : clamp(current + 1, 1, totalSteps);
+    //         updateStepper(current);
+    //     }
 
+    //     if (e.target.matches('.prev-btn') || e.target.closest('.prev-btn')) {
+    //         const btn = e.target.closest('.prev-btn');
+    //         const prev = btn.getAttribute('data-prev');
+    //         current = prev ? Number(prev) : clamp(current - 1, 1, totalSteps);
+    //         updateStepper(current);
+    //     }
+    // });
+    document.addEventListener('click', function (e) {
 
-            const btn = e.target.closest('.next-btn');
-            if (!btn) return;
+    /* ===============================
+       NEXT BUTTON (WITH VALIDATION)
+    =============================== */
+    if (e.target.closest('.next-btn')) {
 
-            const step = Number(btn.dataset.step);
-            const stepContainer = document.getElementById(`step-${step}`);
+        const btn = e.target.closest('.next-btn');
+        const currentStep = Number(btn.dataset.step || current);
+        const stepContainer = document.getElementById(`step-${currentStep}`);
 
-            if (!validateSection(stepContainer)) {
-                Swal.fire({
-                    icon: 'warning',
-                    title: 'Missing Required Fields',
-                    text: 'Please fill all required fields before continuing.'
-                });
-                return;
-            }
-
-            const next = btn.dataset.next;
-            current = next ? Number(next) : current + 1;
-            updateStepper(current);
+        // 🔒 Validate current step
+        if (!validateSection(stepContainer)) {
+            Swal.fire({
+                icon: 'warning',
+                title: 'Required Fields Missing',
+                text: 'Please complete all required fields before continuing.',
+                confirmButtonColor: '#0d6efd'
+            });
+            return;
         }
 
-        if (e.target.matches('.prev-btn') || e.target.closest('.prev-btn')) {
+        const next = btn.getAttribute('data-next');
+            current = next ? Number(next) : clamp(current + 1, 1, totalSteps);
+            updateStepper(current);
+            return;
+        }
+
+        /* ===============================
+        PREVIOUS BUTTON (NO VALIDATION)
+        =============================== */
+        if (e.target.closest('.prev-btn')) {
+
             const btn = e.target.closest('.prev-btn');
             const prev = btn.getAttribute('data-prev');
             current = prev ? Number(prev) : clamp(current - 1, 1, totalSteps);
             updateStepper(current);
         }
     });
+
 
     circles.forEach(c => c.addEventListener('click', () => {
         current = Number(c.getAttribute('data-step'));
