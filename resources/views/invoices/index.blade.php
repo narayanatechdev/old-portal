@@ -62,7 +62,6 @@
             <table class="table table-bordered align-middle table-hover">
                 <thead class="table-light">
                     <tr>
-                        <th>#</th>
                         <th>Register No</th>
                         <th>Event</th>
                         <th>Amount (€)</th>
