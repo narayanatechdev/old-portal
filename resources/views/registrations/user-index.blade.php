@@ -1021,26 +1021,7 @@
                 <h5 class="fw-semibold mb-3">Registration Summary</h5>
 
                 <ul class="list-group list-group-flush small">
-                    <li class="list-group-item d-flex justify-content-between align-items-center">
-                        <span>Event</span>
-                        <strong class="summary-event-txt">—</strong>
-                    </li>
-
-                    <li class="list-group-item d-flex justify-content-between align-items-center">
-                        <span>Name</span>
-                        <strong class="summary-name-txt">—</strong>
-                    </li>
-
-                    <li class="list-group-item d-flex justify-content-between align-items-center">
-                        <span>Gender</span>
-                        <strong class="summary-gender-txt">—</strong>
-                    </li>
-
-                    <li class="list-group-item d-flex justify-content-between align-items-center">
-                        <span>Organization</span>
-                        <strong class="summary-org-txt">—</strong>
-                    </li>
-
+                    
                     <li class="list-group-item d-flex justify-content-between align-items-center">
                         <span>Registration Type</span>
                         <strong class="summary-regtype-txt">—</strong>
@@ -1058,9 +1039,12 @@
 
                     <li class="list-group-item d-flex justify-content-between align-items-center">
                         <span>Accommodation Price</span>
-                        <strong class="summary-accprice-txt">€0</strong>
+                        <strong class="summary-accprice-txt">€0 (2 Nights)</strong>
                     </li>
-
+                     <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span>Dinner (Mandatory)</span>
+                        <strong class="summary-dinnertotal-txt">€150 (2 Nights)</strong>
+                    </li>
                     <!-- Tours Section -->
                     <li class="list-group-item">
                         <span class="d-block mb-1">Tours</span>
