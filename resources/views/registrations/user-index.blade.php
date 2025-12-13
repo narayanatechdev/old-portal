@@ -359,8 +359,7 @@
         <div class="col-lg-8">
             <div class="card reg-card shadow-sm">
                 <div class="card-body">
-
-                    <form method="POST" action="{{ route('user.congress.store') }}" id="regForm">
+                    <form id="registrationForm" action="{{ route('user.congress.store') }}" method="POST">
                         @csrf
 
                         <!-- STEP 1 -->
