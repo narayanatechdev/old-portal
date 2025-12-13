@@ -948,7 +948,7 @@
                                 <div><span class="review-label">Date of Birth:</span> <span class="review-dob">—</span></div>
                                 <div><span class="review-label">Nationality:</span> <span class="review-nationality">—</span></div>
                                 <div><span class="review-label">Meal Option:</span> <span class="review-meal">—</span></div>
-
+                                <div><span class="review-label">Dietary Requirements (Optional):</span> <span class="review-dietary">—</span></div>
                                 <div class="review-divider"></div>
 
                                 <!-- STEP 2 -->
@@ -1781,6 +1781,15 @@ function updateReviewPage() {
     document.querySelector('.review-dob').innerText = dobField?.value || '—';
     document.querySelector('.review-nationality').innerText = nationalityField?.value || '—';
     document.querySelector('.review-meal').innerText = mealField?.value || '—';
+    // Congress Name
+    const eventSelect = document.querySelector('select[name="event_id"]');
+    document.querySelector('.review-congress').innerText =
+        eventSelect?.selectedOptions[0]?.text || '—';
+
+    // Dietary Requirements
+    const dietaryField = document.querySelector('textarea[name="dietary"]');
+    document.querySelector('.review-dietary').innerText =
+        dietaryField?.value.trim() || '—';
 
     // STEP 2 – Organization & Invoice Details
     const orgName      = document.querySelector('input[name="organization"]')?.value.trim() || '';
