@@ -304,6 +304,26 @@
     justify-content:center;"
 }
 
+.swal-small {
+    width: 360px !important;
+    padding: 1.25rem !important;
+    font-size: 0.9rem;
+}
+
+.swal-small .swal2-title {
+    font-size: 1.1rem;
+}
+
+.swal-small .swal2-html-container {
+    font-size: 0.9rem;
+}
+
+.swal-small .swal2-confirm {
+    padding: 6px 16px;
+    font-size: 0.85rem;
+}
+
+
 @media (max-width: 991px) {
     .step-item { min-width: 90px; width: 90px; }
     .stepper .step-wrapper { gap: 6px; }
@@ -1109,6 +1129,9 @@ prepostOptions.forEach(opt => {
                 icon: 'warning',
                 title: 'Required Fields Missing',
                 text: 'Please complete all required fields before continuing.',
+                customClass: {
+                    popup: 'swal-small'
+                },
                 confirmButtonColor: '#0d6efd'
             });
             return;
@@ -1728,7 +1751,10 @@ document.getElementById('finalSubmitBtn').addEventListener('click', function () 
         Swal.fire({
             icon: 'error',
             title: 'Form Incomplete',
-            text: 'Please complete all required fields before submitting.'
+            text: 'Please complete all required fields before submitting.',
+            customClass: {
+                popup: 'swal-small'
+            }
         });
         return;
     }
@@ -1771,7 +1797,10 @@ document.getElementById('finalSubmitBtn').addEventListener('click', function () 
                 showCancelButton: true,
                 confirmButtonText: 'Go to Manage Invoices',
                 cancelButtonText: 'Close',
-                confirmButtonColor: '#0d6efd'
+                confirmButtonColor: '#0d6efd',
+                customClass: {
+                    popup: 'swal-small'
+                }
             }).then((result) => {
                 if (result.isConfirmed) {
                     window.location.href = res.redirect_url;
