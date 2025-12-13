@@ -197,7 +197,7 @@ Route::get('/internal-data-export', [InternalDataController::class, 'export'])->
 Route::get('/invoices', [StripeController::class, 'invoices'])->name('stripe.invoices');
 Route::get('/invoice/{register}', [StripeController::class, 'viewInvoice'])->name('stripe.invoices.view');
 Route::get('/invoices-search', [StripeController::class, 'searchInvoice'])->name('stripe.invoices.search');
-Route::get('/registrations/{id}/details', [StripeController::class, 'details'])->name('registrations.details');
+
 // Payment processing
 Route::post('/create-checkout-session/{register}', [StripeController::class, 'createCheckoutSession'])
      ->name('stripe.create-checkout-session');
@@ -219,6 +219,7 @@ Route::post('/abstract/{id}/update', [AbstractController::class, 'userAbstractUp
 
 Route::get('/congress-registration', [RegistrationController::class, 'congressRagistration'])->middleware(['auth', 'verified'])->name('user.congress.index');
 Route::post('/congress-registration-store', [RegistrationController::class, 'congressRegistrationStore'])->middleware(['auth', 'verified'])->name('user.congress.store');
+Route::get('/registrations/{id}/details', [RegistrationController::class, 'details'])->name('registrations.details');
 Route::get('/research-fields/{subjectAreaId}', [AbstractController::class, 'getResearchFields']);
 Route::get('/research-directions/{fieldId}', [AbstractController::class, 'getResearchDirections']);
 Route::get('/certificate/download/{id}', [CertificateController::class, 'download'])->name('certificate.download');

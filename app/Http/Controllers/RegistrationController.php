@@ -888,6 +888,11 @@ class RegistrationController extends Controller
         }
     }
 
-   
+     public function details($id)
+    {
+        $registration = Registration::findOrFail($id);
+
+        return view('invoices.partials.details', compact('registration'));
+    }
 
 }

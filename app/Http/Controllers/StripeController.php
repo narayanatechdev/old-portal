@@ -485,12 +485,7 @@ class StripeController extends Controller
         return $registration->event->invoice_type == 2 ? 2 : 1;
     }
 
-     public function details($id)
-    {
-        $registration = Registration::findOrFail($id);
-
-        return view('invoices.partials.details', compact('registration'));
-    }
+   
 
     
 }
