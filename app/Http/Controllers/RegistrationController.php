@@ -684,10 +684,11 @@ class RegistrationController extends Controller
         ]);
 
             DB::commit();
-            return response()->json([
+           return response()->json([
                 'success' => true,
-                'invoice_url' => route('invoice.show', $registration->id)
+                'invoice_url' => route('stripe.invoices.view', $registration->id)
             ]);
+
 
         } catch (\Throwable $e) {
 
