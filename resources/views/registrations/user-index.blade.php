@@ -1701,18 +1701,56 @@ document.getElementById('finalSubmitBtn').addEventListener('click', function () 
     })
     .then(res => res.json())
     .then(res => {
+
+        // ✅ SUCCESS → redirect to invoice
         if (res.success) {
             window.location.href = res.invoice_url;
-        } else {
-            loader.classList.add('d-none');
-            alert(res.message || 'Something went wrong');
+            return;
         }
+
+        loader.classList.add('d-none');
+
+        // ✅ ALREADY REGISTERED CASE
+        if (res.type === 'already_registered') {
+            Swal.fire({
+                icon: 'warning',
+                title: 'Already Registered',
+                html: `
+                    <p>You have already registered for this event.</p>
+                    <p><strong>Registration Number:</strong><br>
+                    <span class="badge bg-primary fs-6">${res.registernumber}</span></p>
+                `,
+                showCancelButton: true,
+                confirmButtonText: 'Go to Manage Invoices',
+                cancelButtonText: 'Close',
+                confirmButtonColor: '#0d6efd'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    window.location.href = res.redirect_url;
+                }
+            });
+            return;
+        }
+
+        // ❌ OTHER ERRORS
+        Swal.fire({
+            icon: 'error',
+            title: 'Error',
+            text: res.message || 'Something went wrong'
+        });
+
     })
     .catch(err => {
         loader.classList.add('d-none');
         console.error(err);
-        alert('Server error. Please try again.');
+
+        Swal.fire({
+            icon: 'error',
+            title: 'Server Error',
+            text: 'Please try again later.'
+        });
     });
 });
+
 </script>
 @endsection

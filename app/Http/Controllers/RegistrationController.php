@@ -570,6 +570,18 @@ class RegistrationController extends Controller
 
     public function congressRegistrationStore(Request $request)
     {
+        $existingRegistration = Registration::where('event_id', $request->event_id)->where('user_id', Auth::id())->first();
+        if ($existingRegistration) {
+            DB::rollBack();
+
+            return response()->json([
+                'success' => false,
+                'type'    => 'already_registered',
+                'message' => 'You have already registered for this event.',
+                'registernumber' => $existingRegistration->registernumber,
+                'redirect_url' => route('stripe.invoices') // Manage Invoice page
+            ], 422);
+        }
         DB::beginTransaction();
         try {
              /* ---------------------------------------------
