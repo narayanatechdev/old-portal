@@ -1021,6 +1021,25 @@
 <script>
     (function () {
 
+  document.querySelectorAll('[data-required="1"]').forEach(field => {
+
+    // Find label linked via "for"
+    let label = document.querySelector(`label[for="${field.id}"]`);
+
+    // Fallback → closest label
+    if (!label) {
+        label = field.closest('.mb-3, .form-group')?.querySelector('label');
+    }
+
+    if (label && !label.querySelector('.required-star')) {
+        const star = document.createElement('span');
+        star.className = 'required-star';
+        star.innerText = '*';
+        label.appendChild(star);
+    }
+});
+      
+
    document.querySelectorAll('.edit-step-btn').forEach(btn => {
     btn.addEventListener('click', function (e) {
         e.preventDefault();   // Stop form submission
@@ -1871,23 +1890,6 @@ function validateSection(container) {
     return valid;
 }
 
-document.querySelectorAll('[data-required="1"]').forEach(field => {
-
-    // Find label linked via "for"
-    let label = document.querySelector(`label[for="${field.id}"]`);
-
-    // Fallback → closest label
-    if (!label) {
-        label = field.closest('.mb-3, .form-group')?.querySelector('label');
-    }
-
-    if (label && !label.querySelector('.required-star')) {
-        const star = document.createElement('span');
-        star.className = 'required-star';
-        star.innerText = '*';
-        label.appendChild(star);
-    }
-});
 
 
 </script>
