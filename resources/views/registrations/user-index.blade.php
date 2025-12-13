@@ -1221,6 +1221,7 @@ prepostOptions.forEach(opt => {
         });
         document.querySelector('.summary-tours-list').innerHTML = tourDetailsHTML;
         document.querySelector('.summary-tourtotal-txt').innerText = `€${tourTotal}`;
+   
 
         // --- Final Total ---
         const total = regPrice + accPrice + tourTotal;
@@ -1713,7 +1714,7 @@ function updateSummary() {
         transferTotal += parseFloat(hotelToAirport.dataset.price || 0);
     }
 
-
+    dinner=document.querySelector('.summary-dinnertotal-txt')?.innerText || '0';
 
     /* ----------------------------------------
        8) FINAL TOTALS
@@ -1723,6 +1724,7 @@ function updateSummary() {
         accPrice +
         tourTotal +
         accompanyTotal +
+        dinner+
         dinnerTotal +
         prepostHotelTotal +
         transferTotal;
