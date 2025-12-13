@@ -383,12 +383,12 @@
 
                                 <div class="col-md-6">
                                     <label class="form-label small fw-semibold">First Name</label>
-                                    <input class="form-control summary-first" name="first_name" placeholder="Enter first name" value="{{$user->first_name}}">
+                                    <input class="form-control summary-first" name="first_name" placeholder="Enter first name" value="{{$user->first_name}}" data-required="1">
                                 </div>
 
                                 <div class="col-md-6">
                                     <label class="form-label small fw-semibold">Last Name</label>
-                                    <input class="form-control summary-last" name="last_name" placeholder="Enter last name" value="{{$user->last_name}}">
+                                    <input class="form-control summary-last" name="last_name" placeholder="Enter last name" value="{{$user->last_name}}" data-required="1">
                                 </div>
 
                                 <div class="col-md-6">
@@ -397,7 +397,7 @@
                                         $gender = strtolower(trim(old('gender', $user->gender)));
                                     @endphp
 
-                                    <select class="form-select summary-gender" name="gender">
+                                    <select class="form-select summary-gender" name="gender" data-required="1">
                                         <option value="">Select gender</option>
                                         <option value="Male" {{ $gender === 'male' ? 'selected' : '' }}>Male</option>
                                         <option value="Female" {{ $gender === 'female' ? 'selected' : '' }}>Female</option>
@@ -407,12 +407,12 @@
 
                                 <div class="col-md-6">
                                     <label class="form-label small fw-semibold">Date of Birth</label>
-                                    <input type="date" class="form-control summary-dob" name="dob" placeholder="Date of Birth" value="{{$user->date_of_birth}}">
+                                    <input type="date" class="form-control summary-dob" name="dob" placeholder="Date of Birth" value="{{$user->date_of_birth}}" data-required="1">
                                 </div>
 
                                 <div class="col-md-6">
                                     <label class="form-label small fw-semibold">Nationality</label>
-                                    <select class="form-select summary-nationality" name="nationality">
+                                    <select class="form-select summary-nationality" name="nationality" data-required="1">
                                         <option value="">Select nationality</option>
                                         <option>India</option>
                                         <option>United Kingdom</option>
@@ -422,7 +422,7 @@
 
                                 <div class="col-md-6">
                                     <label class="form-label small fw-semibold">Meal Option</label>
-                                    <select class="form-select summary-meal" name="meal_option">
+                                    <select class="form-select summary-meal" name="meal_option" data-required="1">
                                         <option value="">Select meal preference</option>
                                         <option>Veg</option>
                                         <option>Non-Veg</option>
@@ -432,7 +432,7 @@
 
                                 <div class="col-12">
                                     <label class="form-label small fw-semibold">Dietary Requirements (Optional)</label>
-                                    <textarea class="form-control summary-dietary" name="dietary" rows="2" placeholder="Please specify any dietary restrictions or allergies"></textarea>
+                                    <textarea class="form-control summary-dietary" name="dietary" rows="2" placeholder="Please specify any dietary restrictions or allergies" data-required="1"></textarea>
                                 </div>
                             </div>
 
@@ -452,7 +452,7 @@
                             <div class="row g-3">
                                 <div class="col-12">
                                     <label class="form-label small fw-semibold">Organization / Institution Name</label>
-                                    <input class="form-control summary-org" name="organization" placeholder="Enter organization name">
+                                    <input class="form-control summary-org" name="organization" placeholder="Enter organization name" data-required="1">
                                 </div>
 
                                 <div class="col-md-6">
@@ -472,7 +472,7 @@
 
                                 <div class="col-12">
                                     <label class="form-label small fw-semibold">Notes for Invoice / Affiliation Line</label>
-                                    <textarea class="form-control summary-notes" name="invoice_notes" rows="3" placeholder="Enter any additional notes for your invoice or affiliation details"></textarea>
+                                    <textarea class="form-control summary-notes" name="invoice_notes" rows="3" placeholder="Enter any additional notes for your invoice or affiliation details" data-required="1"></textarea>
                                 </div>
                             </div>
 
@@ -1724,6 +1724,14 @@ function updateReviewPage() {
 document.getElementById('finalSubmitBtn').addEventListener('click', function () {
 
     const form = document.getElementById('registrationForm');
+    if (!validateSection(form)) {
+        Swal.fire({
+            icon: 'error',
+            title: 'Form Incomplete',
+            text: 'Please complete all required fields before submitting.'
+        });
+        return;
+    }
     const loader = document.getElementById('pageLoader');
 
     const formData = new FormData(form);
