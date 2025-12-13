@@ -1714,7 +1714,7 @@ function updateSummary() {
         transferTotal += parseFloat(hotelToAirport.dataset.price || 0);
     }
 
-    dinner=document.querySelector('.summary-dinnertotal-txt')?.innerText || '0';
+    dinner=parseFloat(document.querySelector('.summary-dinnertotal-txt')?.innerText.replace('€','') || 0);
 
     /* ----------------------------------------
        8) FINAL TOTALS
