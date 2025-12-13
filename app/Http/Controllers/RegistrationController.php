@@ -572,49 +572,123 @@ class RegistrationController extends Controller
     {
         DB::beginTransaction();
         try {
+             /* ---------------------------------------------
+           1. GENERATE REGISTER NUMBER
+        ---------------------------------------------*/
+        $latestSubmission = AbstractSubmission::where('event_id', $request->event_id)
+            ->where('user_id', Auth::id())
+            ->where('status', 1)
+            ->orderBy('id', 'DESC')
+            ->first();
 
-            // 🔹 Generate Register Number
-            $latestSubmission = AbstractSubmission::where('event_id', $request->event_id)
-                ->orderBy('id', 'DESC')
-                ->first();
+        $event = Event::findOrFail($request->event_id);
 
-            $event = Event::findOrFail($request->event_id);
+        if (!$latestSubmission) {
+            $registerNumber = env('ABSTRACT_START_NUMBER', $event->startNumber);
+        } else {
+            $string = $latestSubmission->registernumber;
+            preg_match('/(\d+)$/', $string, $matches);
+            $next = isset($matches[1]) ? ((int)$matches[1] + 1) : 1;
+            $registerNumber = env('ABSTRACT_NEXT_NUMBER', 'AMC-A') . $next;
+        }
 
-            if (!$latestSubmission) {
-                $registernumber = env('ABSTRACT_START_NUMBER', $event->startNumber);
-            } else {
-                $string = $latestSubmission->registernumber;
-                preg_match('/(\d+)$/', $string, $matches);
-                $newNumber = isset($matches[1]) ? $matches[1] + 1 : 1;
-                $registernumber = env('ABSTRACT_NEXT_NUMBER', 'AMC-A') . $newNumber;
+        /* ---------------------------------------------
+           2. PARTICIPANT DETAILS (STEP 1)
+        ---------------------------------------------*/
+        $participant = [
+            'first_name'   => $request->first_name,
+            'last_name'    => $request->last_name,
+            'gender'       => $request->gender,
+            'dob'          => $request->dob,
+            'nationality'  => $request->nationality,
+            'meal_option'  => $request->meal_option,
+            'dietary'      => $request->dietary,
+        ];
+
+        /* ---------------------------------------------
+           3. ORGANIZATION DETAILS (STEP 2)
+        ---------------------------------------------*/
+        $organization = [
+            'organization'   => $request->organization,
+            'department'     => $request->department,
+            'designation'    => $request->designation,
+            'vat'            => $request->vat,
+            'invoice_notes'  => $request->invoice_notes,
+        ];
+
+        /* ---------------------------------------------
+           4. ACCOMPANYING PERSONS (STEP 4)
+        ---------------------------------------------*/
+        $accompanying = [];
+
+        foreach ($request->all() as $key => $value) {
+            if (Str::startsWith($key, 'accompany_first_name_')) {
+                $index = str_replace('accompany_first_name_', '', $key);
+
+                $accompanying[] = [
+                    'first_name'  => $request->input("accompany_first_name_$index"),
+                    'last_name'   => $request->input("accompany_last_name_$index"),
+                    'gender'      => $request->input("accompany_gender_$index"),
+                    'dob'         => $request->input("accompany_dob_$index"),
+                    'nationality' => $request->input("accompany_nationality_$index"),
+                    'meal'        => $request->input("accompany_meal_$index"),
+                    'dietary'     => $request->input("accompany_dietary_$index"),
+                    'dinner'      => true,
+                    'tours'       => [
+                        'helsinki'  => $request->has("accompany_tour1_$index"),
+                        'stockholm' => $request->has("accompany_tour2_$index"),
+                    ],
+                ];
             }
+        }
 
-            // 🔹 Save Registration
-            $registration = Registration::create([
-                'event_id'           => $request->event_id,
-                'user_id'            => auth()->id(),
-                'registernumber'     => $registernumber,
-                'reg_name'           => $request->registration_type ?? 'Academic',
-                'reg_price'          => $request->reg_price ?? 0,
-                'accommodations_type'=> $request->accommodation_type,
-                'accommodation_price'=> $request->accommodation_price ?? 0,
-                'dinner_price'       => $request->dinner_price ?? 0,
-                'tour_price'         => $request->tour_price ?? 0,
-                'mode_payment_price' => 0,
-                'discount'           => 0,
-                'currency_type'      => 'EUR',
-                'sub_total'          => $request->sub_total ?? 0,
-                'total_price'        => $request->total_price ?? 0,
-                'status'             => 0,
-            ]);
-            DB::commit();
-            return response()->json([
-                'success' => true,
-                'invoice_url' => route('invoice.show', $registration->id)
-            ]);
+        /* ---------------------------------------------
+           5. PRE / POST DETAILS
+        ---------------------------------------------*/
+        $prepost = [
+            'hotel_before'     => $request->has('hotelBefore'),
+            'hotel_after'      => $request->has('hotelAfter'),
+            'airport_pickup'   => $request->has('airportToHotel'),
+            'airport_drop'     => $request->has('hotelToAirport'),
+            'dinner_nights'    => $request->dinnerNights ?? 0,
+        ];
 
+        /* ---------------------------------------------
+           6. MAIN REGISTRATION SAVE
+        ---------------------------------------------*/
+        $registration = Registration::create([
+            'event_id'            => $request->event_id,
+            'user_id'             => Auth::id(),
+            'registernumber'      => $registerNumber,
+
+            'reg_name'            => $request->registration_type,
+            'reg_price'           => $request->reg_price,
+            'accommodations_type' => $request->choose_accommodation_type,
+            'accommodation_price' => $request->accommodation_price,
+
+            'dinner_price'        => $request->dinner_price,
+            'tour_price'          => $request->tour_price,
+            'currency_type'       => 'EUR',
+
+            'sub_total'           => $request->sub_total,
+            'total_price'         => $request->total_price,
+
+            'participant_details'  => $participant,
+            'organization_details' => $organization,
+            'accompanying_details' => $accompanying,
+            'prepost_details'      => $prepost,
+
+            'status'               => 1,
+        ]);
+        DB::commit();
+        return response()->json([
+            'success' => true,
+            'invoice_url' => route('stripe.invoices.view', $registration->id)
+        ]);
         } catch (\Throwable $e) {
+
             DB::rollBack();
+
             return response()->json([
                 'success' => false,
                 'message' => $e->getMessage()
