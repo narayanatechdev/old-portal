@@ -1574,12 +1574,22 @@ function updateSummary() {
         prepostHotelTotal +
         transferTotal;
 
+        // Set values into hidden inputs
+        $('.summary-price-input').val(regPrice);
+        $('.summary-acc-input').val(accPrice);
+        $('.summary-dinner-input').val(dinner);
+        $('.summary-tour-input').val(tourTotal);
+        $('.summary-subtotal-input').val(subTotal);
+
+        // If total price is same as subtotal (or add tax/fee if needed)
+      
     document.querySelector('.summary-subtotal-txt').innerText = `€${subTotal}`;
 
     const adminFee = (subTotal * 0.08).toFixed(2);
     document.querySelector('.summary-adminfee-txt').innerText = `€${adminFee}`;
 
     const grandTotal = (subTotal + parseFloat(adminFee)).toFixed(2);
+       $('.summary-total-input').val(grandTotal); 
     document.querySelector('.summary-total-txt').innerText = `€${grandTotal}`;
 }
 
