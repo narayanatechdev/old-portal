@@ -1,164 +1,152 @@
 @extends('layouts.afterlogin')
 
 @section('content')
-<div class="content-wrapper">
-    <section class="content-header">
-        <div class="container-fluid">
-            <div class="row mb-2">
-                <div class="col-sm-6">
-                    <h1>Manage Invoices</h1>
-                </div>
-                <div class="col-sm-6">
-                    <ol class="breadcrumb float-sm-right">
-                        <li class="breadcrumb-item"><a href="#">Home</a></li>
-                        <li class="breadcrumb-item active">Manage Invoices</li>
-                    </ol>
-                </div>
-            </div>
+<div class="container-fluid py-3">
+
+    <!-- Page Header -->
+    <div class="row mb-3">
+        <div class="col-md-6">
+            <h3 class="fw-bold">Manage Invoices</h3>
         </div>
-    </section>
+        <div class="col-md-6 text-md-end">
+            <span class="text-muted">Dashboard / Invoices</span>
+        </div>
+    </div>
 
-    <section class="content">
-        <div class="container-fluid h-100">
-            <div class="row">
-                <div class="col-12">
-                    <div class="card h-100">
-                        <div class="card-header">
-                            @if(session('error'))
-                            <div class="alert alert-danger">{{ session('error') }}</div>
-                            @endif
+    <!-- Filters -->
+    <div class="card mb-4 shadow-sm">
+        <div class="card-body">
+            <form method="GET" action="{{ route('stripe.invoices.search') }}">
+                <div class="row g-3 align-items-end">
 
-                            @if ($errors->any())
-                            <div class="alert alert-danger">
-                                <ul>
-                                    @foreach ($errors->all() as $error)
-                                    <li>{{ $error }}</li>
-                                    @endforeach
-                                </ul>
-                            </div>
-                            @endif
-
-                            @if(session('success'))
-                            <div class="alert alert-success">{{ session('success') }}</div>
-                            @endif
-                        </div>
-
-                        <!-- Filter Form -->
-                        <div class="card-body">
-                            <form action="{{ route('stripe.invoices.search') }}" method="GET">
-                                <div class="d-flex align-items-center">
-                                    <label for="registernumber" class="me-2 mb-0">Register Number:</label>
-                                    <div class="col-md-4 me-3">
-                                        <input type="text" class="form-control" name="registernumber" 
-                                            value="{{ request('registernumber') }}" id="registernumber" 
-                                            placeholder="Enter Register Number">
-                                    </div>
-                                    
-                                    <!-- Buttons -->
-                                    <button type="submit" class="btn btn-primary mx-2">Filter</button>
-                                    <a href="{{ route('stripe.invoices') }}" type="button" class="btn btn-secondary mx-2">Reset Filters</a>
-                                    {{-- <a href="{{ route('internal.export') }}" type="button" class="btn btn-success">Download CSV</a> --}}
-                                </div>
-                            </form>
-                        </div>
-
-                        <div class="card-body table-responsive h-100">
-                            <table class="table table-bordered table-hover">
-                                <thead>
-                                    <tr>
-                                        <th>ID</th>
-                                        <th>Event ID</th>
-                                        <th>User ID</th>
-                                        <th>Register Number</th>
-                                        <th>Abstract Submission ID</th>
-                                        <th>Registration Name</th>
-                                        <th>Registration Price</th>
-                                        <th>Accommodations Type</th>
-                                        <th>Accommodation Price</th>
-                                        <th>Dinner Price</th>
-                                        <th>Tour Price</th>
-                                        <th>Payment Mode Price</th>
-                                        <th>Discount</th>
-                                        <th>Currency Type</th>
-                                        <th>Sub Total</th>
-                                        <th>Total Price</th>
-                                        <th>Send Invoice</th>
-                                        <th>Send Invoice Date</th>
-                                        <th>Due Date</th>
-                                        <th>Send Receipt</th>
-                                        <th>Send Receipt Date</th>
-                                        <th>Status</th>
-                                        <th>Cancel Reason</th>
-                                        <th>Reminder Count</th>
-                                        <th>Reminder Date</th>
-                                        <th>Reminder Type</th>
-                                        <th>Created At</th>
-                                        <th style="min-width: 330px; width: 20%">Actions</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    @foreach ($registrations as $register)
-                                    <tr>
-                                        <td>{{ $register->id }}</td>
-                                        <td>{{ $register->event_id }}</td>
-                                        <td>{{ $register->user_id }}</td>
-                                        <td>{{ $register->registernumber }}</td>
-                                        <td>{{ $register->abstract_submission_id }}</td>
-                                        <td>{{ $register->reg_name }}</td>
-                                        <td>{{ $register->reg_price }}</td>
-                                        <td>{{ $register->accommodations_type }}</td>
-                                        <td>{{ $register->accommodation_price }}</td>
-                                        <td>{{ $register->dinner_price }}</td>
-                                        <td>{{ $register->tour_price }}</td>
-                                        <td>{{ $register->mode_payment_price }}</td>
-                                        <td>{{ $register->discount }}</td>
-                                        <td>{{ $register->currency_type }}</td>
-                                        <td>{{ $register->sub_total }}</td>
-                                        <td>{{ $register->total_price }}</td>
-                                        <td>{{ $register->sendinvoice }}</td>
-                                        <td>{{ $register->sendinvoicedate }}</td>
-                                        <td>{{ $register->duedate }}</td>
-                                        <td>{{ $register->sendreceipt }}</td>
-                                        <td>{{ $register->sendreceiptdate }}</td>
-                                        <td>
-                                            @if($register->status == 1)
-                                                <span class="badge bg-success">Paid</span>
-                                            @else
-                                                <span class="badge bg-danger">Not Paid</span>
-                                            @endif
-                                        </td>
-                                        <td>{{ $register->cancel_reason }}</td>
-                                        <td>{{ $register->reminder_count }}</td>
-                                        <td>{{ $register->reminder_date }}</td>
-                                        <td>{{ $register->reminder_type }}</td>
-                                        <td>{{ $register->created_at }}</td>
-                                        <td>
-                                            <div class="btn-group">
-                                                <a href="{{ route('stripe.invoices.view', $register->id) }}" 
-                                                   class="btn btn-primary btn-sm">
-                                                    <i class="fas fa-eye"></i> View / Pay Invoice
-                                                </a>
-                                                
-                                                @if($register->status == 1)
-                                                <a href="{{ route('registration.receipt', $register->id) }}" 
-                                                   class="btn btn-success btn-sm ms-1">
-                                                    <i class="fas fa-download"></i> Download Receipt
-                                                </a>
-                                                @endif
-                                            </div>
-                                        </td>
-                                    </tr>
-                                    @endforeach
-                                </tbody>
-                            </table>
-                            <div class="d-flex justify-content-center mt-4">
-                                {{ $registrations->links('vendor.pagination.bootstrap-5') }}
-                            </div>
-                        </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">Register Number</label>
+                        <input type="text" name="registernumber"
+                               value="{{ request('registernumber') }}"
+                               class="form-control"
+                               placeholder="AMC-A2005">
                     </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">Event</label>
+                        <select name="event_id" class="form-select">
+                            <option value="">All Events</option>
+                            @foreach($events as $event)
+                                <option value="{{ $event->id }}"
+                                    {{ request('event_id') == $event->id ? 'selected' : '' }}>
+                                    {{ $event->name }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    <div class="col-md-4 d-flex gap-2">
+                        <button class="btn btn-primary px-4">
+                            <i class="fas fa-filter"></i> Filter
+                        </button>
+
+                        <a href="{{ route('stripe.invoices') }}" class="btn btn-outline-secondary px-4">
+                            Reset
+                        </a>
+                    </div>
+
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Table -->
+    <div class="card shadow-sm">
+        <div class="card-body table-responsive">
+
+            <table class="table table-bordered align-middle table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>#</th>
+                        <th>Register No</th>
+                        <th>Event</th>
+                        <th>Amount (€)</th>
+                        <th>Status</th>
+                        <th class="text-center">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                @forelse($registrations as $register)
+                    <tr>
+                        <td>{{ $register->id }}</td>
+                        <td class="fw-semibold">{{ $register->registernumber }}</td>
+                        <td>{{ $register->event->name ?? '-' }}</td>
+                        <td>{{ number_format($register->total_price, 2) }}</td>
+                        <td>
+                            @if($register->status == 1)
+                                <span class="badge bg-success">Paid</span>
+                            @else
+                                <span class="badge bg-danger">Pending</span>
+                            @endif
+                        </td>
+                        <td class="text-center">
+                            <button class="btn btn-sm btn-outline-primary view-details"
+                                    data-id="{{ $register->id }}">
+                                <i class="fas fa-eye"></i> Details
+                            </button>
+
+                            <a href="{{ route('stripe.invoices.view', $register->id) }}"
+                               class="btn btn-sm btn-primary ms-1">
+                                Pay / View
+                            </a>
+                        </td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="6" class="text-center text-muted py-4">
+                            No registrations found
+                        </td>
+                    </tr>
+                @endforelse
+                </tbody>
+            </table>
+
+            <div class="mt-3">
+                {{ $registrations->links('vendor.pagination.bootstrap-5') }}
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="detailsModal" tabindex="-1">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Registration Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="detailsContent">
+                <div class="text-center py-5">
+                    <div class="spinner-border text-primary"></div>
                 </div>
             </div>
         </div>
-    </section>
+    </div>
 </div>
 @endsection
+
+@push('scripts')
+<script>
+document.querySelectorAll('.view-details').forEach(btn => {
+    btn.addEventListener('click', function () {
+        const id = this.dataset.id;
+        const modal = new bootstrap.Modal(document.getElementById('detailsModal'));
+
+        fetch(`/registrations/${id}/details`)
+            .then(res => res.text())
+            .then(html => {
+                document.getElementById('detailsContent').innerHTML = html;
+                modal.show();
+            });
+    });
+});
+</script>
+@endpush
