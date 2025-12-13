@@ -1,7 +1,7 @@
 @extends('layouts.afterlogin')
 
 @section('content')
-<div class="container-fluid py-3">
+<div class="container-fluid py-3 content-wrapper">
 
     <!-- Page Header -->
     <div class="row mb-3">
@@ -74,9 +74,9 @@
                 <tbody>
                 @forelse($registrations as $register)
                     <tr>
-                        <td>{{ $register->id }}</td>
+                       
                         <td class="fw-semibold">{{ $register->registernumber }}</td>
-                        <td>{{ $register->event->name ?? '-' }}</td>
+                        <td>{{ $register->event->name ?? '-' }} ({{$register->event->eventdate)}})</td>
                         <td>{{ number_format($register->total_price, 2) }}</td>
                         <td>
                             @if($register->status == 1)
