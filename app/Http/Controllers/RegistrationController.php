@@ -570,6 +570,60 @@ class RegistrationController extends Controller
 
     public function congressRegistrationStore(Request $request)
     {
+        DB::beginTransaction();
+        try {
+
+            // 🔹 Generate Register Number
+            $latestSubmission = AbstractSubmission::where('event_id', $request->event_id)
+                ->orderBy('id', 'DESC')
+                ->first();
+
+            $event = Event::findOrFail($request->event_id);
+
+            if (!$latestSubmission) {
+                $registernumber = env('ABSTRACT_START_NUMBER', $event->startNumber);
+            } else {
+                $string = $latestSubmission->registernumber;
+                preg_match('/(\d+)$/', $string, $matches);
+                $newNumber = isset($matches[1]) ? $matches[1] + 1 : 1;
+                $registernumber = env('ABSTRACT_NEXT_NUMBER', 'AMC-A') . $newNumber;
+            }
+
+            // 🔹 Save Registration
+            $registration = Registration::create([
+                'event_id'           => $request->event_id,
+                'user_id'            => auth()->id(),
+                'registernumber'     => $registernumber,
+                'reg_name'           => $request->registration_type ?? 'Academic',
+                'reg_price'          => $request->reg_price ?? 0,
+                'accommodations_type'=> $request->accommodation_type,
+                'accommodation_price'=> $request->accommodation_price ?? 0,
+                'dinner_price'       => $request->dinner_price ?? 0,
+                'tour_price'         => $request->tour_price ?? 0,
+                'mode_payment_price' => 0,
+                'discount'           => 0,
+                'currency_type'      => 'EUR',
+                'sub_total'          => $request->sub_total ?? 0,
+                'total_price'        => $request->total_price ?? 0,
+                'status'             => 0,
+            ]);
+            DB::commit();
+            return response()->json([
+                'success' => true,
+                'invoice_url' => route('invoice.show', $registration->id)
+            ]);
+
+        } catch (\Throwable $e) {
+            DB::rollBack();
+            return response()->json([
+                'success' => false,
+                'message' => $e->getMessage()
+            ], 500);
+        }
+    }
+
+    public function congressRegistrationStore123(Request $request)
+    {
         $validated = $request->validate([
             'event_id' => 'required',
             'organization_name' => 'required|string|max:255',
