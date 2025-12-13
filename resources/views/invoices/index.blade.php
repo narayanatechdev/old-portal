@@ -134,6 +134,7 @@
 
 @push('scripts')
 <script>
+(function () {
 document.querySelectorAll('.view-details').forEach(btn => {
     btn.addEventListener('click', function () {
         const id = this.dataset.id;
@@ -146,6 +147,7 @@ document.querySelectorAll('.view-details').forEach(btn => {
                 modal.show();
             });
     });
+});
 });
 </script>
 @endpush
