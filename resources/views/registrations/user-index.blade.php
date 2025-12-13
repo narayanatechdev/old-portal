@@ -911,6 +911,7 @@
                             <input type="hidden" name="accommodation_price" class="summary-acc-input">
                             <input type="hidden" name="dinner_price" class="summary-dinner-input">
                             <input type="hidden" name="tour_price" class="summary-tour-input">
+                            <input type="hidden" name="accompanying_price" class="summary-accompany-input">
                             <input type="hidden" name="sub_total" class="summary-subtotal-input">
                             <input type="hidden" name="total_price" class="summary-total-input">
                     </form>
@@ -1580,6 +1581,7 @@ function updateSummary() {
         $('.summary-dinner-input').val(dinner);
         $('.summary-tour-input').val(tourTotal);
         $('.summary-subtotal-input').val(subTotal);
+        $('.summary-accompany-input').val(accompanyTotal + dinnerTotal );
 
         // If total price is same as subtotal (or add tax/fee if needed)
       

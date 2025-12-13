@@ -667,6 +667,7 @@ class RegistrationController extends Controller
             'reg_price'           => $request->reg_price,
             'accommodations_type' => $request->choose_accommodation_type,
             'accommodation_price' => $request->accommodation_price,
+            'accompany_price'    => $request->accompany_price,
             'participant_tours'   => json_encode($participantTours),
             'dinner_price'        => $request->dinner_price,
             'tour_price'          => $request->tour_price,
