@@ -577,7 +577,6 @@ class RegistrationController extends Controller
         ---------------------------------------------*/
         $latestSubmission = AbstractSubmission::where('event_id', $request->event_id)
             ->where('user_id', Auth::id())
-            ->where('status', 1)
             ->orderBy('id', 'DESC')
             ->first();
 
@@ -677,7 +676,6 @@ class RegistrationController extends Controller
             'organization_details' => $organization,
             'accompanying_details' => $accompanying,
             'prepost_details'      => $prepost,
-
             'status'               => 1,
         ]);
         DB::commit();
