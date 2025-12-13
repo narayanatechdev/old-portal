@@ -397,7 +397,7 @@
 
                             <div class="row g-3">
                                 <div class="col-md-6">
-                                    <label class="form-label small fw-semibold" for="Congress Name">Congress Name</label>
+                                    <label class="form-label small fw-semibold" for="Congress Name">Congress Name <span class="text-danger">*</span></label>
                                     <select name="event_id" id="event_id" class="form-control" data-required="1">
                                         <option value="">Please Select Congress Name</option>
                                         @foreach($events as $event)
@@ -409,17 +409,17 @@
                                 </div>
 
                                 <div class="col-md-6">
-                                    <label class="form-label small fw-semibold" for="First Name">First Name</label>
+                                    <label class="form-label small fw-semibold" for="First Name">First Name <span class="text-danger">*</span></label>
                                     <input class="form-control summary-first" name="first_name" placeholder="Enter first name" value="{{$user->first_name}}" data-required="1">
                                 </div>
 
                                 <div class="col-md-6">
-                                    <label class="form-label small fw-semibold" for="Last Name">Last Name</label>
+                                    <label class="form-label small fw-semibold" for="Last Name">Last Name <span class="text-danger">*</span></label>
                                     <input class="form-control summary-last" name="last_name" placeholder="Enter last name" value="{{$user->last_name}}" data-required="1">
                                 </div>
 
                                 <div class="col-md-6">
-                                    <label class="form-label small fw-semibold" for="Gender">Gender</label>
+                                    <label class="form-label small fw-semibold" for="Gender">Gender <span class="text-danger">*</span></label>
                                     @php
                                         $gender = strtolower(trim(old('gender', $user->gender)));
                                     @endphp
@@ -433,12 +433,12 @@
                                 </div>
 
                                 <div class="col-md-6">
-                                    <label class="form-label small fw-semibold" for="Date of Birth">Date of Birth</label>
+                                    <label class="form-label small fw-semibold" for="Date of Birth">Date of Birth <span class="text-danger">*</span></label>
                                     <input type="date" class="form-control summary-dob" name="dob" placeholder="Date of Birth" value="{{$user->date_of_birth}}" data-required="1">
                                 </div>
 
                                 <div class="col-md-6">
-                                    <label class="form-label small fw-semibold" for="Nationality">Nationality</label>
+                                    <label class="form-label small fw-semibold" for="Nationality">Nationality <span class="text-danger">*</span></label>
                                     <select class="form-select summary-nationality" name="nationality" data-required="1">
                                         <option value="">Select nationality</option>
                                         <option>India</option>
@@ -448,7 +448,7 @@
                                 </div>
 
                                 <div class="col-md-6">
-                                    <label class="form-label small fw-semibold" for="Meal Option">Meal Option</label>
+                                    <label class="form-label small fw-semibold" for="Meal Option">Meal Option <span class="text-danger">*</span></label>
                                     <select class="form-select summary-meal" name="meal_option" data-required="1">
                                         <option value="">Select meal preference</option>
                                         <option>Veg</option>
@@ -459,7 +459,7 @@
 
                                 <div class="col-12">
                                     <label class="form-label small fw-semibold" for="Dietary Requirements (Optional)">Dietary Requirements (Optional)</label>
-                                    <textarea class="form-control summary-dietary" name="dietary" rows="2" placeholder="Please specify any dietary restrictions or allergies" data-required="1"></textarea>
+                                    <textarea class="form-control summary-dietary" name="dietary" rows="2" placeholder="Please specify any dietary restrictions or allergies"></textarea>
                                 </div>
                             </div>
 
@@ -478,7 +478,7 @@
 
                             <div class="row g-3">
                                 <div class="col-12">
-                                    <label class="form-label small fw-semibold" for="Organization / Institution Name">Organization / Institution Name</label>
+                                    <label class="form-label small fw-semibold" for="Organization / Institution Name">Organization / Institution Name <span class="text-danger">*</span></label>
                                     <input class="form-control summary-org" name="organization" placeholder="Enter organization name" data-required="1">
                                 </div>
 
