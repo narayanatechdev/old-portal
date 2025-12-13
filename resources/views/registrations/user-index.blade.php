@@ -1702,7 +1702,7 @@ document.getElementById('finalSubmitBtn').addEventListener('click', function () 
     .then(res => res.json())
     .then(res => {
         if (res.success) {
-            window.location.href = res.redirect;
+            window.location.href = res.invoice_url;
         } else {
             loader.classList.add('d-none');
             alert(res.message || 'Something went wrong');
