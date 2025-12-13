@@ -1770,7 +1770,8 @@ function updateReviewPage() {
     const genderField      = document.querySelector('select[name="gender"]');
     const dobField         = document.querySelector('input[name="dob"]');
     const nationalityField = document.querySelector('select[name="nationality"]');
-    const mealField        = document.querySelector('select[name="meal"]');
+    const mealField        = document.querySelector('.review-meal').innerText = mealField?.value || '—';
+    
 
     // FULL NAME
     const fullName =
