@@ -311,12 +311,10 @@
 }
 </style>
 <div class="container py-5">
-    <div id="pageLoader">
-        <div class="text-center">
-            <div class="spinner-border text-primary mb-3"></div>
-            <div class="fw-semibold">Saving registration…</div>
-        </div>
-    </div>
+    <div id="pageLoader" class="d-none text-center mt-4">
+    <div class="spinner-border text-primary"></div>
+    <p>Please wait, saving your registration...</p>
+   </div>
     <h4 class="text-center fw-semibold mb-1">IAAM Conference Registration</h4>
     <p class="text-center text-muted mb-4">Complete your registration in 5 simple steps</p>
 
@@ -833,114 +831,7 @@
                         </div>
 
                         <!-- STEP 5 -->
-                        {{-- <div class="step-pane d-none" id="step-5">
-                             <h3 class="review-section-title mb-2">Review & Confirmation</h3>
-                                <p class="text-muted">Please review all information before proceeding to payment</p>
-
-                                <div class="review-box mb-4">
-
-                                    <!-- STEP 1 - PARTICIPANT DETAILS -->
-                                    <h5 class="fw-bold mb-2">
-                                        Participant Details
-                                        <button class="btn btn-link btn-sm edit-step-btn" data-step="1">✏️ Edit</button>
-                                    </h5>
-
-                                    <div><span class="review-label">Congress Name:</span> <span class="review-congress">—</span></div>
-                                    <div><span class="review-label">Name:</span> <span class="review-name">—</span></div>
-                                    <div><span class="review-label">Gender:</span> <span class="review-gender">—</span></div>
-                                    <div><span class="review-label">Date of Birth:</span> <span class="review-dob">—</span></div>
-                                    <div><span class="review-label">Nationality:</span> <span class="review-nationality">—</span></div>
-                                    <div><span class="review-label">Meal Option:</span> <span class="review-meal">—</span></div>
-
-                                    <div class="review-divider"></div>
-
-
-                                    <!-- STEP 2 - ORGANIZATION DETAILS -->
-                                    <h5 class="fw-bold mb-2">
-                                        Organization & Invoice Details
-                                        <button class="btn btn-link btn-sm edit-step-btn" data-step="2">✏️ Edit</button>
-                                    </h5>
-
-                                    <div class="review-org-details">No organization details provided</div>
-
-                                    <div class="review-divider"></div>
-
-
-                                    <!-- STEP 3 - REGISTRATION -->
-                                    <h5 class="fw-bold mb-2">
-                                        Registration Summary
-                                        <button class="btn btn-link btn-sm edit-step-btn" data-step="3">✏️ Edit</button>
-                                    </h5>
-
-                                    <div class="review-row">
-                                        <span>Registration</span>
-                                        <strong class="review-reg">€0</strong>
-                                    </div>
-
-                                    <div class="review-row">
-                                        <span>Dinner (Mandatory)</span>
-                                        <strong class="review-dinner">€0</strong>
-                                    </div>
-
-                                    <div class="review-row">
-                                        <span>Accommodation</span>
-                                        <strong class="review-accommodation">€0</strong>
-                                    </div>
-
-                                    <div class="review-row">
-                                        <span>Airport Transfers</span>
-                                        <strong class="review-airport">€0</strong>
-                                    </div>
-
-                                    <div id="review-tours-list"></div>
-
-                                    <div class="review-divider"></div>
-
-
-                                    <!-- STEP 4 - ACCOMPANYING PERSONS -->
-                                    <h5 class="fw-bold mb-2">
-                                        Accompanying Persons
-                                        <button class="btn btn-link btn-sm edit-step-btn" data-step="3">✏️ Edit</button>
-                                    </h5>
-
-                                    <div id="review-accompanying-list">
-                                        <!-- JS will inject persons like:
-                                            Accompanying Person 1 (€500)
-                                            + Dinner (2 nights) €150
-                                            + Helsinki Tour €75
-                                            etc.
-                                        -->
-                                    </div>
-
-                                    <div class="review-divider"></div>
-
-
-                                    <!-- STEP 5 - TOTALS -->
-                                    <div class="review-row">
-                                        <span>Sub Total</span>
-                                        <strong class="review-subtotal">€0</strong>
-                                    </div>
-
-                                    <div class="review-row">
-                                        <span>Administrative & Processing Fee (8%)</span>
-                                        <strong class="review-adminfee">€0</strong>
-                                    </div>
-
-                                    <div class="review-divider"></div>
-
-                                    <div class="review-row">
-                                        <span class="fw-bold">Total Amount</span>
-                                        <strong class="review-grandtotal total-amount-text">€0</strong>
-                                    </div>
-
-                                </div>
-
-                                <div class="d-flex justify-content-between mt-4">
-                                    <button type="button" class="btn btn-prev prev-btn" data-prev="4">Back</button>
-                                    <button type="submit" class="btn btn-primary">Proceed to Payment</button>
-                                </div>
-
-                        </div> --}}
+                       
                          <div class="step-pane d-none" id="step-5">
                             <h3 class="review-section-title mb-2">Review & Confirmation</h3>
                             <p class="text-muted">Please review all information before proceeding to payment</p>
@@ -1012,7 +903,7 @@
 
                             <div class="d-flex justify-content-between mt-4">
                                 <button type="button" class="btn btn-prev prev-btn" data-prev="4">Back</button>
-                                <button type="submit" class="btn btn-primary">Proceed to Payment</button>
+                                <button type="button" class="btn btn-primary" id="finalSubmitBtn">Proceed to Payment</button>
                             </div>
 
                         </div>
@@ -1775,37 +1666,38 @@ function updateReviewPage() {
     document.querySelector('.review-grandtotal').innerText = document.querySelector('.summary-total-txt').innerText;
 }
 
-document.getElementById('registrationForm').addEventListener('submit', function (e) {
-    e.preventDefault(); // stop refresh
+document.getElementById('finalSubmitBtn').addEventListener('click', function () {
 
+    const form = document.getElementById('registrationForm');
     const loader = document.getElementById('pageLoader');
-    loader.style.display = 'flex';
 
-    const formData = new FormData(this);
+    const formData = new FormData(form);
 
-    fetch(this.action, {
+    loader.classList.remove('d-none');
+
+    fetch(form.action, {
         method: 'POST',
         headers: {
-            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+            'X-CSRF-TOKEN': document
+                .querySelector('meta[name="csrf-token"]')
+                .getAttribute('content')
         },
         body: formData
     })
     .then(res => res.json())
-    .then(data => {
-        if (data.success) {
-            window.location.href = data.invoice_url;
+    .then(res => {
+        if (res.success) {
+            window.location.href = res.redirect;
         } else {
-            alert(data.message || 'Something went wrong');
-            loader.style.display = 'none';
+            loader.classList.add('d-none');
+            alert(res.message || 'Something went wrong');
         }
     })
     .catch(err => {
+        loader.classList.add('d-none');
         console.error(err);
-        alert('Server error');
-        loader.style.display = 'none';
+        alert('Server error. Please try again.');
     });
 });
-
-
 </script>
 @endsection
