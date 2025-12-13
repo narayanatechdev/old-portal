@@ -1770,7 +1770,8 @@ function updateReviewPage() {
     const genderField      = document.querySelector('select[name="gender"]');
     const dobField         = document.querySelector('input[name="dob"]');
     const nationalityField = document.querySelector('select[name="nationality"]');
-    const mealField        = document.querySelector('.review-meal').innerText = mealField?.value || '—';
+    const mealField        = document.querySelector('select[name="meal_option"]');
+    //const mealField        = document.querySelector('.review-meal').innerText = mealField?.value || '—';
     
 
     // FULL NAME
@@ -1782,6 +1783,7 @@ function updateReviewPage() {
     document.querySelector('.review-dob').innerText = dobField?.value || '—';
     document.querySelector('.review-nationality').innerText = nationalityField?.value || '—';
     document.querySelector('.review-meal').innerText = mealField?.value || '—';
+    
     // Congress Name
     const eventSelect = document.querySelector('select[name="event_id"]');
     document.querySelector('.review-congress').innerText =
