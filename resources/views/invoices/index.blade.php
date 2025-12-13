@@ -76,7 +76,7 @@
                     <tr>
                        
                         <td class="fw-semibold">{{ $register->registernumber }}</td>
-                        <td>{{ $register->event->name ?? '-' }} ({{$register->event->eventdate)}})</td>
+                        <td>{{ $register->event->name ?? '-' }} ({{$register->event->eventdate}})</td>
                         <td>{{ number_format($register->total_price, 2) }}</td>
                         <td>
                             @if($register->status == 1)
