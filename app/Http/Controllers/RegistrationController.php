@@ -602,6 +602,7 @@ class RegistrationController extends Controller
             'nationality'  => $request->nationality,
             'meal_option'  => $request->meal_option,
             'dietary'      => $request->dietary,
+            'price'        => $request->participant_price ?? 0, // include participant pric
         ];
 
         /* ---------------------------------------------
@@ -624,7 +625,7 @@ class RegistrationController extends Controller
             if (Str::startsWith($key, 'accompany_first_name_')) {
                 $index = str_replace('accompany_first_name_', '', $key);
 
-                $accompanying[] = [
+                 $accompanying[] = [
                     'first_name'  => $request->input("accompany_first_name_$index"),
                     'last_name'   => $request->input("accompany_last_name_$index"),
                     'gender'      => $request->input("accompany_gender_$index"),
@@ -632,11 +633,10 @@ class RegistrationController extends Controller
                     'nationality' => $request->input("accompany_nationality_$index"),
                     'meal'        => $request->input("accompany_meal_$index"),
                     'dietary'     => $request->input("accompany_dietary_$index"),
-                    'dinner'      => true,
-                    'tours'       => [
-                        'helsinki'  => $request->has("accompany_tour1_$index"),
-                        'stockholm' => $request->has("accompany_tour2_$index"),
-                    ],
+                    'dinner'      => $request->has("accompany_dinner_$index") ? true : false,
+                    'tour1'       => $request->has("accompany_tour1_$index"),
+                    'tour2'       => $request->has("accompany_tour2_$index"),
+                    'price'       => $request->input("accompany_price_$index") ?? 0, // include price
                 ];
             }
         }
@@ -644,12 +644,13 @@ class RegistrationController extends Controller
         /* ---------------------------------------------
            5. PRE / POST DETAILS
         ---------------------------------------------*/
-        $prepost = [
+         $prepost = [
             'hotel_before'     => $request->has('hotelBefore'),
             'hotel_after'      => $request->has('hotelAfter'),
             'airport_pickup'   => $request->has('airportToHotel'),
             'airport_drop'     => $request->has('hotelToAirport'),
             'dinner_nights'    => $request->dinnerNights ?? 0,
+            'price'            => $request->prepost_price ?? 0, // include price if any
         ];
 
         /* ---------------------------------------------
@@ -672,10 +673,10 @@ class RegistrationController extends Controller
             'sub_total'           => $request->sub_total,
             'total_price'         => $request->total_price,
 
-            'participant_details'  => $participant,
-            'organization_details' => $organization,
-            'accompanying_details' => $accompanying,
-            'prepost_details'      => $prepost,
+            'participant_details'   => json_encode($participant),
+            'organization_details'  => json_encode($organization),
+            'accompanying_details'  => json_encode($accompanying),
+            'prepost_details'       => json_encode($prepost),
             'status'               => 1,
         ]);
 
