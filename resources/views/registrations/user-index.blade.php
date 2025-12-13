@@ -323,6 +323,13 @@
     font-size: 0.85rem;
 }
 
+.required-star {
+    color: #dc3545; /* Bootstrap danger */
+    margin-left: 4px;
+    font-weight: 600;
+}
+
+
 
 @media (max-width: 991px) {
     .step-item { min-width: 90px; width: 90px; }
@@ -1863,6 +1870,24 @@ function validateSection(container) {
 
     return valid;
 }
+
+document.querySelectorAll('[data-required="1"]').forEach(field => {
+
+    // Find label linked via "for"
+    let label = document.querySelector(`label[for="${field.id}"]`);
+
+    // Fallback → closest label
+    if (!label) {
+        label = field.closest('.mb-3, .form-group')?.querySelector('label');
+    }
+
+    if (label && !label.querySelector('.required-star')) {
+        const star = document.createElement('span');
+        star.className = 'required-star';
+        star.innerText = '*';
+        label.appendChild(star);
+    }
+});
 
 
 </script>
