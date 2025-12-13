@@ -661,7 +661,7 @@
                                 <div class="option-box d-flex justify-content-between align-items-center">
                                     <div class="radio-wrap">
                                         <input type="checkbox" name="participant_tour[]" class="tour-check" value="Sightseeing Tour – Stockholm" data-price="50" id="tour2">
-                                        <label for="tour2">Sightseeing Tour – Stockholm</label>
+                                        <label for="tour2">Sightseeing Tour - Stockholm</label>
                                     </div>
                                     <span class="price-text">€50</span>
                                 </div>
