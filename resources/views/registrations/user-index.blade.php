@@ -371,7 +371,7 @@
                             <div class="row g-3">
                                 <div class="col-md-6">
                                     <label class="form-label small fw-semibold">Congress Name</label>
-                                    <select name="event_id" id="event_id" class="form-control">
+                                    <select name="event_id" id="event_id" class="form-control" data-required="1">
                                         <option value="">Please Select Congress Name</option>
                                         @foreach($events as $event)
                                         <option value="{{ $event->id }}" 
@@ -1079,9 +1079,28 @@ prepostOptions.forEach(opt => {
     // Stepper controls
     document.addEventListener('click', function(e){
         if (e.target.matches('.next-btn') || e.target.closest('.next-btn')) {
+            // const btn = e.target.closest('.next-btn');
+            // const next = btn.getAttribute('data-next');
+            // current = next ? Number(next) : clamp(current + 1, 1, totalSteps);
+
+
             const btn = e.target.closest('.next-btn');
-            const next = btn.getAttribute('data-next');
-            current = next ? Number(next) : clamp(current + 1, 1, totalSteps);
+            if (!btn) return;
+
+            const step = Number(btn.dataset.step);
+            const stepContainer = document.getElementById(`step-${step}`);
+
+            if (!validateSection(stepContainer)) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Missing Required Fields',
+                    text: 'Please fill all required fields before continuing.'
+                });
+                return;
+            }
+
+            const next = btn.dataset.next;
+            current = next ? Number(next) : current + 1;
             updateStepper(current);
         }
 
@@ -1751,6 +1770,42 @@ document.getElementById('finalSubmitBtn').addEventListener('click', function () 
         });
     });
 });
+
+function validateSection(container) {
+
+    let valid = true;
+    let firstError = null;
+
+    container.querySelectorAll('[data-required="1"]').forEach(field => {
+
+        field.classList.remove('is-invalid');
+
+        // Checkbox / Radio
+        if (field.type === 'checkbox' || field.type === 'radio') {
+            const group = container.querySelectorAll(`input[name="${field.name}"]:checked`);
+            if (group.length === 0) {
+                valid = false;
+                field.classList.add('is-invalid');
+                firstError ??= field;
+            }
+            return;
+        }
+
+        // Normal input/select/textarea
+        if (!field.value || field.value.trim() === '') {
+            valid = false;
+            field.classList.add('is-invalid');
+            firstError ??= field;
+        }
+    });
+
+    if (!valid && firstError) {
+        firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    return valid;
+}
+
 
 </script>
 @endsection
