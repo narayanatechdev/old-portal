@@ -653,6 +653,8 @@ class RegistrationController extends Controller
             'price'            => $request->prepost_price ?? 0, // include price if any
         ];
 
+            $participantTours = $request->input('participant_tour', []);
+
         /* ---------------------------------------------
            6. MAIN REGISTRATION SAVE
         ---------------------------------------------*/
@@ -665,7 +667,7 @@ class RegistrationController extends Controller
             'reg_price'           => $request->reg_price,
             'accommodations_type' => $request->choose_accommodation_type,
             'accommodation_price' => $request->accommodation_price,
-
+            'participant_tours'   => json_encode($participantTours),
             'dinner_price'        => $request->dinner_price,
             'tour_price'          => $request->tour_price,
             'currency_type'       => 'EUR',

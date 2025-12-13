@@ -652,7 +652,7 @@
 
                                 <div class="option-box d-flex justify-content-between align-items-center">
                                     <div class="radio-wrap">
-                                        <input type="checkbox" name="tour[]" class="tour-check" value="Sightseeing Tour - Helsinki" data-price="50" id="tour1">
+                                        <input type="checkbox" name="participantTours[]" class="tour-check" value="Sightseeing Tour - Helsinki" data-price="50" id="tour1">
                                         <label for="tour1">Sightseeing Tour - Helsinki</label>
                                     </div>
                                     <span class="price-text">€50</span>
@@ -660,7 +660,7 @@
 
                                 <div class="option-box d-flex justify-content-between align-items-center">
                                     <div class="radio-wrap">
-                                        <input type="checkbox" name="tour[]" class="tour-check" value="Sightseeing Tour – Stockholm" data-price="50" id="tour2">
+                                        <input type="checkbox" name="participantTours[]" class="tour-check" value="Sightseeing Tour – Stockholm" data-price="50" id="tour2">
                                         <label for="tour2">Sightseeing Tour – Stockholm</label>
                                     </div>
                                     <span class="price-text">€50</span>
@@ -737,7 +737,7 @@
 
                                         <div class="option-box d-flex justify-content-between align-items-center">
                                             <div class="radio-wrap">
-                                                <input type="checkbox" class="tour-check" value="Sightseeing Tour - Stockholm" data-price="75" id="tour2" name="accompany_tour1_2">
+                                                <input type="checkbox" class="tour-check" value="Sightseeing Tour - Stockholm" data-price="75" id="tour2" name="accompany_tour2_1">
                                                 <label for="tour2">Sightseeing Tour - Stockholm</label>
                                             </div>
                                             <span class="price-text">€75</span>
