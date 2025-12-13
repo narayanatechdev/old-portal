@@ -1170,66 +1170,6 @@ prepostOptions.forEach(opt => {
         updateAccommodationCategory();
     }
 
-    
-
-    function updateSummary1() {
-        // --- Registration ---
-        const selectedReg = document.querySelector('input[name="registration_type"]:checked');
-        let regName = '—';
-        let regPrice = 0;
-
-        if (selectedReg) {
-            const box = selectedReg.closest('.option-box');
-            regName = box.querySelector('label').innerText;
-            regPrice = parseFloat(box.querySelector('.price-text').innerText.replace('€','')) || 0;
-        }
-
-        document.querySelector('.summary-regtype-txt').innerText = regName;
-        document.querySelector('.summary-price-txt').innerText = `€${regPrice}`;
-
-        // --- Accommodation ---
-        const selectedAcc = document.querySelector('input[name="choose_accommodation_type"]:checked');
-        let accName = '—';
-        let accPrice = 0;
-
-        if (selectedAcc) {
-            const box = selectedAcc.closest('.option-box');
-            accName = box.querySelector('label').innerText;
-            accPrice = parseFloat(box.querySelector('.price-text').innerText.replace('€','')) || 0;
-        }
-
-        document.querySelector('.summary-acctype-txt').innerText = accName;
-        document.querySelector('.summary-accprice-txt').innerText = `€${accPrice}`;
-
-     
-        // --- Tours ---
-        let tourTotal = 0;
-        let tourDetailsHTML = "";
-        document.querySelectorAll('#optional-add-ons input[type="checkbox"]').forEach(chk => {
-            if (chk.checked) {
-                const label = chk.labels[0].innerText;
-                const price = parseFloat(chk.closest('.option-box').querySelector('.price-text').innerText.replace('€','')) || 0;
-                tourTotal += price;
-
-                tourDetailsHTML += `
-                    <div class="d-flex justify-content-between">
-                        <span>${label}</span>
-                        <strong>€${price}</strong>
-                    </div>
-                `;
-            }
-        });
-        document.querySelector('.summary-tours-list').innerHTML = tourDetailsHTML;
-        document.querySelector('.summary-tourtotal-txt').innerText = `€${tourTotal}`;
-   
-
-        // --- Final Total ---
-        const total = regPrice + accPrice + tourTotal;
-        document.querySelector('.summary-total-txt').innerText = `€${total}`;
-        document.querySelector('.summary-inline-total').innerText = `€${total}`;
-        document.querySelector('.summary-inline-acctype').innerText = accName;
-    }
-
     // Stepper controls
     document.addEventListener('click', function(e){
         if (e.target.matches('.next-btn') || e.target.closest('.next-btn')) {
