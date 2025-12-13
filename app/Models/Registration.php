@@ -46,7 +46,10 @@ class Registration extends Model
         'participant_details',
         'organization_details',
         'accompanying_details',
-        'prepost_details'
+        'prepost_details',
+        'accompanying_price',
+        'participant_tours',
+        'sub_total'
     ];
 
     
