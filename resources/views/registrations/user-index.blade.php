@@ -491,7 +491,7 @@
 
                                     <div class="option-box">
                                         <div class="radio-wrap">
-                                            <input type="radio" name="registration_type" id="type1">
+                                            <input type="radio" name="registration_type" id="type1" value="Academic Participant">
                                             <label for="type1">Academic Participant</label>
                                         </div>
                                         <span class="price-text">€950</span>
@@ -499,7 +499,7 @@
 
                                     <div class="option-box">
                                         <div class="radio-wrap">
-                                            <input type="radio" name="registration_type" id="type2" checked>
+                                            <input type="radio" name="registration_type" id="type2" checked value="IAAM Member">
                                             <label for="type2">IAAM Member</label>
                                         </div>
                                         <span class="price-text">€850</span>
@@ -507,7 +507,7 @@
 
                                     <div class="option-box">
                                         <div class="radio-wrap">
-                                            <input type="radio" name="registration_type" id="type3">
+                                            <input type="radio" name="registration_type" id="type3" value="Student Participant">
                                             <label for="type3">Student Participant</label>
                                         </div>
                                         <span class="price-text">€750</span>
@@ -515,7 +515,7 @@
 
                                     <div class="option-box">
                                         <div class="radio-wrap">
-                                            <input type="radio" name="registration_type" id="type4">
+                                            <input type="radio" name="registration_type" id="type4" value="Company Participant">
                                             <label for="type4">Company Participant</label>
                                         </div>
                                         <span class="price-text">€1100</span>
@@ -529,21 +529,21 @@
 
                                     <div class="option-box none">
                                         <div class="radio-wrap">
-                                            <input type="radio" name="accommodation_type" id="accommodationType3" data-category="Family Accommodation" class="accommodation-category">
+                                            <input type="radio" name="accommodation_type" id="accommodationType3" data-category="Family Accommodation" class="accommodation-category" value="Family Accommodation">
                                             <label for="accommodationType3">Family Accommodation</label>
                                         </div>
                                     </div>
 
                                     <div class="option-box">
                                         <div class="radio-wrap">
-                                            <input type="radio" name="accommodation_type" id="accommodationType1" data-category="Shared Room (With same gender)" class="accommodation-category">
+                                            <input type="radio" name="accommodation_type" id="accommodationType1" data-category="Shared Room (With same gender)" class="accommodation-category" value="Shared Room (With same gender)">
                                             <label for="accommodationType1">Shared Room (With same gender)</label>
                                         </div>
                                     </div>
 
                                     <div class="option-box">
                                         <div class="radio-wrap">
-                                            <input type="radio" name="accommodation_type" id="accommodationType2" data-category="Single Room" class="accommodation-category">
+                                            <input type="radio" name="accommodation_type" id="accommodationType2" data-category="Single Room" class="accommodation-category" value="Single Room">
                                             <label for="accommodationType2">Single Room</label>
                                         </div>
                                     </div>
@@ -554,21 +554,21 @@
                                 <div id="shared" class="registration-type-wrapper">
                                     <div class="option-box">
                                         <div class="radio-wrap">
-                                            <input type="radio" name="choose_accommodation_type" id="chooseaccommodationType1">
+                                            <input type="radio" name="choose_accommodation_type" id="chooseaccommodationType1" value="Economy Room">
                                             <label for="chooseaccommodationType1">Economy Room</label>
                                         </div>
                                         <span class="price-text">€100/night</span>
                                     </div>
                                     <div class="option-box">
                                         <div class="radio-wrap">
-                                            <input type="radio" name="choose_accommodation_type" id="chooseaccommodationType2">
+                                            <input type="radio" name="choose_accommodation_type" id="chooseaccommodationType2" value="Inside Room">
                                             <label for="chooseaccommodationType2">Inside Room</label>
                                         </div>
                                         <span class="price-text">€150/night</span>
                                     </div>
                                     <div class="option-box">
                                         <div class="radio-wrap">
-                                            <input type="radio" name="choose_accommodation_type" id="chooseaccommodationType3">
+                                            <input type="radio" name="choose_accommodation_type" id="chooseaccommodationType3" value="Seaside Room">
                                             <label for="chooseaccommodationType3">Seaside Room</label>
                                         </div>
                                         <span class="price-text">€250/night</span>
@@ -578,35 +578,35 @@
                                 <div id="single" class="registration-type-wrapper">
                                     <div class="option-box">
                                         <div class="radio-wrap">
-                                            <input type="radio" name="choose_accommodation_type" id="chooseaccommodationType4">
+                                            <input type="radio" name="choose_accommodation_type" id="chooseaccommodationType4" value="Economy Room">
                                             <label for="chooseaccommodationType4">Economy Room</label>
                                         </div>
                                         <span class="price-text">€250/night</span>
                                     </div>
                                     <div class="option-box">
                                         <div class="radio-wrap">
-                                            <input type="radio" name="choose_accommodation_type" id="chooseaccommodationType5">
+                                            <input type="radio" name="choose_accommodation_type" id="chooseaccommodationType5" value="Inside Room">
                                             <label for="chooseaccommodationType5">Inside Room</label>
                                         </div>
                                         <span class="price-text">€350/night</span>
                                     </div>
                                     <div class="option-box">
                                         <div class="radio-wrap">
-                                            <input type="radio" name="choose_accommodation_type" id="chooseaccommodationType6">
+                                            <input type="radio" name="choose_accommodation_type" id="chooseaccommodationType6" value="Seaside Room">
                                             <label for="chooseaccommodationType6">Seaside Room</label>
                                         </div>
                                         <span class="price-text">€450/night</span>
                                     </div>
                                     <div class="option-box">
                                         <div class="radio-wrap">
-                                            <input type="radio" name="choose_accommodation_type" id="chooseaccommodationType7">
+                                            <input type="radio" name="choose_accommodation_type" id="chooseaccommodationType7" value="Premium Room">
                                             <label for="chooseaccommodationType7">Premium Room</label>
                                         </div>
                                         <span class="price-text">€550/night</span>
                                     </div>
                                     <div class="option-box">
                                         <div class="radio-wrap">
-                                            <input type="radio" name="choose_accommodation_type" id="chooseaccommodationType8">
+                                            <input type="radio" name="choose_accommodation_type" id="chooseaccommodationType8" value="Suite">
                                             <label for="chooseaccommodationType8">Suite</label>
                                         </div>
                                         <span class="price-text">€550/night</span>
@@ -616,21 +616,21 @@
                                  <div id="family" class="registration-type-wrapper">
                                     <div class="option-box">
                                         <div class="radio-wrap">
-                                            <input type="radio" name="choose_accommodation_type" id="chooseaccommodationType9">
+                                            <input type="radio" name="choose_accommodation_type" id="chooseaccommodationType9" value="Economy Room">
                                             <label for="chooseaccommodationType9">Economy Room</label>
                                         </div>
                                         <span class="price-text">€400/night</span>
                                     </div>
                                     <div class="option-box">
                                         <div class="radio-wrap">
-                                            <input type="radio" name="choose_accommodation_type" id="chooseaccommodationType10">
+                                            <input type="radio" name="choose_accommodation_type" id="chooseaccommodationType10" value="Inside Room">
                                             <label for="chooseaccommodationType10">Inside Room</label>
                                         </div>
                                         <span class="price-text">€450/night</span>
                                     </div>
                                     <div class="option-box">
                                         <div class="radio-wrap">
-                                            <input type="radio" name="choose_accommodation_type" id="chooseaccommodationType11">
+                                            <input type="radio" name="choose_accommodation_type" id="chooseaccommodationType11" value="Seaside Room">
                                             <label for="chooseaccommodationType11">Seaside Room</label>
                                         </div>
                                         <span class="price-text">€550/night</span>
@@ -640,7 +640,7 @@
                                 <div id="dinner" class="registration-type-wrapper">
                                     <div class="option-box pe-none">
                                         <div class="radio-wrap">
-                                            <input type="checkbox" name="choosedinner" id="choosedinner" checked disabled>
+                                            <input type="checkbox" name="choosedinner" id="choosedinner" checked disabled value="">
                                             <label for="choosedinner">Dinner (Mandatory)</label>
                                         </div>
                                         <span class="price-text">€75/night</span>
@@ -652,7 +652,7 @@
 
                                 <div class="option-box d-flex justify-content-between align-items-center">
                                     <div class="radio-wrap">
-                                        <input type="checkbox" class="tour-check" value="Sightseeing Tour - Helsinki" data-price="50" id="tour1">
+                                        <input type="checkbox" name="tour[]" class="tour-check" value="Sightseeing Tour - Helsinki" data-price="50" id="tour1">
                                         <label for="tour1">Sightseeing Tour - Helsinki</label>
                                     </div>
                                     <span class="price-text">€50</span>
@@ -660,7 +660,7 @@
 
                                 <div class="option-box d-flex justify-content-between align-items-center">
                                     <div class="radio-wrap">
-                                        <input type="checkbox" class="tour-check" value="Sightseeing Tour – Stockholm" data-price="50" id="tour2">
+                                        <input type="checkbox" name="tour[]" class="tour-check" value="Sightseeing Tour – Stockholm" data-price="50" id="tour2">
                                         <label for="tour2">Sightseeing Tour – Stockholm</label>
                                     </div>
                                     <span class="price-text">€50</span>

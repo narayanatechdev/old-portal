@@ -678,11 +678,13 @@ class RegistrationController extends Controller
             'prepost_details'      => $prepost,
             'status'               => 1,
         ]);
-        DB::commit();
-        return response()->json([
-            'success' => true,
-            'invoice_url' => route('stripe.invoices.view', $registration->id)
-        ]);
+
+            DB::commit();
+            return response()->json([
+                'success' => true,
+                'invoice_url' => route('invoice.show', $registration->id)
+            ]);
+
         } catch (\Throwable $e) {
 
             DB::rollBack();
