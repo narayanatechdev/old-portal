@@ -293,18 +293,30 @@
     font-weight: 700 !important;
     color: #143f60;
 }
+ 
+#pageLoader{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(255,255,255,0.85);
+    z-index:9999;
+    align-items:center;
+    justify-content:center;"
+}
 
-
-    @media (max-width: 991px) {
-        .step-item { min-width: 90px; width: 90px; }
-        .stepper .step-wrapper { gap: 6px; }
-        .step-line { width: 40px; }
-    }
-
+@media (max-width: 991px) {
+    .step-item { min-width: 90px; width: 90px; }
+    .stepper .step-wrapper { gap: 6px; }
+    .step-line { width: 40px; }
+}
 </style>
-
 <div class="container py-5">
-
+    <div id="pageLoader">
+        <div class="text-center">
+            <div class="spinner-border text-primary mb-3"></div>
+            <div class="fw-semibold">Saving registration…</div>
+        </div>
+    </div>
     <h4 class="text-center fw-semibold mb-1">IAAM Conference Registration</h4>
     <p class="text-center text-muted mb-4">Complete your registration in 5 simple steps</p>
 
@@ -1763,6 +1775,38 @@ function updateReviewPage() {
     document.querySelector('.review-adminfee').innerText = document.querySelector('.summary-adminfee-txt').innerText;
     document.querySelector('.review-grandtotal').innerText = document.querySelector('.summary-total-txt').innerText;
 }
+
+document.getElementById('registrationForm').addEventListener('submit', function (e) {
+    e.preventDefault(); // stop refresh
+
+    const loader = document.getElementById('pageLoader');
+    loader.style.display = 'flex';
+
+    const formData = new FormData(this);
+
+    fetch(this.action, {
+        method: 'POST',
+        headers: {
+            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+        },
+        body: formData
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.success) {
+            window.location.href = data.invoice_url;
+        } else {
+            alert(data.message || 'Something went wrong');
+            loader.style.display = 'none';
+        }
+    })
+    .catch(err => {
+        console.error(err);
+        alert('Server error');
+        loader.style.display = 'none';
+    });
+});
+
 
 </script>
 @endsection
