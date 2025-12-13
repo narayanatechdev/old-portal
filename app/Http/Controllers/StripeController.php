@@ -55,7 +55,7 @@ class StripeController extends Controller
     /**
      * List all invoices for authenticated user
      */
-    public function invoices()
+    public function invoices(Request $request)
     {
 
          $query = Registration::query()->latest();
