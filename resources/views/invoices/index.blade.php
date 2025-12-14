@@ -1,6 +1,45 @@
 @extends('layouts.afterlogin')
 
 @section('content')
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    document.body.addEventListener('click', function (e) {
+
+        const btn = e.target.closest('.view-details');
+        if (!btn) return;
+
+        e.preventDefault();
+
+        const id = btn.dataset.id;
+        const modalEl = document.getElementById('detailsModal');
+
+        if (!modalEl) {
+            console.error('detailsModal not found');
+            return;
+        }
+
+        const modal = new bootstrap.Modal(modalEl);
+
+        fetch(`/registrations/${id}/details`)
+            .then(res => {
+                if (!res.ok) throw new Error('Failed to load');
+                return res.text();
+            })
+            .then(html => {
+                document.getElementById('detailsContent').innerHTML = html;
+                modal.show();
+            })
+            .catch(err => {
+                console.error(err);
+                document.getElementById('detailsContent').innerHTML =
+                    '<div class="alert alert-danger">Failed to load details</div>';
+                modal.show();
+            });
+    });
+
+});
+</script>
 <div class="container-fluid py-3 content-wrapper">
 
     <!-- Page Header -->
@@ -131,45 +170,3 @@
     </div>
 </div>
 @endsection
-
-@push('scripts')
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-
-    document.body.addEventListener('click', function (e) {
-
-        const btn = e.target.closest('.view-details');
-        if (!btn) return;
-
-        e.preventDefault();
-
-        const id = btn.dataset.id;
-        const modalEl = document.getElementById('detailsModal');
-
-        if (!modalEl) {
-            console.error('detailsModal not found');
-            return;
-        }
-
-        const modal = new bootstrap.Modal(modalEl);
-
-        fetch(`/registrations/${id}/details`)
-            .then(res => {
-                if (!res.ok) throw new Error('Failed to load');
-                return res.text();
-            })
-            .then(html => {
-                document.getElementById('detailsContent').innerHTML = html;
-                modal.show();
-            })
-            .catch(err => {
-                console.error(err);
-                document.getElementById('detailsContent').innerHTML =
-                    '<div class="alert alert-danger">Failed to load details</div>';
-                modal.show();
-            });
-    });
-
-});
-</script>
-@endpush
