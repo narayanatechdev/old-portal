@@ -904,7 +904,7 @@ class RegistrationController extends Controller
     {
         $registration = Registration::findOrFail($id);
 
-        return view('invoices.partials.details', compact('registration'));
+        return view('registrations.partials.details', compact('registration'));
     }
 
 }
