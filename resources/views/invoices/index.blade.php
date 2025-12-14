@@ -40,15 +40,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
  
-    document.addEventListener('click', function (e) {
-    if (e.target.matches('.btn-close')) {
-        const modalEl = document.getElementById('detailsModal');
-        const modalInstance = bootstrap.Modal.getInstance(modalEl);
-        if (modalInstance) {
-            modalInstance.hide();
-        }
-    }
-});
+   
 
    
 
