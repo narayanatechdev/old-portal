@@ -38,6 +38,13 @@ document.addEventListener('DOMContentLoaded', function () {
             });
     });
 
+    document.getElementById('closeModal').addEventListener('click', () => {
+        bootstrap.Modal.getInstance(
+            document.getElementById('detailsModal')
+        ).hide();
+    });
+   
+
 });
 </script>
 <div class="container-fluid py-3 content-wrapper">
