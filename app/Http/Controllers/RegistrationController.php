@@ -900,11 +900,17 @@ class RegistrationController extends Controller
         }
     }
 
-     public function details($id)
+    public function details($id)
     {
         $registration = Registration::findOrFail($id);
 
-        return view('registrations.partials.details', compact('registration'));
+        return view('registrations.partials.review-modal', [
+            'registration'     => $registration,
+            'participant'      => json_decode($registration->participant_details, true) ?? [],
+            'organization'     => json_decode($registration->organization_details, true) ?? [],
+            'accompanying'     => json_decode($registration->accompanying_details, true) ?? [],
+            'participantTours' => json_decode($registration->participant_tours, true) ?? [],
+            'prepost'          => json_decode($registration->prepost_details, true) ?? [],
+        ]);
     }
-
 }
