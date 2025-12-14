@@ -675,8 +675,8 @@ class RegistrationController extends Controller
                 'meal'        => $request->input("accompany_meal_$index"),
                 'dietary'     => $request->input("accompany_dietary_$index"),
                 'dinner'      => $request->boolean("accompany_dinner_$index"),
-                'tour1'       => $request->boolean("accompany_tour1_$index"),
-                'tour2'       => $request->boolean("accompany_tour2_$index"),
+                'tour1'       => $request->input("accompany_tour1_$index"),
+                'tour2'       => $request->input("accompany_tour2_$index"),
             ];
         }
 
