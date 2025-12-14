@@ -286,6 +286,8 @@
     margin-left: 10px;
     color: #1c73b8;
     cursor: pointer;
+    float: right;
+    text-decoration: none;
 }
 
 .total-amount-text {
