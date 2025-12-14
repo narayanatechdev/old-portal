@@ -799,7 +799,7 @@
 
                                 <div class="form-check mb-1">
                                     <input class="form-check-input prepost-opt" type="checkbox"
-                                        id="nightBefore" data-label="Hotel Before" data-price="150">
+                                        id="nightBefore" data-label="Hotel Before" data-price="150" name="hotelBefore">
                                     <label class="form-check-label" for="nightBefore">
                                         Night Before the Event (€150)
                                     </label>
@@ -807,7 +807,7 @@
 
                                 <div class="form-check mb-2">
                                     <input class="form-check-input prepost-opt" type="checkbox"
-                                        id="nightAfter" data-label="Hotel After" data-price="150">
+                                        id="nightAfter" data-label="Hotel After" data-price="150" name="hotelAfter">
                                     <label class="form-check-label" for="nightAfter">
                                         Night After the Event (€150)
                                     </label>
@@ -829,7 +829,7 @@
 
                                 <div class="form-check mb-1">
                                     <input class="form-check-input prepost-opt" type="checkbox"
-                                        id="airportToHotel" data-label="Airport to Hotel" data-price="40">
+                                        id="airportToHotel" data-label="Airport to Hotel" data-price="40" name="airportToHotel">
                                     <label class="form-check-label" for="airportToHotel">
                                         From Airport to Hotel (€40)
                                     </label>
@@ -837,7 +837,7 @@
 
                                 <div class="form-check mb-2">
                                     <input class="form-check-input prepost-opt" type="checkbox"
-                                        id="hotelToAirport" data-label="Hotel to Airport" data-price="40">
+                                        id="hotelToAirport" data-label="Hotel to Airport" data-price="40" name="hotelToAirport">
                                     <label class="form-check-label" for="hotelToAirport">
                                         From Hotel to Airport (€40)
                                     </label>
