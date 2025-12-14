@@ -38,11 +38,17 @@ document.addEventListener('DOMContentLoaded', function () {
             });
     });
 
-    document.getElementById('closeModal').addEventListener('click', () => {
-        bootstrap.Modal.getInstance(
-            document.getElementById('detailsModal')
-        ).hide();
-    });
+ 
+    document.addEventListener('click', function (e) {
+    if (e.target.matches('.btn-close')) {
+        const modalEl = document.getElementById('detailsModal');
+        const modalInstance = bootstrap.Modal.getInstance(modalEl);
+        if (modalInstance) {
+            modalInstance.hide();
+        }
+    }
+});
+
    
 
 });
