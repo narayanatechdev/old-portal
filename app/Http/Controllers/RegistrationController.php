@@ -631,26 +631,53 @@ class RegistrationController extends Controller
         /* ---------------------------------------------
            4. ACCOMPANYING PERSONS (STEP 4)
         ---------------------------------------------*/
+        // $accompanying = [];
+
+        // foreach ($request->all() as $key => $value) {
+        //     if (Str::startsWith($key, 'accompany_first_name_')) {
+        //         $index = str_replace('accompany_first_name_', '', $key);
+
+        //          $accompanying[] = [
+        //             'first_name'  => $request->input("accompany_first_name_$index"),
+        //             'last_name'   => $request->input("accompany_last_name_$index"),
+        //             'gender'      => $request->input("accompany_gender_$index"),
+        //             'dob'         => $request->input("accompany_dob_$index"),
+        //             'nationality' => $request->input("accompany_nationality_$index"),
+        //             'meal'        => $request->input("accompany_meal_$index"),
+        //             'dietary'     => $request->input("accompany_dietary_$index"),
+        //             'dinner'      => $request->has("accompany_dinner_$index") ? true : false,
+        //             'tour1'       => $request->has("accompany_tour1_$index"),
+        //             'tour2'       => $request->has("accompany_tour2_$index")
+        //         ];
+        //     }
+        // }
+
         $accompanying = [];
 
-        foreach ($request->all() as $key => $value) {
-            if (Str::startsWith($key, 'accompany_first_name_')) {
-                $index = str_replace('accompany_first_name_', '', $key);
+        $indexes = collect($request->keys())
+            ->filter(fn ($key) => Str::startsWith($key, 'accompany_first_name_'))
+            ->map(fn ($key) => (int) str_replace('accompany_first_name_', '', $key))
+            ->unique();
 
-                 $accompanying[] = [
-                    'first_name'  => $request->input("accompany_first_name_$index"),
-                    'last_name'   => $request->input("accompany_last_name_$index"),
-                    'gender'      => $request->input("accompany_gender_$index"),
-                    'dob'         => $request->input("accompany_dob_$index"),
-                    'nationality' => $request->input("accompany_nationality_$index"),
-                    'meal'        => $request->input("accompany_meal_$index"),
-                    'dietary'     => $request->input("accompany_dietary_$index"),
-                    'dinner'      => $request->has("accompany_dinner_$index") ? true : false,
-                    'tour1'       => $request->has("accompany_tour1_$index"),
-                    'tour2'       => $request->has("accompany_tour2_$index"),
-                    'price'       => $request->input("accompany_price_$index") ?? 0, // include price
-                ];
+        foreach ($indexes as $index) {
+
+            // Skip empty cards
+            if (!$request->filled("accompany_first_name_$index")) {
+                continue;
             }
+
+            $accompanying[] = [
+                'first_name'  => $request->input("accompany_first_name_$index"),
+                'last_name'   => $request->input("accompany_last_name_$index"),
+                'gender'      => $request->input("accompany_gender_$index"),
+                'dob'         => $request->input("accompany_dob_$index"),
+                'nationality' => $request->input("accompany_nationality_$index"),
+                'meal'        => $request->input("accompany_meal_$index"),
+                'dietary'     => $request->input("accompany_dietary_$index"),
+                'dinner'      => $request->boolean("accompany_dinner_$index"),
+                'tour1'       => $request->boolean("accompany_tour1_$index"),
+                'tour2'       => $request->boolean("accompany_tour2_$index"),
+            ];
         }
 
         /* ---------------------------------------------
