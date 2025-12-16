@@ -161,7 +161,7 @@
                         <script src="https://js.stripe.com/v3/"></script>
 
                         <script>
-                        document.getElementById('payNowBtn').addEventListener('click', function () {
+                        document.getElementById('payNowButton').addEventListener('click', function () {
 
                             const registerId = this.dataset.register;
 
