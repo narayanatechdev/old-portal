@@ -158,8 +158,39 @@
                         <!-- Payment Error (hidden by default) -->
                         <div id="paymentError" class="alert alert-danger mb-4" style="display: none;"></div>
                         
-                        <!-- Stripe.js Script -->
                         <script src="https://js.stripe.com/v3/"></script>
+
+                        <script>
+                        document.getElementById('payNowBtn').addEventListener('click', function () {
+
+                            const registerId = this.dataset.register;
+
+                            fetch(`/stripe/checkout/${registerId}`, {
+                                method: 'POST',
+                                headers: {
+                                    'X-CSRF-TOKEN': document
+                                        .querySelector('meta[name="csrf-token"]')
+                                        .getAttribute('content'),
+                                    'Accept': 'application/json'
+                                }
+                            })
+                            .then(res => res.json())
+                            .then(data => {
+                                if (data.id) {
+                                    const stripe = Stripe("{{ config('stripe.public_key') }}");
+                                    stripe.redirectToCheckout({ sessionId: data.id });
+                                } else {
+                                    alert('Unable to start payment');
+                                }
+                            })
+                            .catch(err => {
+                                console.error(err);
+                                alert('Payment error');
+                            });
+                        });
+                        </script>
+                        <!-- Stripe.js Script -->
+                        {{-- <script src="https://js.stripe.com/v3/"></script>
                         <script>
                             document.getElementById('payNowButton').addEventListener('click', function() {
                                 const button = this;
@@ -210,7 +241,7 @@
                                     loadingIndicator.style.display = 'none';
                                 });
                             });
-                        </script>
+                        </script> --}}
                     @endif
                     
                     <!-- Invoice Details -->

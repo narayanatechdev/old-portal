@@ -201,6 +201,8 @@ Route::get('/invoices-search', [StripeController::class, 'searchInvoice'])->name
 // Payment processing
 Route::post('/create-checkout-session/{register}', [StripeController::class, 'createCheckoutSession'])
      ->name('stripe.create-checkout-session');
+Route::post('/stripe/checkout/{register}',[StripeController::class, 'createCheckoutSession'])->name('stripe.create-checkout-session');
+
 Route::get('/payment-success/{register}', [StripeController::class, 'paymentSuccess'])
      ->name('payment.success');
 Route::get('/payment-cancel/{register}', [StripeController::class, 'paymentCancel'])
@@ -234,6 +236,5 @@ Route::get('/abstracts/{id}/export', [AbstractController::class, 'exportWord'])-
 Route::get('/set-password', [SetPasswordController::class, 'showSetPasswordForm'])->name('password.set');
 Route::post('/set-password', [SetPasswordController::class, 'setPassword'])->name('password.set.post');
 Route::put('/abstracts/{id}/revoke', [AbstractController::class, 'revoke'])->name('abstract.revoke');
-Route::post('/stripe/checkout/{register}',[StripeController::class, 'createCheckoutSession'])->name('stripe.create-checkout-session');
 
 require __DIR__.'/auth.php';
