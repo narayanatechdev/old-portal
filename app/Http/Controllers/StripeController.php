@@ -168,16 +168,19 @@ class StripeController extends Controller
                 /* --------------------------------------------
                     SAVE TRANSACTION
                 -------------------------------------------- */
-                Transaction::create([
-                    'registration_id' => $registration->id,
-                    'user_id' => $registration->user_id,
-                    'invoice_id' => $registration->registernumber,
-                    'session_id' => $session->id,
-                    'amount' => $amount,
-                    'currency' => $registration->currency_type ?? 'EUR',
-                    'status' => 'PENDING',
-                    'gateway' => $gateway,
+               Transaction::create([
+                'registration_id' => $registration->id,
+                'user_id'         => $registration->user_id,
+                'invoice_id'      => $registration->registernumber,
+
+                'session_id'      => $session->id,
+                'amount'          => $amount,
+                'currency'        => $registration->currency_type ?? 'EUR',
+
+                'status'          => 'PENDING',
+                'gateway'         => $gateway,
                 ]);
+
 
                 return response()->json([
                     'id' => $session->id
