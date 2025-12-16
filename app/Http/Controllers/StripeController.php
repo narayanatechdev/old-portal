@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Stripe\Stripe;
 use App\Models\Registration;
 use App\Models\Transaction;
 use App\Models\Event;
@@ -9,6 +10,7 @@ use Illuminate\Http\Request;
 use Stripe\StripeClient;
 use Stripe\Exception\ApiErrorException;
 use Illuminate\Support\Facades\Log;
+
 
 class StripeController extends Controller
 {
@@ -94,22 +96,47 @@ class StripeController extends Controller
     /**
      * Create Stripe Checkout Session with automatic gateway selection
      */
-    public function createCheckoutSession(Request $request, $register)
-    {
-        $registration = Registration::with(['user', 'event'])->findOrFail($register);
+        public function createCheckoutSession(Request $request, $register)
+        {
+            $registration = Registration::with(['user', 'event'])->findOrFail($register);
 
-        // Determine gateway based on event's invoice_type
-        $gateway = $this->determineGateway($registration);
+            /* --------------------------------------------
+                PREVENT DOUBLE PAYMENT
+            -------------------------------------------- */
+            if ($registration->status == 1) {
+                return response()->json([
+                    'error' => 'Invoice already paid'
+                ], 400);
+            }
 
-        try {
-            $productName = $registration->reg_name ?? 'Registration #' . $registration->registernumber;
-            $productName = empty(trim($productName)) ? 'Registration #' . $registration->registernumber : $productName;
+            /* --------------------------------------------
+                SELECT STRIPE GATEWAY
+            -------------------------------------------- */
+            $gateway = $registration->event->invoice_type == 1 ? 1 : 2;
 
-            $totalPrice = $registration->total_price;
+            $secretKey = $gateway == 1
+                ? config('stripe.gateway1.secret_key')
+                : config('stripe.gateway2.secret_key');
 
-            if ($totalPrice) {
-                $session = $this->stripeGateways[$gateway]->checkout->sessions->create([
+            Stripe::setApiKey($secretKey);
+
+            try {
+                $amount = (float) $registration->total_price;
+
+                if ($amount <= 0) {
+                    return response()->json(['error' => 'Invalid amount'], 400);
+                }
+
+                $productName = $registration->reg_name
+                    ?: 'Registration #' . $registration->registernumber;
+
+                /* --------------------------------------------
+                    CREATE STRIPE SESSION
+                -------------------------------------------- */
+                $session = \Stripe\Checkout\Session::create([
                     'payment_method_types' => ['card'],
+                    'mode' => 'payment',
+
                     'line_items' => [[
                         'price_data' => [
                             'currency' => strtolower($registration->currency_type ?? 'eur'),
@@ -117,74 +144,58 @@ class StripeController extends Controller
                                 'name' => $productName,
                                 'description' => 'Invoice #' . $registration->registernumber,
                             ],
-                            'unit_amount_decimal' => number_format($totalPrice * 100, 0, '.', ''),
+                            'unit_amount' => (int) round($amount * 100),
                         ],
                         'quantity' => 1,
                     ]],
-                    'mode' => 'payment',
-                    'success_url' => route('payment.success', ['register' => $register]) . '?session_id={CHECKOUT_SESSION_ID}',
-                    'cancel_url' => route('payment.cancel', ['register' => $register]),
+
                     'customer_email' => $registration->user->email,
+
+                    'success_url' => route('payment.success', $registration->id)
+                        . '?session_id={CHECKOUT_SESSION_ID}',
+
+                    'cancel_url' => route('payment.cancel', $registration->id),
+
+                    /* 🔑 VERY IMPORTANT (Webhook use) */
                     'metadata' => [
-                        'invoice_id' => $registration->registernumber,
-                        'user_id' => auth()->id(),
                         'registration_id' => $registration->id,
+                        'registernumber' => $registration->registernumber,
+                        'user_id' => $registration->user_id,
                         'gateway' => $gateway,
                     ],
                 ]);
 
-                $transactionData = [
-                    'date' => now(),
-                    'status' => 'PENDING',
-                    'session_id' => $session->id,
-                    'intent_id' => '',
-                    'amount' => $totalPrice,
-                    'currency' => $registration->currency_type ?? 'EUR',
-                    'name' => $registration->user->name ?? 'User',
-                    'invoice_id' => $registration->registernumber,
-                    'email' => $registration->user->email,
+                /* --------------------------------------------
+                    SAVE TRANSACTION
+                -------------------------------------------- */
+                Transaction::create([
                     'registration_id' => $registration->id,
-                    'user_id' => auth()->id(),
-                    'gateway' => $gateway,
-                ];
-
-                $transaction = Transaction::create($transactionData);
-
-                activity()
-                    ->performedOn($registration)
-                    ->causedBy(auth()->user())
-                    ->withProperties([
-                        'session_id' => $session->id,
-                        'amount' => $totalPrice,
-                        'currency' => $registration->currency_type ?? 'EUR',
-                        'invoice_id' => $registration->registernumber,
-                        'gateway' => $gateway,
-                    ])
-                    ->log('Checkout session created');
-
-                return response()->json(['id' => $session->id]);
-            }
-
-            return response()->json(['error' => 'Invalid amount'], 400);
-        } catch (ApiErrorException $e) {
-            Log::error("Stripe API Error (gateway{$gateway}): " . $e->getMessage());
-
-            activity()
-                ->performedOn($registration)
-                ->causedBy(auth()->user())
-                ->withProperties([
-                    'error' => $e->getMessage(),
+                    'user_id' => $registration->user_id,
                     'invoice_id' => $registration->registernumber,
+                    'session_id' => $session->id,
+                    'amount' => $amount,
+                    'currency' => $registration->currency_type ?? 'EUR',
+                    'status' => 'PENDING',
                     'gateway' => $gateway,
-                ])
-                ->log('Stripe API error during checkout');
+                ]);
 
-            return response()->json([
-                'error' => 'Payment processing failed',
-                'message' => $e->getMessage()
-            ], 500);
+                return response()->json([
+                    'id' => $session->id
+                ]);
+
+            } catch (ApiErrorException $e) {
+
+                Log::error('Stripe Checkout Error', [
+                    'registration_id' => $registration->id,
+                    'error' => $e->getMessage(),
+                ]);
+
+                return response()->json([
+                    'error' => 'Stripe error',
+                    'message' => $e->getMessage(),
+                ], 500);
+            }
         }
-    }
 
     /**
      * Handle successful payment with gateway from metadata

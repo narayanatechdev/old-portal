@@ -1,14 +1,13 @@
 <?php
-
 return [
     'gateway1' => [
-        'secret_key' => env('STRIPE_SECRET_KEY_1'),
-        'public_key' => env('STRIPE_PUBLIC_KEY_1'),
-        'webhook_secret' => env('STRIPE_WEBHOOK_SECRET_1'),
+        'public_key' => env('STRIPE_GATEWAY1_PUBLIC_KEY'),
+        'secret_key' => env('STRIPE_GATEWAY1_SECRET_KEY'),
+        'webhook_secret' => env('STRIPE_GATEWAY1_WEBHOOK_SECRET'),
     ],
     'gateway2' => [
-        'secret_key' => env('STRIPE_SECRET_KEY_2'),
-        'public_key' => env('STRIPE_PUBLIC_KEY_2'),
-        'webhook_secret' => env('STRIPE_WEBHOOK_SECRET_2'),
+        'public_key' => env('STRIPE_GATEWAY2_PUBLIC_KEY'),
+        'secret_key' => env('STRIPE_GATEWAY2_SECRET_KEY'),
+        'webhook_secret' => env('STRIPE_GATEWAY2_WEBHOOK_SECRET'),
     ],
 ];
