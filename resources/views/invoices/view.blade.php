@@ -190,7 +190,7 @@
                         });
                         </script> --}}
                         <!-- Stripe.js Script -->
-                       <script src="https://js.stripe.com/v3/"></script>
+                       {{-- <script src="https://js.stripe.com/v3/"></script>
 
                         <script>
                         document.addEventListener('DOMContentLoaded', function () {
@@ -244,7 +244,63 @@
                             });
 
                         });
-                        </script>
+                        </script> --}}
+
+                        <script src="https://js.stripe.com/v3/"></script>
+<script>
+document.getElementById('payNowButton').addEventListener('click', function () {
+
+    const button = this;
+    const loading = document.getElementById('paymentLoading');
+    const errorBox = document.getElementById('paymentError');
+
+    button.style.display = 'none';
+    loading.style.display = 'block';
+    errorBox.style.display = 'none';
+
+    fetch("{{ route('stripe.create-checkout-session', $registration->id) }}", {
+        method: 'POST',
+        headers: {
+            'X-CSRF-TOKEN': '{{ csrf_token() }}',
+            'Accept': 'application/json'
+        }
+    })
+    .then(res => res.json())
+    .then(data => {
+
+        /* ❌ ERROR FROM BACKEND */
+        if (!data.id) {
+            throw new Error(data.error || 'Invalid Stripe response');
+        }
+
+        const invoiceType = {{ $registration->event->invoice_type ?? 2 }};
+        const publicKey = invoiceType === 1
+            ? "{{ config('stripe.gateway1.public_key') }}"
+            : "{{ config('stripe.gateway2.public_key') }}";
+
+        const stripe = Stripe(publicKey);
+
+        return stripe.redirectToCheckout({
+            sessionId: data.id
+        });
+    })
+    .then(result => {
+        if (result && result.error) {
+            throw new Error(result.error.message);
+        }
+    })
+    .catch(err => {
+        console.error(err);
+
+        errorBox.innerText = err.message || 'Payment failed';
+        errorBox.style.display = 'block';
+
+        button.style.display = 'block';
+        loading.style.display = 'none';
+    });
+});
+</script>
+
 
                     @endif
                     
