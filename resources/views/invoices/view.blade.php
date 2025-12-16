@@ -163,7 +163,7 @@
                         <script>
                         document.getElementById('payNowButton').addEventListener('click', function () {
 
-                            const registerId = this.dataset.register;
+                            const registerId = $registration->id;
 
                             fetch(`/stripe/checkout/${registerId}`, {
                                 method: 'POST',
