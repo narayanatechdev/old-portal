@@ -19,9 +19,9 @@ class StripeController extends Controller
     public function __construct()
     {
         // Initialize both gateways
-        $this->stripeGateways = [
-            1 => new StripeClient(config('stripe.gateway1.secret_key')), // invoice_type 1 uses gateway1
-            2 => new StripeClient(config('stripe.gateway2.secret_key')), // invoice_type 2 uses gateway2
+         $this->stripeGateways = [
+            1 => new StripeClient(config('stripe.gateway1.secret_key')),
+            2 => new StripeClient(config('stripe.gateway2.secret_key')),
         ];
     }
 
