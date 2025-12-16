@@ -160,7 +160,7 @@
                         
                         <script src="https://js.stripe.com/v3/"></script>
 
-                        <script>
+                        {{-- <script>
                         document.getElementById('payNowButton').addEventListener('click', function () {
 
                             const registerId = $registration->id;
@@ -188,60 +188,64 @@
                                 alert('Payment error');
                             });
                         });
-                        </script>
+                        </script> --}}
                         <!-- Stripe.js Script -->
-                        {{-- <script src="https://js.stripe.com/v3/"></script>
+                       <script src="https://js.stripe.com/v3/"></script>
+
                         <script>
-                            document.getElementById('payNowButton').addEventListener('click', function() {
+                        document.addEventListener('DOMContentLoaded', function () {
+
+                            const payBtn = document.getElementById('payNowButton');
+
+                            if (!payBtn) return;
+
+                            payBtn.addEventListener('click', function () {
+
                                 const button = this;
                                 const loadingIndicator = document.getElementById('paymentLoading');
                                 const errorDisplay = document.getElementById('paymentError');
-                                
-                                // Show loading, hide button and clear any previous errors
+
                                 button.style.display = 'none';
                                 loadingIndicator.style.display = 'block';
                                 errorDisplay.style.display = 'none';
-                                
-                                // Create checkout session
+
                                 fetch("{{ route('stripe.create-checkout-session', $registration->id) }}", {
                                     method: 'POST',
                                     headers: {
-                                        'Content-Type': 'application/json',
-                                        'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                                        'X-CSRF-TOKEN': document
+                                            .querySelector('meta[name="csrf-token"]')
+                                            .getAttribute('content'),
+                                        'Accept': 'application/json'
                                     }
                                 })
-                                .then(function(response) {
-                                    return response.json();
+                                .then(res => res.json())
+                                .then(data => {
+
+                                    if (!data.id || !data.public_key) {
+                                        throw new Error('Invalid Stripe response');
+                                    }
+
+                                    const stripe = Stripe(data.public_key);
+                                    return stripe.redirectToCheckout({ sessionId: data.id });
                                 })
-                                .then(function(session) {
-                                    // Get the correct public key based on invoice_type
-                                    const invoiceType = {{ $registration->event->invoice_type ?? 2 }};
-                                    const publicKey = invoiceType === 1 ? '{{ config("stripe.gateway1.public_key") }}' : '{{ config("stripe.gateway2.public_key") }}';
-                                    
-                                    var stripe = Stripe(publicKey);
-                                    return stripe.redirectToCheckout({ sessionId: session.id });
-                                })
-                                .then(function(result) {
-                                    if (result.error) {
-                                        // Show error message
-                                        errorDisplay.textContent = result.error.message;
-                                        errorDisplay.style.display = 'block';
-                                        
-                                        // Show button again
-                                        button.style.display = 'block';
-                                        loadingIndicator.style.display = 'none';
+                                .then(result => {
+                                    if (result?.error) {
+                                        throw new Error(result.error.message);
                                     }
                                 })
-                                .catch(function(error) {
-                                    console.error('Error:', error);
-                                    errorDisplay.textContent = 'An error occurred. Please try again.';
+                                .catch(error => {
+                                    console.error(error);
+                                    errorDisplay.textContent = error.message || 'Payment failed';
                                     errorDisplay.style.display = 'block';
-                                    
+
                                     button.style.display = 'block';
                                     loadingIndicator.style.display = 'none';
                                 });
                             });
-                        </script> --}}
+
+                        });
+                        </script>
+
                     @endif
                     
                     <!-- Invoice Details -->
