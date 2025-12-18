@@ -134,11 +134,12 @@ document.addEventListener('DOMContentLoaded', function () {
                                     data-id="{{ $register->id }}">
                                 <i class="fas fa-eye"></i> Details
                             </button>
-
+                            @if($register->status == 0)
                             <a href="{{ route('stripe.invoices.view', $register->id) }}"
                                class="btn btn-sm btn-primary ms-1">
                                 Pay / View
                             </a>
+                             @endif
                         </td>
                     </tr>
                 @empty
