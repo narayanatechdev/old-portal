@@ -96,7 +96,113 @@ class StripeController extends Controller
     /**
      * Create Stripe Checkout Session with automatic gateway selection
      */
-        public function createCheckoutSession(Request $request, $register)
+
+    public function createCheckoutSession(Request $request, $register)
+{
+    $registration = Registration::with(['user', 'event'])->findOrFail($register);
+
+    /* --------------------------------------------
+        PREVENT DOUBLE PAYMENT
+    -------------------------------------------- */
+    if ($registration->status == 1) {
+        return response()->json([
+            'error' => 'Invoice already paid'
+        ], 400);
+    }
+
+    /* --------------------------------------------
+        SELECT STRIPE GATEWAY
+    -------------------------------------------- */
+    $gateway = $registration->event->invoice_type == 1 ? 1 : 2;
+
+    $secretKey = $gateway == 1
+        ? config('stripe.gateway1.secret_key')
+        : config('stripe.gateway2.secret_key');
+
+    \Stripe\Stripe::setApiKey($secretKey);
+
+    try {
+        $amount = (float) $registration->total_price;
+
+        if ($amount <= 0) {
+            return response()->json(['error' => 'Invalid amount'], 400);
+        }
+
+        $productName = $registration->reg_name
+            ?: 'Registration #' . $registration->registernumber;
+
+        /* --------------------------------------------
+            CREATE STRIPE CHECKOUT SESSION
+        -------------------------------------------- */
+        $session = \Stripe\Checkout\Session::create([
+            'payment_method_types' => ['card'],
+            'mode' => 'payment',
+
+            'line_items' => [[
+                'price_data' => [
+                    'currency' => strtolower($registration->currency_type ?? 'eur'),
+                    'product_data' => [
+                        'name' => $productName,
+                        'description' => 'Invoice #' . $registration->registernumber,
+                    ],
+                    'unit_amount' => (int) round($amount * 100),
+                ],
+                'quantity' => 1,
+            ]],
+
+            'customer_email' => $registration->user->email,
+
+            'success_url' => route('payment.success', $registration->id)
+                . '?session_id={CHECKOUT_SESSION_ID}',
+
+            'cancel_url' => route('payment.cancel', $registration->id),
+
+            /* ✅ CORRECT PLACE FOR METADATA */
+            'payment_intent_data' => [
+                'metadata' => [
+                    'registration_id' => $registration->id,
+                    'registernumber'  => $registration->registernumber,
+                    'user_id'         => $registration->user_id,
+                    'gateway'         => $gateway,
+                ],
+            ],
+        ]);
+
+        /* --------------------------------------------
+            SAVE TRANSACTION (PENDING)
+        -------------------------------------------- */
+        Transaction::create([
+            'registration_id' => $registration->id,
+            'user_id'         => $registration->user_id,
+            'invoice_id'      => $registration->registernumber,
+
+            'session_id'      => $session->id,
+            'amount'          => $amount,
+            'currency'        => $registration->currency_type ?? 'EUR',
+
+            'status'          => 'PENDING',
+            'gateway'         => $gateway,
+        ]);
+
+        return response()->json([
+            'id' => $session->id
+        ]);
+
+    } catch (\Stripe\Exception\ApiErrorException $e) {
+
+        Log::error('Stripe Checkout Error', [
+            'registration_id' => $registration->id,
+            'error' => $e->getMessage(),
+        ]);
+
+        return response()->json([
+            'error'   => 'Stripe error',
+            'message' => $e->getMessage(),
+        ], 500);
+    }
+}
+
+        public function createCheckoutSessionold(Request $request, $register)
         {
             $registration = Registration::with(['user', 'event'])->findOrFail($register);
 
