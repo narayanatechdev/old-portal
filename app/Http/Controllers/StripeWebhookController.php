@@ -160,20 +160,21 @@ class StripeWebhookController extends Controller
         /* --------------------------------------------
             SEND EMAIL
         -------------------------------------------- */
-        try {
-            Mail::to($registration->user->email)
-                ->send(new PaymentSuccessMail($registration, $transaction));
-        } catch (\Exception $e) {
-            Log::error('Payment email failed', [
-                'error' => $e->getMessage()
-            ]);
-        }
+        // try {
+        //     Mail::to($registration->user->email)
+        //         ->send(new PaymentSuccessMail($registration, $transaction));
+        // } catch (\Exception $e) {
+        //     Log::error('Payment email failed', [
+        //         'error' => $e->getMessage()
+        //     ]);
+        // }
 
         Log::info('Payment completed successfully', [
             'registration_id' => $registrationId,
             'transaction_id'  => $transaction->id,
             'gateway'         => $gateway
         ]);
+        Log::info('FULL INTENT', $paymentIntent->toArray());
     }
 }
 
