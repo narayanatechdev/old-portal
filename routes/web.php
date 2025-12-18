@@ -209,7 +209,7 @@ Route::get('/payment-cancel/{register}', [StripeController::class, 'paymentCance
      ->name('payment.cancel');
 
 // Webhook
-Route::post('/stripe/webhook', [StripeController::class, 'handleWebhook']);
+// Route::post('/stripe/webhook', [StripeController::class, 'handleWebhook']);
 Route::get('/user-abstracts-index', [AbstractController::class,'userAbstractIndex'])->middleware(['auth', 'verified'])->name('user.abstract.index');
 Route::get('/user-abstract', [AbstractController::class, 'userAbstract'])->middleware(['auth', 'verified'])->name('user.abstract.submission');
 Route::post('/user-abstract-store', [AbstractController::class, 'userAbstractStore'])->middleware(['auth', 'verified'])->name('user.abstract.store');
