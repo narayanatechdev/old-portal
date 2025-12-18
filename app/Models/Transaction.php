@@ -7,12 +7,29 @@ use Illuminate\Database\Eloquent\Model;
 class Transaction extends Model
 {
     protected $fillable = [
-        'date',
-        'status',
+        'registration_id',
+        'user_id',
+
+        'session_id',
+        'payment_method',
         'intent_id',
+
+        'status',
         'amount',
-        'name',
+        'currency',
+        'gateway',
+
         'invoice_id',
+        'name',
         'email',
+
+        'paid_at',
+        'created_at',
+        'updated_at',
+    ];
+
+    protected $casts = [
+        'paid_at' => 'datetime',
+        'amount'  => 'decimal:2',
     ];
 }
