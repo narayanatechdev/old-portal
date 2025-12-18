@@ -16,7 +16,6 @@ Route::post('/membership', [MembershipController::class, 'store']);
 Route::post('/awardsnomination', [AwardsnominationController::class, 'store']);
 Route::post('/send-payment-reminder', [PaymentReminderController::class, 'sendReminder']);
 Route::post('/stripe/webhook',[StripeWebhookController::class, 'handle']);
-
 // Route::get('/user', function (Request $request) {
 //     return $request->user();
 // })->middleware('auth:sanctum');
