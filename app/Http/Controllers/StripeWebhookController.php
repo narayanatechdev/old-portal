@@ -83,8 +83,9 @@ class StripeWebhookController extends Controller
         $sigHeader = $request->header('Stripe-Signature');
 
         // 🔑 Decide webhook secret (gateway 1 / 2)
-        $webhookSecret1 = config('stripe.gateway1.webhook_secret');
-        $webhookSecret2 = config('stripe.gateway2.webhook_secret');
+        $webhookSecret1 = config('stripe.gateway1.webhook');
+        $webhookSecret2 = config('stripe.gateway2.webhook');
+
 
         try {
             // Try verifying with gateway 1
