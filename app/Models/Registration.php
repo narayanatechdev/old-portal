@@ -49,7 +49,8 @@ class Registration extends Model
         'prepost_details',
         'accompanying_price',
         'participant_tours',
-        'sub_total'
+        'sub_total',
+        'status'
     ];
 
     
