@@ -58,12 +58,10 @@
                         
                         <div class="row mb-3 card-body">
                             <div class="col-md-12 d-flex justify-content-between align-items-center">
-
                                 <!-- Left Side: Submit Abstract Button -->
                                <a href="{{ route('user.abstract.submission') }}" class="btn btn-primary">
                                     <i class="fa fa-plus"></i> Submit Abstract
                                 </a>
-
                                 <!-- Right Side: Filter Text + Toggle -->
                                 <div class="d-flex align-items-center">
                                     <h5 class="mb-0 mr-2">Filter</h5>
@@ -71,7 +69,6 @@
                                         <i id="filter-icon" class="fa fa-plus"></i>
                                     </button>
                                 </div>
-
                             </div>
                         </div>
 
