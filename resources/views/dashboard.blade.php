@@ -210,7 +210,7 @@
             </style>
             <div class="header">
                 <h1>Welcome to the IAAM Portal</h1>
-                <p>Your gateway to engaging with the International Association of Advanced Materials (IAAM). Whether you are a researcher, academic, industry professional, or student, this portal provides seamless access to a wide range of IAAM programs and services.</p>
+                <p>Explore IAAM services- submit abstracts, register, manage invoices, nominate, and access membership in one place.</p>
               </div>
             
               <div class="main-content">
