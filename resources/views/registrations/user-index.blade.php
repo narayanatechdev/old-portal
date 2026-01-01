@@ -447,7 +447,7 @@
                                         <option>United Kingdom</option>
                                         <option>United States</option> --}}
                                         @foreach($countries as $country)
-                                            <option value="{{ $country->id }}" {{ old('country_id') == $country->id ? 'selected' : '' }}>
+                                            <option value="{{ $country->id }}" {{ old('country_id') == $country->id ? 'selected' : '' }} class="text-capitalize">
                                                 {{ $country->name }}
                                             </option>
                                         @endforeach
