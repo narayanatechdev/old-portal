@@ -525,7 +525,7 @@
 
                                     <div class="option-box">
                                         <div class="radio-wrap">
-                                            <input type="radio" name="registration_type" id="type1" value="Academic Participant">
+                                            <input type="radio" name="registration_type" id="type1" checked value="Academic Participant">
                                             <label for="type1">Academic Participant</label>
                                         </div>
                                         <span class="price-text">€950</span>
@@ -533,7 +533,7 @@
 
                                     <div class="option-box">
                                         <div class="radio-wrap">
-                                            <input type="radio" name="registration_type" id="type2" checked value="IAAM Member">
+                                            <input type="radio" name="registration_type" id="type2" value="IAAM Member">
                                             <label for="type2">IAAM Member</label>
                                         </div>
                                         <span class="price-text">€850</span>
