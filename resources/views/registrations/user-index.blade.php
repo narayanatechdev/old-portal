@@ -1669,16 +1669,17 @@ function updateSummary() {
         $('.summary-subtotal-input').val(subTotal);
         $('.summary-accompany-input').val(accompanyTotal + dinnerTotal );
 
-        console.table({
-  regPrice: typeof regPrice,
-  accPrice: typeof accPrice,
-  tourTotal: typeof tourTotal,
-  accompanyTotal: typeof accompanyTotal,
-  dinner: typeof dinner,
-  dinnerTotal: typeof dinnerTotal,
-  prepostHotelTotal: typeof prepostHotelTotal,
-  transferTotal: typeof transferTotal
-});
+         console.table([
+  ['regPrice', regPrice, typeof regPrice],
+  ['accPrice', accPrice, typeof accPrice],
+  ['tourTotal', tourTotal, typeof tourTotal],
+  ['accompanyTotal', accompanyTotal, typeof accompanyTotal],
+  ['dinner', dinner, typeof dinner],
+  ['dinnerTotal', dinnerTotal, typeof dinnerTotal],
+  ['prepostHotelTotal', prepostHotelTotal, typeof prepostHotelTotal],
+  ['transferTotal', transferTotal, typeof transferTotal]
+]);
+
 
 
         // If total price is same as subtotal (or add tax/fee if needed)
