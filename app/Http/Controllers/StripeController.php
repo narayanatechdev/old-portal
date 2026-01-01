@@ -90,11 +90,6 @@ class StripeController extends Controller
     {
         $registration = Registration::with(['user', 'event'])->findOrFail($register);
 
-        echo "<pre>";
-        print_r($registration);
-        echo $registration->user->title;
-        die();
-
         return view('invoices.view', compact('registration'));
     }
 
