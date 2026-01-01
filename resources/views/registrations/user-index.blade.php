@@ -674,7 +674,7 @@
                                 <div id="dinner" class="registration-type-wrapper">
                                     <div class="option-box pe-none">
                                         <div class="radio-wrap">
-                                            <input type="checkbox" name="choosedinner" id="choosedinner" checked disabled value="">
+                                            <input type="checkbox" name="choosedinner" id="choosedinner" checked>
                                             <label for="choosedinner">Dinner (Mandatory)</label>
                                         </div>
                                         <span class="price-text">€75/night</span>
