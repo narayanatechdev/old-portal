@@ -505,7 +505,7 @@
                                 </div>
 
                                 <div class="col-12">
-                                    <label class="form-label small fw-semibold">Notes for Invoice / Affiliation Line</label>
+                                    <label class="form-label small fw-semibold">Notes for Invoice / Affiliation Line <span class="text-danger">*</span></label>
                                     <textarea class="form-control summary-notes" name="invoice_notes" rows="3" placeholder="Enter any additional notes for your invoice or affiliation details" data-required="1"></textarea>
                                 </div>
                             </div>
