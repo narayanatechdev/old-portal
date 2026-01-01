@@ -173,6 +173,8 @@ class RegistrationController extends Controller
         $registration->total_price = $request->total_price;
         $registration->currency_type = $request->currency_type;
         $registration->sub_total = $request->sub_total;
+        $dateAfterFiveDays = Carbon::now()->addDays(14)->format('Y-m-d');
+        $registration->duedate = $dateAfterFiveDays;
         $registration->save();
         return redirect()->route('abstracts.index')->with('success', 'The Registration has been created successfully.');
     }
