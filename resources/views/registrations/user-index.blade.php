@@ -1556,7 +1556,8 @@ function updateSummary() {
     document.querySelector('.summary-acctype-txt').innerText = accName;
     //document.querySelector('.summary-accprice-txt').innerText = `€${accPrice}`;
      const quantity = 2;
-    document.querySelector('.summary-accprice-txt').innerText = `€${accPrice * quantity}`;
+    accPrice=accPrice * quantity
+    document.querySelector('.summary-accprice-txt').innerText = `€${accPrice}`;
 
 
     /* ----------------------------------------
