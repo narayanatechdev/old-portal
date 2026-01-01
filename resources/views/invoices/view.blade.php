@@ -112,6 +112,32 @@
                             </div>
                         </div>
                     @endif
+                    @php
+                        $adminFee = round($registration->sub_total * 0.08, 2);
+                    @endphp
+                    <div class="total-payment-row mt-4">
+                        <!-- Sub Total -->
+                        <div class="row mb-2">
+                            <div class="col-8 text-end">
+                                <h6 class="mb-0">Sub Total</h6>
+                            </div>
+                            <div class="col-4 text-end">
+                                {{ $registration->currency_type === 'EUR' ? '€' : ($registration->currency_type === 'USD' ? '$' : '€') }}
+                                {{ number_format($registration->sub_total, 2, '.', ',') }}
+                            </div>
+                        </div>
+
+                        <!-- Administrative Fee -->
+                        <div class="row mb-2">
+                            <div class="col-8 text-end">
+                                <h6 class="mb-0">Administrative & Processing Fee (8%)</h6>
+                            </div>
+                            <div class="col-4 text-end">
+                                {{ $registration->currency_type === 'EUR' ? '€' : ($registration->currency_type === 'USD' ? '$' : '€') }}
+                                {{ number_format($adminFee, 2, '.', ',') }}
+                            </div>
+                        </div>
+                    </div>
 
 
                     
