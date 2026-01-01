@@ -38,7 +38,7 @@
                             <!-- Bill To Section -->
                             <div class="mb-4">
                                 <h5 class="mb-2 fw-bold">BILL TO</h5>
-                                <p class="mb-1">{{ $registration->user->title }} {{ $registration->user->firstname }} {{ $registration->user->lastname }}</p>
+                                <p class="mb-1">{{ $registration->user->title }} {{ $registration->user->first_name }} {{ $registration->user->last_name }}</p>
                                 <p class="mb-1">{{ $registration->user->affiliation }}</p>
                                 <p class="mb-0">Email: {{ $registration->user->email}}</p>
                             </div>
