@@ -49,7 +49,8 @@
                             <!-- Invoice Title -->
                             <div class="text-md-end mb-4">
                                 <h2 class="fw-bold mb-1">Invoice</h2>
-                                <p class="mb-0">Org. nr. 802503-6784</p>
+                                <p class="mb-0">Org. nr. Org. nr. 802503-6784</p>
+                                <p class="mb-0">VAT nr. SE559167388301</p>
                             </div>
                             
                             <!-- Invoice Details Box -->
