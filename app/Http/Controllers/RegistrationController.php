@@ -723,7 +723,7 @@ class RegistrationController extends Controller
             'organization_details'  => json_encode($organization),
             'accompanying_details'  => json_encode($accompanying),
             'prepost_details'       => json_encode($prepost),
-            'status'               => 1,
+            'status'               => 0,
             'duedate'              => $dateAfterFiveDays
         ]);
 
