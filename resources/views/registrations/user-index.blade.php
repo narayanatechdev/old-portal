@@ -672,7 +672,7 @@
                                 </div>
 
                                 <div id="dinner" class="registration-type-wrapper">
-                                    <div class="option-box pe-none">
+                                    <div class="option-box">
                                         <div class="radio-wrap">
                                             <input type="checkbox" name="choosedinner" id="choosedinner" checked>
                                             <label for="choosedinner">Dinner (Mandatory)</label>
