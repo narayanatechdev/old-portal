@@ -102,6 +102,19 @@
                             </div>
                         </div>
                     @endif
+
+                     @if($registration->tour_price > 0)
+                        <div class="invoice-items-table mt-4">
+                            <div class="row invoice-item py-3">
+                                <div class="col-8">Sightseeing Tour</div>
+                                <div class="col-4 text-end">
+                                    {{ $registration->currency_type === 'EUR' ? '€' : ($registration->currency_type === 'USD' ? '$' : '€') }}
+                                    {{ number_format($registration->tour_price, 2, '.', ',') }}
+                                </div>
+                            </div>
+                        </div>
+                    @endif
+
                     @php
                         $prepost = is_string($registration->prepost_details)
                             ? json_decode($registration->prepost_details, true)
@@ -162,33 +175,11 @@
                                     </small>
                                 </div>
                             @endif
-
-                            {{-- Conference Dinner --}}
-                            @if($registration->dinner_price > 0)
-                                <div class="row invoice-item py-3">
-                                    <div class="col-8">Conference Dinner</div>
-                                    <div class="col-4 text-end">
-                                        {{ $registration->currency_type === 'EUR' ? '€' : ($registration->currency_type === 'USD' ? '$' : '€') }}
-                                        {{ number_format($registration->dinner_price, 2) }}
-                                    </div>
-                                </div>
-                            @endif
-
                         </div>
                     @endif
 
                     
-                    @if($registration->tour_price > 0)
-                        <div class="invoice-items-table mt-4">
-                            <div class="row invoice-item py-3">
-                                <div class="col-8">Sightseeing Tour</div>
-                                <div class="col-4 text-end">
-                                    {{ $registration->currency_type === 'EUR' ? '€' : ($registration->currency_type === 'USD' ? '$' : '€') }}
-                                    {{ number_format($registration->tour_price, 2, '.', ',') }}
-                                </div>
-                            </div>
-                        </div>
-                    @endif
+                   
                     @php
                         $adminFee = round($registration->sub_total * 0.08, 2);
                     @endphp
