@@ -1554,7 +1554,9 @@ function updateSummary() {
     }
 
     document.querySelector('.summary-acctype-txt').innerText = accName;
-    document.querySelector('.summary-accprice-txt').innerText = `€${accPrice}`;
+    //document.querySelector('.summary-accprice-txt').innerText = `€${accPrice}`;
+     const quantity = 2;
+    document.querySelector('.summary-accprice-txt').innerText = `€${accPrice * quantity}`;
 
 
     /* ----------------------------------------
@@ -1580,6 +1582,8 @@ function updateSummary() {
 
     document.querySelector('.summary-tours-list').innerHTML = tourDetailsHTML;
     document.querySelector('.summary-tourtotal-txt').innerText = `€${tourTotal}`;
+   
+
 
 
 
