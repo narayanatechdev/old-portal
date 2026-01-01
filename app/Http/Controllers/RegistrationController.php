@@ -699,6 +699,8 @@ class RegistrationController extends Controller
         /* ---------------------------------------------
            6. MAIN REGISTRATION SAVE
         ---------------------------------------------*/
+        $dateAfterFiveDays = Carbon::now()->addDays(14)->format('Y-m-d');
+        //$registration->duedate = $dateAfterFiveDays;
         $registration = Registration::create([
             'event_id'            => $request->event_id,
             'user_id'             => Auth::id(),
@@ -722,6 +724,7 @@ class RegistrationController extends Controller
             'accompanying_details'  => json_encode($accompanying),
             'prepost_details'       => json_encode($prepost),
             'status'               => 1,
+            'duedate'              => $dateAfterFiveDays
         ]);
 
             DB::commit();
