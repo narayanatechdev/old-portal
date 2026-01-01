@@ -577,7 +577,7 @@
 
                                     <div class="option-box">
                                         <div class="radio-wrap">
-                                            <input type="radio" name="accommodation_type" id="accommodationType2" data-category="Single Room" class="accommodation-category" value="Single Room">
+                                            <input type="radio" name="accommodation_type" id="accommodationType2" data-category="Single Room" class="accommodation-category" value="Single Room" checked>
                                             <label for="accommodationType2">Single Room</label>
                                         </div>
                                     </div>
