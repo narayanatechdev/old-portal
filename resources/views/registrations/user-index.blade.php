@@ -443,9 +443,14 @@
                                     <label class="form-label small fw-semibold" for="Nationality">Nationality <span class="text-danger">*</span></label>
                                     <select class="form-select summary-nationality" name="nationality" data-required="1">
                                         <option value="">Select nationality</option>
-                                        <option>India</option>
+                                        {{-- <option>India</option>
                                         <option>United Kingdom</option>
-                                        <option>United States</option>
+                                        <option>United States</option> --}}
+                                        @foreach($countries as $country)
+                                            <option value="{{ $country->id }}" {{ old('country_id') == $country->id ? 'selected' : '' }}>
+                                                {{ $country->name }}
+                                            </option>
+                                        @endforeach
                                     </select>
                                 </div>
 
@@ -730,9 +735,14 @@
                                         <div class="col-md-6">
                                             <select name="accompany_nationality_1" class="form-select">
                                                 <option value="">Select Nationality</option>
-                                                <option>India</option>
+                                                {{-- <option>India</option>
                                                 <option>United Kingdom</option>
-                                                <option>United States</option>
+                                                <option>United States</option> --}}
+                                                @foreach($countries as $country)
+                                                        <option value="{{ $country->id }}" {{ old('country_id') == $country->id ? 'selected' : '' }}>
+                                                            {{ $country->name }}
+                                                        </option>
+                                                    @endforeach
                                             </select>
                                         </div>
                                         <div class="col-md-6">

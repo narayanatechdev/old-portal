@@ -140,8 +140,8 @@ class RegistrationController extends Controller
         if ($registrations->tour_price == "" && $registrations->tour_price == "") {
             $registrations->tour_price = '150';
         }
-
-        return view('registrations.create', compact('events', 'registrations'));
+        $countries = Country::all();
+        return view('registrations.create', compact('events', 'registrations','countries'));
     }
 
     public function save(Request $request)
