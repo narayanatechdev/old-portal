@@ -38,9 +38,9 @@
                             <!-- Bill To Section -->
                             <div class="mb-4">
                                 <h5 class="mb-2 fw-bold">BILL TO</h5>
-                                <p class="mb-1">{{ $registration->title ?? 'Dr.' }} {{ $registration->firstname ?? 'Pooja Kaur' }} {{ $registration->lastname ?? 'Chaggar' }}</p>
-                                <p class="mb-1">{{ $registration->affiliation ?? 'Western Sydney University, Australia' }}</p>
-                                <p class="mb-0">Email: {{ $registration->email ?? 'kaur.pooja@yahoo.co.in' }}</p>
+                                <p class="mb-1">{{ $registration->user->title ?? 'Dr.' }} {{ $registration->user->firstname ?? 'Pooja Kaur' }} {{ $registration->user->lastname ?? 'Chaggar' }}</p>
+                                <p class="mb-1">{{ $registration->user->affiliation ?? 'Western Sydney University, Australia' }}</p>
+                                <p class="mb-0">Email: {{ $registration->user->email ?? 'kaur.pooja@yahoo.co.in' }}</p>
                             </div>
                         </div>
                         
