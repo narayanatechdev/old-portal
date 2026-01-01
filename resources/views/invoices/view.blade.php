@@ -122,7 +122,7 @@
                     @endphp
 
                     @if(!empty($prepost))
-                        <div class="invoice-items-table mt-4">
+                        <div class="invoice-items-table mt-4 invoice-items-table mt-4 row invoice-item py-3">
 
                             <h5 class="mb-3">Pre &amp; Post Conference Bookings</h5>
 
