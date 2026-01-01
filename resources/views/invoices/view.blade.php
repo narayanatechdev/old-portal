@@ -74,13 +74,34 @@
                     <!-- Invoice Items Table -->
                     <div class="invoice-items-table mt-4">
                         <div class="row invoice-item py-3">
-                            <div class="col-8">{{ $registration->reg_name ?? 'Academic Delegate' }}</div>
+                            <div class="col-8">{{ $registration->reg_name}}</div>
                             <div class="col-4 text-end">
                                 {{ $registration->currency_type === 'EUR' ? '€' : ($registration->currency_type === 'USD' ? '$' : '€') }}
                                 {{ number_format($registration->reg_price ?? 950, 2, '.', ',') }}
                             </div>
                         </div>
                     </div>
+                     <div class="invoice-items-table mt-4">
+                        <div class="row invoice-item py-3">
+                            <div class="col-8">Accommodation : {{ $registration->accommodations_type }}</div>
+                            <div class="col-4 text-end">
+                                {{ $registration->currency_type === 'EUR' ? '€' : ($registration->currency_type === 'USD' ? '$' : '€') }}
+                                {{ number_format($registration->accommodation_price ?? 950, 2, '.', ',') }}
+                            </div>
+                        </div>
+                    </div>
+                    @if($registration->dinner_price > 0)
+                        <div class="invoice-items-table mt-4">
+                            <div class="row invoice-item py-3">
+                                <div class="col-8">Conference Dinner</div>
+                                <div class="col-4 text-end">
+                                    {{ $registration->currency_type === 'EUR' ? '€' : ($registration->currency_type === 'USD' ? '$' : '€') }}
+                                    {{ number_format($registration->dinner_price, 2, '.', ',') }}
+                                </div>
+                            </div>
+                        </div>
+                    @endif
+
                     
                     <!-- Total Payment - MOVED ABOVE PAYMENT INSTRUCTIONS -->
                     <div class="total-payment-row mt-4">
