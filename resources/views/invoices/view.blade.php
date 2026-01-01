@@ -90,6 +90,7 @@
                             </div>
                         </div>
                     </div>
+                    
                     @if($registration->dinner_price > 0)
                         <div class="invoice-items-table mt-4">
                             <div class="row invoice-item py-3">
@@ -101,6 +102,82 @@
                             </div>
                         </div>
                     @endif
+                    @php
+                        $prepost = is_string($registration->prepost_details)
+                            ? json_decode($registration->prepost_details, true)
+                            : $registration->prepost_details;
+                    @endphp
+
+                    @if(!empty($prepost))
+                        <div class="invoice-items-table mt-4">
+
+                            <h5 class="mb-3">Pre &amp; Post Conference Bookings</h5>
+
+                            {{-- Hotel Options --}}
+                            @if(($prepost['hotel_before'] ?? false) || ($prepost['hotel_after'] ?? false))
+                                <div class="mb-3">
+                                    <strong>Hotel Options</strong>
+
+                                    @if($prepost['hotel_before'] ?? false)
+                                        <div class="row invoice-item py-2">
+                                            <div class="col-8">Night Before the Event</div>
+                                            <div class="col-4 text-end">€150.00</div>
+                                        </div>
+                                    @endif
+
+                                    @if($prepost['hotel_after'] ?? false)
+                                        <div class="row invoice-item py-2">
+                                            <div class="col-8">Night After the Event</div>
+                                            <div class="col-4 text-end">€150.00</div>
+                                        </div>
+                                    @endif
+
+                                    <small class="text-muted">
+                                        Note: Hotel accommodation includes breakfast and transportation to the Congress Venue.
+                                    </small>
+                                </div>
+                            @endif
+
+                            {{-- Airport Transfers --}}
+                            @if(($prepost['airport_pickup'] ?? false) || ($prepost['airport_drop'] ?? false))
+                                <div class="mb-3">
+                                    <strong>Airport Transfers</strong>
+
+                                    @if($prepost['airport_pickup'] ?? false)
+                                        <div class="row invoice-item py-2">
+                                            <div class="col-8">From Airport to Hotel</div>
+                                            <div class="col-4 text-end">€40.00</div>
+                                        </div>
+                                    @endif
+
+                                    @if($prepost['airport_drop'] ?? false)
+                                        <div class="row invoice-item py-2">
+                                            <div class="col-8">From Hotel to Airport</div>
+                                            <div class="col-4 text-end">€40.00</div>
+                                        </div>
+                                    @endif
+
+                                    <small class="text-muted">
+                                        Note: Private transfers are available from Arlanda Airport (ARN). Transfer time is approximately 45 minutes.
+                                    </small>
+                                </div>
+                            @endif
+
+                            {{-- Conference Dinner --}}
+                            @if($registration->dinner_price > 0)
+                                <div class="row invoice-item py-3">
+                                    <div class="col-8">Conference Dinner</div>
+                                    <div class="col-4 text-end">
+                                        {{ $registration->currency_type === 'EUR' ? '€' : ($registration->currency_type === 'USD' ? '$' : '€') }}
+                                        {{ number_format($registration->dinner_price, 2) }}
+                                    </div>
+                                </div>
+                            @endif
+
+                        </div>
+                    @endif
+
+                    
                     @if($registration->tour_price > 0)
                         <div class="invoice-items-table mt-4">
                             <div class="row invoice-item py-3">
@@ -155,6 +232,7 @@
                             </div>
                         </div>
                     </div>
+                    
                     
                     <!-- Payment Instructions -->
                     <div class="payment-instructions mt-4">
