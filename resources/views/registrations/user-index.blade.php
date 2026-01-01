@@ -448,7 +448,7 @@
                                         <option>United States</option> --}}
                                         @foreach($countries as $country)
                                             <option value="{{ $country->id }}" {{ old('country_id') == $country->id ? 'selected' : '' }} class="text-capitalize">
-                                                {{ $country->name }}
+                                               {{ ucwords(strtolower($country->name)) }}
                                             </option>
                                         @endforeach
                                     </select>
@@ -740,7 +740,7 @@
                                                 <option>United States</option> --}}
                                                 @foreach($countries as $country)
                                                         <option value="{{ $country->id }}" {{ old('country_id') == $country->id ? 'selected' : '' }}>
-                                                            {{ $country->name }}
+                                                           {{ ucwords(strtolower($country->name)) }}
                                                         </option>
                                                     @endforeach
                                             </select>
