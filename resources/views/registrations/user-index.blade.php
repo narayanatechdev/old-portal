@@ -458,9 +458,11 @@
                                     <label class="form-label small fw-semibold" for="Meal Option">Meal Option <span class="text-danger">*</span></label>
                                     <select class="form-select summary-meal" name="meal_option" data-required="1">
                                         <option value="">Select meal preference</option>
-                                        <option>Veg</option>
-                                        <option>Non-Veg</option>
-                                        <option>Vegan</option>
+                                        <option value="Vegetarian">Vegetarian</option>
+                                        <option value="Vegan">Vegan</option>
+                                        <option value="Fish">Fish</option>
+                                        <option value="Chicken">Chicken</option>
+                                        <option value="Red Meat">Red Meat</option>
                                     </select>
                                 </div>
 
@@ -486,7 +488,7 @@
                             <div class="row g-3">
                                 <div class="col-12">
                                     <label class="form-label small fw-semibold" for="Organization / Institution Name">Organization / Institution Name <span class="text-danger">*</span></label>
-                                    <input class="form-control summary-org" name="organization" placeholder="Enter organization name" data-required="1">
+                                    <input class="form-control summary-org" name="organization" placeholder="Enter organization name" data-required="1" value="{{$user->affiliation}}">
                                 </div>
 
                                 <div class="col-md-6">
@@ -505,8 +507,8 @@
                                 </div>
 
                                 <div class="col-12">
-                                    <label class="form-label small fw-semibold">Notes for Invoice / Affiliation Line <span class="text-danger">*</span></label>
-                                    <textarea class="form-control summary-notes" name="invoice_notes" rows="3" placeholder="Enter any additional notes for your invoice or affiliation details" data-required="1"></textarea>
+                                    <label class="form-label small fw-semibold">Notes for Invoice / Affiliation Line </label>
+                                    <textarea class="form-control summary-notes" name="invoice_notes" rows="3" placeholder="Enter any additional notes for your invoice or affiliation details"></textarea>
                                 </div>
                             </div>
 
@@ -748,9 +750,11 @@
                                         <div class="col-md-6">
                                             <select name="accompany_meal_1" class="form-select">
                                                 <option value="">Meal Preference</option>
-                                                <option>Veg</option>
-                                                <option>Non-Veg</option>
-                                                <option>Vegan</option>
+                                                <option value="Vegetarian">Vegetarian</option>
+                                                <option value="Vegan">Vegan</option>
+                                                <option value="Fish">Fish</option>
+                                                <option value="Chicken">Chicken</option>
+                                                <option value="Red Meat">Red Meat</option>
                                             </select>
                                         </div>
                                         <div class="col-12">
@@ -1401,9 +1405,11 @@ addAccompanyBtn.addEventListener('click', () => {
             <div class="col-md-6">
                 <select name="accompany_meal_${newIndex}" class="form-select">
                     <option value="">Meal Preference</option>
-                    <option>Veg</option>
-                    <option>Non-Veg</option>
-                    <option>Vegan</option>
+                    <option value="Vegetarian">Vegetarian</option>
+                    <option value="Vegan">Vegan</option>
+                    <option value="Fish">Fish</option>
+                    <option value="Chicken">Chicken</option>
+                    <option value="Red Meat">Red Meat</option>
                 </select>
             </div>
             <div class="col-12">
