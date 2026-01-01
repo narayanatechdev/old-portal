@@ -101,6 +101,18 @@
                             </div>
                         </div>
                     @endif
+                    @if($registration->tour_price > 0)
+                        <div class="invoice-items-table mt-4">
+                            <div class="row invoice-item py-3">
+                                <div class="col-8">Sightseeing Tour</div>
+                                <div class="col-4 text-end">
+                                    {{ $registration->currency_type === 'EUR' ? '€' : ($registration->currency_type === 'USD' ? '$' : '€') }}
+                                    {{ number_format($registration->tour_price, 2, '.', ',') }}
+                                </div>
+                            </div>
+                        </div>
+                    @endif
+
 
                     
                     <!-- Total Payment - MOVED ABOVE PAYMENT INSTRUCTIONS -->
