@@ -252,6 +252,10 @@
                                                         href="{{ route('abstracts.exportfile', ['id' => $abstract->id]) }}">
                                                        Download Abstract File
                                                     </a>
+                                                    <div class="dropdown-divider"></div>
+                                                     <a class="dropdown-item" href="{{ route('abstract.edit', $abstract->id) }}">Edit Submission
+                                                     </a>
+                                                    
                                                    
 
                                                     <div class="dropdown-divider"></div>
@@ -283,6 +287,7 @@
                                                     class="dropdown-item">Send Receipt</a>
 
                                                     <div class="dropdown-divider"></div>
+
 
                                                 </div>
                                             </div>
