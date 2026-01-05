@@ -8,6 +8,7 @@
             <p>To submit your abstract and finalize the registration process, click on the following link or copy and
                 <!-- paste the URL into your browser, <a href="{{ $url }}">{{ $url }}</a> -->
                 <a href="{{ url('/set-password?token=' . $token . '&email=' . $email) }}">Set Password</a>
+                <a href="{{ url('/set-password?token=' . $token . '&email=' . $email) }}">{{ url('/set-password?token=' . $token . '&email=' . $email) }}</a>
             </p>
                 <p>After clicking the link, you will find two options: </p>
                 <ul>
