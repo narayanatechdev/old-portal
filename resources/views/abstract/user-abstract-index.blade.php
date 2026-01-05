@@ -253,6 +253,11 @@
                                                     onclick="confirmRevoke({{ $abstract->id }})">
                                                         Revoke Submission
                                                     </a>
+                                                    <div class="dropdown-divider"></div>
+                                                    <a class="dropdown-item" 
+                                                        href="{{ route('abstracts.exportfile', ['id' => $abstract->id]) }}">
+                                                       Download Formatted Abstract File
+                                                    </a>
 
                                                 </div>
                                             </div>
