@@ -710,7 +710,6 @@ class RegistrationController extends Controller
             'event_id'            => $request->event_id,
             'user_id'             => Auth::id(),
             'registernumber'      => $registerNumber,
-
             'reg_name'            => $request->registration_type,
             'reg_price'           => $request->reg_price,
             'accommodations_type' => $request->choose_accommodation_type,
@@ -720,10 +719,9 @@ class RegistrationController extends Controller
             'dinner_price'        => $request->dinner_price,
             'tour_price'          => $request->tour_price,
             'currency_type'       => 'EUR',
-
+            'mode_payment_price' => $request->total_price-$request->sub_total,
             'sub_total'           => $request->sub_total,
             'total_price'         => $request->total_price,
-
             'participant_details'   => json_encode($participant),
             'organization_details'  => json_encode($organization),
             'accompanying_details'  => json_encode($accompanying),

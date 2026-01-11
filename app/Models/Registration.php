@@ -50,6 +50,8 @@ class Registration extends Model
         'accompanying_price',
         'participant_tours',
         'sub_total',
+        'currency_type',
+        'mode_payment_price',
         'status'
     ];
 
