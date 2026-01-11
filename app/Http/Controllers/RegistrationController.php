@@ -182,8 +182,8 @@ class RegistrationController extends Controller
     public function generateInvoice($id)
     {
         //$registration = Registration::findOrFail($id);
-        $registration = Registration::where('abstract_submission_id', $id)->first();
-
+        $registration = Registration::where('id', $id)->first();
+        
         set_time_limit(120); // Increase execution 
         Log::info('PDF generation Invoice started.');
         $abstract = AbstractSubmission::with(['event', 'user', 'topicCongress', 'theme', 'mode', 'status'])->findOrFail($id);
