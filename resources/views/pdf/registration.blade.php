@@ -71,7 +71,9 @@
                 TO</span><br />
             <strong>{{ $abstract->user->title }} {{ $abstract->user->first_name }}
                 {{ $abstract->user->last_name }},</strong><br />
-            {{ $abstract->user->affiliation }}, {{ $user->country->name }} <br />
+                {{-- {{ $abstract->user->affiliation }}, {{ $user->country->name }}  --}}
+                {{ $abstract->user->affiliation }},
+                {{ is_string($user->country) ? $user->country : $user->country?->name }}<br />
             E-mail: <a style="text-decoration:underline"
                 href="mailto:{{ $abstract->user->email }}">{{ $abstract->user->email }}</a><br />
         </div>
