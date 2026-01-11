@@ -189,7 +189,7 @@ class RegistrationController extends Controller
 
         //$abstract = event::with(['event', 'user', 'topicCongress', 'theme', 'mode', 'status'])->findOrFail($registration->event_id);
 
-        $events = Event::where('id', $abstract->event_id)->first();
+        $events = Event::where('id', $registration->event_id)->first();
 
         $user = User::with(['Country'])->findOrFail($registration->user_id);
         
