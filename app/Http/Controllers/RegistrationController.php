@@ -197,7 +197,7 @@ class RegistrationController extends Controller
         $dateAfterFiveDays = Carbon::now()->addDays(14)->format('d/m/Y');
 
         $invitationbanner = storage_path('app/public/' . $events->invitationbanner);
-        $pdf = Pdf::loadView('pdf.registration', compact('currentDate', 'invitationbanner', 'user', 'registration', 'dateAfterFiveDays'))->setPaper('a4');
+        $pdf = Pdf::loadView('pdf.registration', compact('currentDate', 'invitationbanner', 'user', 'registration', 'dateAfterFiveDays','events'))->setPaper('a4');
 
         // Specify the filename
         $fileName = 'Invoice_' . $registration->registernumber . '.pdf';

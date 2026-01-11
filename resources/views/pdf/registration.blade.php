@@ -48,10 +48,10 @@
         </div>
         <div style="padding-right:10px;line-height:20px;font-size: 15px;font-family:Arial;text-align: right;float: right;display: inline-block;border: 0px solid #000000;">
             <span style="font-size: 24px;">Invoice</span><br /><br />
-            @if ($abstract->event->invoice_type === 1)
+            @if ($events->invoice_type === 1)
             Org. nr. 556988-3787 <br />
             VAT nr. SE556988378701 <br />
-            @elseif ($abstract->event->invoice_type === 2)
+            @elseif ($events->invoice_type === 2)
             Org. nr. 802503-6784 <br />
             VAT nr. SE559167388301 <br />
             @endif
@@ -87,7 +87,7 @@
             </tr>
             <tr>
                 <td colspan="2" style="text-align:left;padding:5px;width:50px;">Registration Fees of
-                    {{$abstract->event->name}} ({{$registration->reg_name}}), {{$abstract->event->eventdate}}</td>
+                    {{$events->name}} ({{$registration->reg_name}}), {{$events->eventdate}}</td>
                 <td style="text-align:right;margin-right:5px;padding:10px;">
                     {{ $registration->currency_type === 'EUR' ? '€' : ($registration->currency_type === 'USD' ? '$' : '₹') }}
                     {{ number_format($registration->reg_price, 2, '.', '') }}
@@ -178,7 +178,7 @@
                         {{ number_format($registration->total_price,2, '.', '') }}</strong></td>
             </tr>
         </table>
-        @if ($abstract->event->invoice_type === 1)
+        @if ($events->invoice_type === 1)
         <p style="line-height:25px;margin-top:10px;">Thank you for your booking! <br /> <span
                 style="margin-left:10px;">• Please include the invoice number/registration number in your bank transfer
                 message if applicable.<span><br /><span style="margin-left:10px;">• We accept payments through Wire
@@ -190,7 +190,7 @@
                         style="margin-left:10px;">• <i>PayPal Instructions</i>: Our PayPal recipient email address is <a
                             style="text-decoration:underline"
                             href="mailto:contact@vbripress.com">contact@vbripress.com</a> </span></p>
-        @elseif ($abstract->event->invoice_type === 2)
+        @elseif ($events->invoice_type === 2)
         <p style="line-height:25px;margin-top:10px;">Thank you for your registration! <br />We accept payments through
             Wire transfer, Online payment by Credit & Debit card and PayPal. Please include the invoice number in your
             bank transfer and online payment message as applicable.</br>
@@ -213,13 +213,13 @@
     </div>
 
     <div id="footer" style="text-align:center;margin-bottom:20px;">
-        @if ($abstract->event->invoice_type === 1)
+        @if ($events->invoice_type === 1)
         <p style="font-family:Arial;font-size:15px;  margin-bottom:2px;text-align:center;">
             VBRI Sverige AB (Org. nr. 556988-3787), Gammalkilsvägen 18, Ulrika 59053, Sweden <br /> Tel: (+46)
             1331-2424, E-mail: <a style="text-decoration:underline"
                 href="mailto:communication@advancedmaterialscongress.org">communication@advancedmaterialscongress.org</a>,
             URL: <a style="text-decoration:underline" href="www.vbrigroup.com" target="_blank">www.vbrigroup.com</a></p>
-        @elseif ($abstract->event->invoice_type === 2)
+        @elseif ($events->invoice_type === 2)
         <p style="font-family:Arial;font-size:15px;  margin-bottom:2px;text-align:center;">
             <span><strong>International Association of Advanced Materials</strong></span><br>Gammalkilsvägen 18, Ulrika
             59053, Sweden <br /> Tel: (+46) 1331-2424, E-mail: <a style="text-decoration:underline"
