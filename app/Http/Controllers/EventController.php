@@ -104,7 +104,7 @@ class EventController extends Controller
         }
 
         if ($request->hasFile('invitationbanner')) {
-            $invitationBannerPath = $request->file('invitationbanner')->store('invitationBanner', 'public');
+           echo $invitationBannerPath = $request->file('invitationbanner')->store('invitationBanner', 'public');
 
             $source = '/var/www/html/register-develop.iaamonline.org/storage/app/public/'.$invitationBannerPath;  // Source file
            
