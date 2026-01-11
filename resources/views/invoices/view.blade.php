@@ -20,9 +20,14 @@
                             <button class="btn btn-sm mx-2 btn-outline-secondary" onclick="window.print()">
                                 <i class="fas fa-print me-1"></i> Print
                             </button>
-                            <button class="btn btn-sm btn-primary ms-2" id="downloadPDF">
+                            <a href="{{ route('registration.invoice', $registration->id) }}"
+                            class="btn btn-sm btn-primary ms-2">
                                 <i class="fas fa-download me-1"></i> Download PDF
-                            </button>
+                            </a>
+                            {{-- <button class="btn btn-sm btn-primary ms-2" id="downloadPDF">
+                                <i class="fas fa-download me-1"></i> Download PDF
+                            </button> --}}
+                            
                         </div>
                     </div>
                     
