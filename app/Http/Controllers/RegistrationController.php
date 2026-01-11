@@ -183,19 +183,24 @@ class RegistrationController extends Controller
     {
         //$registration = Registration::findOrFail($id);
         $registration = Registration::where('id', $id)->first();
-        
+
         set_time_limit(120); // Increase execution 
         Log::info('PDF generation Invoice started.');
-        $abstract = AbstractSubmission::with(['event', 'user', 'topicCongress', 'theme', 'mode', 'status'])->findOrFail($id);
-        $user = User::with(['Country'])->findOrFail($abstract->user_id);
+
+        //$abstract = event::with(['event', 'user', 'topicCongress', 'theme', 'mode', 'status'])->findOrFail($registration->event_id);
+
+        $events = Event::where('id', $abstract->event_id)->first();
+
+        $user = User::with(['Country'])->findOrFail($registration->user_id);
+        
         $currentDate = Carbon::now()->format('d/m/Y');
         $dateAfterFiveDays = Carbon::now()->addDays(14)->format('d/m/Y');
 
-        $invitationbanner = storage_path('app/public/' . $abstract->event->invitationbanner);
+        $invitationbanner = storage_path('app/public/' . $events->invitationbanner);
         $pdf = Pdf::loadView('pdf.registration', compact('abstract', 'currentDate', 'invitationbanner', 'user', 'registration', 'dateAfterFiveDays'))->setPaper('a4');
 
         // Specify the filename
-        $fileName = 'Invoice_' . $abstract->registernumber . '.pdf';
+        $fileName = 'Invoice_' . $registration->registernumber . '.pdf';
         $filePath = 'pdf/invoice/' . $fileName;
         Storage::put($filePath, $pdf->output());
 
