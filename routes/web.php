@@ -107,7 +107,7 @@ Route::post('/registrations/update-status-receipt', [RegistrationController::cla
 Route::post('/update-status', [RegistrationController::class, 'paymentStatus'])->name('paymentStatus');
 
 
-Route::get('registration/{id}/invoice', [RegistrationController::class, 'generateInvoice'])->middleware(['auth', 'verified', 'role:admin'])->name('registration.invoice');
+Route::get('registration/{id}/invoice', [RegistrationController::class, 'generateInvoice'])->middleware(['auth', 'verified', 'role:admin|user'])->name('registration.invoice');
 
 Route::get('registration/{id}/receipt', [RegistrationController::class, 'generateReceipt'])->middleware(['auth', 'verified'])->name('registration.receipt');
 
