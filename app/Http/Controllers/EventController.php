@@ -92,9 +92,9 @@ class EventController extends Controller
             //$emailBannerPath1 = $request->file('emailbannerurl')->store('public/emailHeaderBanner');
             $emailBannerPath = $request->file('emailbannerurl')->store('emailHeaderBanner', 'public');
 
-            $source = '/var/www/html/deligateportallaravel/storage/app/public/'.$emailBannerPath;  // Source file
+            $source = '/var/www/html/register-develop.iaamonline.org/storage/app/public/'.$emailBannerPath;  // Source file
            
-            $destination = '/var/www/html/deligateportallaravel/public/storage/'.$emailBannerPath;  // Destination file
+            $destination = '/var/www/html/register-develop.iaamonline.org/public/storage/'.$emailBannerPath;  // Destination file
 
             // Use PHP's copy() function to copy the file
             if (copy($source, $destination)) {
@@ -106,9 +106,9 @@ class EventController extends Controller
         if ($request->hasFile('invitationbanner')) {
             $invitationBannerPath = $request->file('invitationbanner')->store('invitationBanner', 'public');
 
-            $source = '/var/www/html/deligateportallaravel/storage/app/public/'.$invitationBannerPath;  // Source file
+            $source = '/var/www/html/register-develop.iaamonline.org/storage/app/public/'.$invitationBannerPath;  // Source file
            
-            $destination = '/var/www/html/deligateportallaravel/public/storage/'.$invitationBannerPath;  // Destination file
+            $destination = '/var/www/html/register-develop.iaamonline.org/public/storage/'.$invitationBannerPath;  // Destination file
 
             // Use PHP's copy() function to copy the file
             if (copy($source, $destination)) {
