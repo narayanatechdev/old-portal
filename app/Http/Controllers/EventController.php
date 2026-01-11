@@ -87,36 +87,55 @@ class EventController extends Controller
         $event->payment_reminder=$request->payment_reminder;
 
         // Handle image uploads
+        // if ($request->hasFile('emailbannerurl')) {
+
+        //     //$emailBannerPath1 = $request->file('emailbannerurl')->store('public/emailHeaderBanner');
+        //     $emailBannerPath = $request->file('emailbannerurl')->store('emailHeaderBanner', 'public');
+
+        //     $source = '/var/www/html/register-develop.iaamonline.org/storage/app/public/'.$emailBannerPath;  // Source file
+           
+        //     $destination = '/var/www/html/register-develop.iaamonline.org/public/storage/'.$emailBannerPath;  // Destination file
+
+        //     // Use PHP's copy() function to copy the file
+        //     if (copy($source, $destination)) {
+        //        // echo "File copied successfully!";
+        //     } 
+        //     $event->emailbannerurl = $emailBannerPath;
+        // }
+
+        // if ($request->hasFile('invitationbanner')) {
+        //    $invitationBannerPath = $request->file('invitationbanner')->store('invitationBanner', 'public');
+
+        //     $source = '/var/www/html/register-develop.iaamonline.org/storage/app/public/'.$invitationBannerPath;  // Source file
+           
+        //     $destination = '/var/www/html/register-develop.iaamonline.org/public/storage/'.$invitationBannerPath;  // Destination file
+
+        //     // Use PHP's copy() function to copy the file
+        //     if (copy($source, $destination)) {
+        //        // echo "File copied successfully!";
+        //     } 
+
+        //     $event->invitationbanner = $invitationBannerPath;
+        // }
+
+
+                // Handle image uploads
         if ($request->hasFile('emailbannerurl')) {
 
-            //$emailBannerPath1 = $request->file('emailbannerurl')->store('public/emailHeaderBanner');
-            $emailBannerPath = $request->file('emailbannerurl')->store('emailHeaderBanner', 'public');
+            $emailBannerPath = $request->file('emailbannerurl')
+                ->store('emailHeaderBanner', 'public');
 
-            $source = '/var/www/html/register-develop.iaamonline.org/storage/app/public/'.$emailBannerPath;  // Source file
-           
-            $destination = '/var/www/html/register-develop.iaamonline.org/public/storage/'.$emailBannerPath;  // Destination file
-
-            // Use PHP's copy() function to copy the file
-            if (copy($source, $destination)) {
-               // echo "File copied successfully!";
-            } 
             $event->emailbannerurl = $emailBannerPath;
         }
 
         if ($request->hasFile('invitationbanner')) {
-           $invitationBannerPath = $request->file('invitationbanner')->store('invitationBanner', 'public');
 
-            $source = '/var/www/html/register-develop.iaamonline.org/storage/app/public/'.$invitationBannerPath;  // Source file
-           
-            $destination = '/var/www/html/register-develop.iaamonline.org/public/storage/'.$invitationBannerPath;  // Destination file
-
-            // Use PHP's copy() function to copy the file
-            if (copy($source, $destination)) {
-               // echo "File copied successfully!";
-            } 
+            $invitationBannerPath = $request->file('invitationbanner')
+                ->store('invitationBanner', 'public');
 
             $event->invitationbanner = $invitationBannerPath;
         }
+
 
 
         
