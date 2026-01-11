@@ -56,7 +56,7 @@
             VAT nr. SE559167388301 <br />
             @endif
             Date: {{$currentDate}} <br />
-            Invoice nr. {{$abstract->registernumber}}<br />
+            Invoice nr. {{$registration->registernumber}}<br />
             <strong>Due Date: {{$dateAfterFiveDays}} </strong>
         </div>
 
@@ -65,17 +65,17 @@
         <div
             style="margin-top:5px;display: inline-block;border: 0px solid #000000;color:#000;font-size: 15px;font-family:Arial;text-align: left;line-height:20px;">
             <span style="font-size:20px;">Registration Number</span> <br /><span
-                style="font-size:20px;"><strong>{{$abstract->registernumber}}</strong></span><br /><br />
+                style="font-size:20px;"><strong>{{$registration->registernumber}}</strong></span><br /><br />
             <span
                 style="margin-left:20px;font-size:15px;font-family:Arial;text-align: left;color: #000;margin: 2px;">BILL
                 TO</span><br />
-            <strong>{{ $abstract->user->title }} {{ $abstract->user->first_name }}
-                {{ $abstract->user->last_name }},</strong><br />
-                {{-- {{ $abstract->user->affiliation }}, {{ $user->country->name }}  --}}
-                {{ $abstract->user->affiliation }},
+            <strong>{{ $registration->user->title }} {{ $registration->user->first_name }}
+                {{ $registration->user->last_name }},</strong><br />
+                {{-- {{ $registration->user->affiliation }}, {{ $user->country->name }}  --}}
+                {{ $registration->user->affiliation }},
                 {{ is_string($user->country) ? $user->country : $user->country?->name }}<br />
             E-mail: <a style="text-decoration:underline"
-                href="mailto:{{ $abstract->user->email }}">{{ $abstract->user->email }}</a><br />
+                href="mailto:{{ $registration->user->email }}">{{ $registration->user->email }}</a><br />
         </div>
         <table
             style="width:100%;margin-top:5px;border: 0px solid black;background-color: transparent;border-spacing: 0;border-collapse: collapse;">
