@@ -89,7 +89,7 @@
                 <td colspan="2" style="text-align:left;padding:5px;width:50px;">Registration Fees of
                     {{$events->name}} ({{$registration->reg_name}}), {{$events->eventdate}}</td>
                 <td style="text-align:right;margin-right:5px;padding:10px;">
-                    {{ $registration->currency_type === 'EUR' ? '€' : ($registration->currency_type === 'USD' ? '$' : '₹') }}
+                    {{ $events->currency_type === 'EUR' ? '€' : ($events->currency_type === 'USD' ? '$' : '₹') }}
                     {{ number_format($registration->reg_price, 2, '.', '') }}
                 </td>
             </tr>
@@ -97,7 +97,7 @@
             <tr>
                 <td colspan="2" style="text-align:left;padding:5px;width:50px;">IAAM Fellow Admission Fee</td>
                 <td style="text-align:right;margin-right:5px;padding:10px;">
-                    {{ $registration->currency_type === 'EUR' ? '€' : ($registration->currency_type === 'USD' ? '$' : '₹') }}
+                    {{ $events->currency_type === 'EUR' ? '€' : ($events->currency_type === 'USD' ? '$' : '₹') }}
                     {{ number_format($registration->fellow_price, 2, '.', '') }}
                 </td>
             </tr>
@@ -106,7 +106,7 @@
             <tr>
                 <td colspan="2" style="text-align:left;padding:5px;width:50px;">IAAM Postal Kit and Service Charge</td>
                 <td style="text-align:right;margin-right:5px;padding:10px;">
-                    {{ $registration->currency_type === 'EUR' ? '€' : ($registration->currency_type === 'USD' ? '$' : '₹') }}
+                    {{ $events->currency_type === 'EUR' ? '€' : ($events->currency_type === 'USD' ? '$' : '₹') }}
                     {{ number_format($registration->kit_price, 2, '.', '') }}
                 </td>
             </tr>
@@ -115,7 +115,7 @@
             <tr>
                 <td colspan="2" style="text-align:left;padding:5px;width:50px;">IAAM Membership Fee</td>
                 <td style="text-align:right;margin-right:5px;padding:10px;">
-                    {{ $registration->currency_type === 'EUR' ? '€' : ($registration->currency_type === 'USD' ? '$' : '₹') }}
+                    {{ $events->currency_type === 'EUR' ? '€' : ($events->currency_type === 'USD' ? '$' : '₹') }}
                     {{ number_format($registration->membership_price, 2, '.', '') }}
                 </td>
             </tr>
@@ -126,7 +126,7 @@
                         {{$registration->accommodations_type}}</span>
                 </td>
                 <td style="text-align:right;margin-right:5px;padding:10px;">
-                    {{ $registration->currency_type === 'EUR' ? '€' : ($registration->currency_type === 'USD' ? '$' : '₹') }}
+                    {{ $events->currency_type === 'EUR' ? '€' : ($events->currency_type === 'USD' ? '$' : '₹') }}
                     {{ number_format($registration->accommodation_price, 2, '.', '') }}
                 </td>
             </tr>
@@ -136,7 +136,7 @@
                 <td colspan="2" style="text-align:left;padding:10px;"><span>Conference Dinner </span>
                 </td>
                 <td style="text-align:right;margin-right:5px;padding:10px;">
-                    {{ $registration->currency_type === 'EUR' ? '€' : ($registration->currency_type === 'USD' ? '$' : '₹') }}
+                    {{ $events->currency_type === 'EUR' ? '€' : ($events->currency_type === 'USD' ? '$' : '₹') }}
                     {{ number_format($registration->dinner_price, 2, '.', '') }}</td>
             </tr>
             @endif
@@ -145,7 +145,7 @@
                 <td colspan="2" style="text-align:left;padding:10px;"><span>Sightseeing Tour</span>
                 </td>
                 <td style="text-align:right;margin-right:5px;padding:10px;">
-                    {{ $registration->currency_type === 'EUR' ? '€' : ($registration->currency_type === 'USD' ? '$' : '₹') }}
+                    {{ $events->currency_type === 'EUR' ? '€' : ($events->currency_type === 'USD' ? '$' : '₹') }}
                     {{ number_format($registration->tour_price, 2, '.', '') }}</td>
             </tr>
             @endif
@@ -154,27 +154,27 @@
                 <td colspan="2" style="text-align:left;padding:10px;"><span>IAAM Support</span>
                 </td>
                 <td style="text-align:right;margin-right:5px;padding:10px;">
-                    {{ $registration->currency_type === 'EUR' ? '€' : ($registration->currency_type === 'USD' ? '$' : '₹') }}
+                    {{ $events->currency_type === 'EUR' ? '€' : ($events->currency_type === 'USD' ? '$' : '₹') }}
                     {{ number_format($registration->discount, 2, '.', '') }}</td>
             </tr>
             @endif
             <tr>
                 <td colspan="2" style="padding:10px;text-align:left;"><br /><strong>Sub Total</strong></td>
                 <td style="margin-right:5px;text-align:right;padding:10px;"><strong>
-                        {{ $registration->currency_type === 'EUR' ? '€' : ($registration->currency_type === 'USD' ? '$' : '₹') }}
+                        {{ $events->currency_type === 'EUR' ? '€' : ($events->currency_type === 'USD' ? '$' : '₹') }}
                         {{ number_format($registration->sub_total, 2, '.', '') }}</strong></td>
             </tr>
             <tr>
                 <td colspan="2" style="padding:10px;text-align:left;">Bank Charge</td>
                 <td style="margin-right:5px;text-align:right;padding:10px;">
-                    {{ $registration->currency_type === 'EUR' ? '€' : ($registration->currency_type === 'USD' ? '$' : '₹') }}
+                    {{ $events->currency_type === 'EUR' ? '€' : ($events->currency_type === 'USD' ? '$' : '₹') }}
                     {{ number_format($registration->mode_payment_price, 2, '.', '') }}</td>
             </tr>
             <tr style="background-color:#ccc;">
                 <td colspan="2" style="padding:10px;text-align:left;font-size:20px;"><span><strong>Total
                             Payment</strong></span></td>
                 <td style="text-align:right;font-size:20px;padding:10px;"><strong>
-                        {{ $registration->currency_type === 'EUR' ? '€' : ($registration->currency_type === 'USD' ? '$' : '₹') }}
+                        {{ $events->currency_type === 'EUR' ? '€' : ($events->currency_type === 'USD' ? '$' : '₹') }}
                         {{ number_format($registration->total_price,2, '.', '') }}</strong></td>
             </tr>
         </table>
