@@ -650,315 +650,238 @@
 @section('content')
 
 <style>
-:root {
-    --iaam-primary: #143f60;
-    --iaam-border: #e5e7eb;
-    --iaam-muted: #6b7280;
-    --iaam-bg: #f8fafc;
-    --iaam-success: #22c55e;
+:root{
+    --primary:#143f60;
+    --border:#e5e7eb;
+    --muted:#6b7280;
+    --bg:#f8fafc;
+    --success:#22c55e;
+}
+body{font-family:Inter,Source Sans 3,sans-serif;font-size:14px}
+.card{border-radius:8px;border:1px solid var(--border);padding:28px}
+.stepper{display:flex;justify-content:space-between}
+.step{text-align:center;font-size:12px;color:#9ca3af}
+.step.active{color:var(--primary);font-weight:600}
+.step.done{color:var(--success)}
+.step-circle{
+    width:36px;height:36px;border-radius:50%;
+    background:#f1f5f9;margin:0 auto 6px;
+    display:flex;align-items:center;justify-content:center
+}
+.step.active .step-circle{background:var(--primary);color:#fff}
+.progress{height:6px;border-radius:20px;background:#d1d5db}
+.progress-bar{background:#000}
+.toggle{display:flex;background:#f1f5f9;border-radius:30px;padding:4px}
+.toggle button{flex:1;border:0;background:none;padding:8px}
+.toggle .active{background:#fff;border-radius:30px;font-weight:600}
+.hidden{display:none}
+/* STEP NAV BUTTONS – FIGMA MATCH */
+.step-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 32px;
 }
 
-body {
-    font-family: Inter, SF Pro Text, Source Sans 3, sans-serif;
-    font-size: 14px;
+.btn-prev {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    color: #374151;
+    padding: 10px 28px;
+    border-radius: 8px;
+    font-weight: 500;
 }
 
-/* HEADER */
-.iaam-header {
-    background: var(--iaam-primary);
-    color: #fff;
-    padding: 30px 20px;
+.btn-prev:hover {
+    background: #f9fafb;
 }
-.iaam-header h1 {
-    font-size: 22px;
+
+.btn-next {
+    background: var(--primary);
+    border: none;
+    color: #ffffff;
+    padding: 10px 32px;
+    border-radius: 8px;
     font-weight: 600;
 }
-.iaam-header p {
-    font-size: 14px;
-    opacity: .9;
+
+.btn-next:hover {
+    background: #0f314d;
 }
 
-/* STEPPER */
-.stepper-wrapper {
-    background: #fff;
-    padding: 25px 20px;
-    border-bottom: 1px solid var(--iaam-border);
-}
-.progress-line {
-    height: 6px;
-    background: #d1d5db;
-    border-radius: 20px;
-    position: relative;
-    margin-bottom: 25px;
-}
-.progress-fill {
-    height: 100%;
-    background: #000;
-    width: 12%;
-    border-radius: 20px;
-    transition: width .3s;
-}
-.stepper {
-    display: flex;
-    justify-content: space-between;
-}
-.step {
-    text-align: center;
-    font-size: 12px;
-    color: #9ca3af;
-    cursor: pointer;
-}
-.step .icon {
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    background: #f1f5f9;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto 6px;
-}
-.step.active {
-    color: var(--iaam-primary);
-}
-.step.active .icon {
-    background: var(--iaam-primary);
-    color: #fff;
-}
-.step.completed {
-    color: var(--iaam-success);
-}
-
-/* FORM */
-.form-card {
-    background: #fff;
-    border-radius: 10px;
-    padding: 30px;
-    box-shadow: 0 5px 15px rgba(0,0,0,.05);
-    margin-top: 30px;
-}
-label {
-    font-size: 13px;
-    font-weight: 500;
-}
-.form-control, .form-select {
-    background: #f9fafb;
-    border-radius: 8px;
-    padding: 10px 14px;
-}
-
-/* TOGGLE */
-.toggle-tabs {
-    display: flex;
-    background: #f1f5f9;
-    border-radius: 30px;
-    padding: 4px;
-    margin-bottom: 20px;
-}
-.toggle-tabs button {
-    flex: 1;
-    border: none;
-    background: transparent;
-    padding: 10px;
-    font-weight: 500;
-    border-radius: 30px;
-}
-.toggle-tabs button.active {
-    background: #fff;
-    box-shadow: 0 2px 6px rgba(0,0,0,.08);
-}
-
-/* FOOTER BUTTONS */
-.form-footer {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 25px;
-}
-.btn-primary {
-    background: var(--iaam-primary);
-    border: none;
-    padding: 10px 24px;
-}
-.btn-outline {
-    border: 1px solid var(--iaam-primary);
-    color: var(--iaam-primary);
-    background: #fff;
-    padding: 10px 24px;
-}
 </style>
 
+<div class="container py-4">
 <!-- HEADER -->
-<div class="iaam-header text-center">
+<div class="iaam-header">
     <h1>IAAM Membership Application</h1>
     <p>International Association of Advanced Materials</p>
 </div>
-
-<!-- STEPPER -->
-<div class="stepper-wrapper">
-    <div class="progress-line">
-        <div class="progress-fill" id="progressFill"></div>
+{{-- STEPPER --}}
+<div class="mb-4">
+    <div class="progress mb-3">
+        <div class="progress-bar" id="progressBar" style="width:12%"></div>
     </div>
     <div class="stepper">
-        @foreach(['Membership Type','Applicant Info','Background','Engagement','Fellowship','Duration','Declaration','Submit'] as $i => $label)
+        @foreach(['Membership','Applicant','Background','Engagement','Fellowship','Duration','Declaration','Submit'] as $i=>$s)
         <div class="step {{ $i==0?'active':'' }}" data-step="{{ $i+1 }}">
-            <div class="icon">{{ $i+1 }}</div>
-            {{ $label }}
+            <div class="step-circle">{{ $i+1 }}</div>{{ $s }}
         </div>
         @endforeach
     </div>
 </div>
 
-<!-- FORM -->
-<div class="container mb-5">
 <form>
 
-<!-- STEP 1 -->
-<div class="form-card step-content" id="step-1">
-    <h5 class="mb-3">Membership Type</h5>
-    <div class="form-check mb-2">
-        <input class="form-check-input" type="radio" name="membership" checked>
-        <label>Individual Membership</label>
-    </div>
-    <div class="form-check mb-2">
-        <input class="form-check-input" type="radio" name="membership">
-        <label>Institutional Membership</label>
-    </div>
+{{-- STEP 1 --}}
+<div class="step-content" id="step1">
+<div class="card">
+<h5>Membership Type Selection</h5>
+
+<h6 class="mt-3">Individual Membership</h6>
+<div><input type="radio" name="membership"> Student</div>
+<div><input type="radio" name="membership"> Regular</div>
+<div><input type="radio" name="membership"> Senior</div>
+
+<h6 class="mt-4 text-warning">Fellow & Honors (Nomination Required)</h6>
+<div><input type="radio" name="membership"> FIAAM</div>
+<div><input type="radio" name="membership"> DFIAAM</div>
+
+<h6 class="mt-4">Institutional Membership</h6>
+<div><input type="radio" name="membership"> Academic Institution</div>
+<div><input type="radio" name="membership"> Industry</div>
+<div><input type="radio" name="membership"> Government / Research Body</div>
+</div>
 </div>
 
-<!-- STEP 2 -->
-<div class="form-card step-content d-none" id="step-2">
-    <h5 class="mb-3">Applicant Information</h5>
+{{-- STEP 2 --}}
+<div class="step-content hidden" id="step2">
+<div class="card">
+<h5>Applicant Information</h5>
 
-    <div class="toggle-tabs">
-        <button type="button" class="active" onclick="toggleApplicant('individual')">Individual Applicant</button>
-        <button type="button" onclick="toggleApplicant('institution')">Institutional / Industry / Government</button>
-    </div>
-
-    <div id="individualFields">
-        <div class="row g-3">
-            <div class="col-md-4">
-                <label>Title *</label>
-                <select class="form-select">
-                    <option>Select</option>
-                </select>
-            </div>
-            <div class="col-md-4">
-                <label>First Name *</label>
-                <input class="form-control">
-            </div>
-            <div class="col-md-4">
-                <label>Last Name *</label>
-                <input class="form-control">
-            </div>
-            <div class="col-md-6">
-                <label>Email *</label>
-                <input class="form-control">
-            </div>
-            <div class="col-md-6">
-                <label>Phone *</label>
-                <input class="form-control">
-            </div>
-        </div>
-    </div>
-
-    <div id="institutionFields" class="d-none">
-        <label>Institution Name *</label>
-        <input class="form-control">
-    </div>
+<div class="toggle my-3">
+<button type="button" class="active" onclick="toggleType('individual')">Individual</button>
+<button type="button" onclick="toggleType('institution')">Institutional</button>
 </div>
 
-<!-- STEP 3 -->
-<div class="form-card step-content d-none" id="step-3">
-    <h5>Academic / Professional Background</h5>
-    <textarea class="form-control mt-3" rows="4"></textarea>
+<div id="individual">
+<div class="row g-3">
+<div class="col-md-3"><label>Title*</label><input class="form-control"></div>
+<div class="col-md-3"><label>First Name*</label><input class="form-control"></div>
+<div class="col-md-3"><label>Last Name*</label><input class="form-control"></div>
+<div class="col-md-3"><label>Nationality*</label><input class="form-control"></div>
+<div class="col-md-6"><label>Email*</label><input class="form-control"></div>
+<div class="col-md-6"><label>Phone*</label><input class="form-control"></div>
+<div class="col-md-6"><label>Organization*</label><input class="form-control"></div>
+<div class="col-md-6"><label>Designation*</label><input class="form-control"></div>
+</div>
 </div>
 
-<!-- STEP 4 -->
-<div class="form-card step-content d-none" id="step-4">
-    <h5>Institutional Engagement</h5>
-    <input class="form-control mt-3">
+<div id="institution" class="hidden">
+<div class="row g-3">
+<div class="col-md-6"><label>Institution Name*</label><input class="form-control"></div>
+<div class="col-md-6"><label>Institution Type*</label><input class="form-control"></div>
+<div class="col-md-6"><label>Contact Person*</label><input class="form-control"></div>
+<div class="col-md-6"><label>Email*</label><input class="form-control"></div>
+</div>
+</div>
+</div>
 </div>
 
-<!-- STEP 5 -->
-<div class="form-card step-content d-none" id="step-5">
-    <h5>Fellowship Details</h5>
-    <input class="form-control mt-3">
+{{-- STEP 3 --}}
+<div class="step-content hidden" id="step3">
+<div class="card">
+<h5>Academic / Professional Background</h5>
+<label>Highest Qualification</label>
+<input class="form-control mb-3">
+<label>Field of Expertise</label>
+<input class="form-control mb-3">
+<label>Professional Summary (200 words)</label>
+<textarea class="form-control" rows="4"></textarea>
+</div>
 </div>
 
-<!-- STEP 6 -->
-<div class="form-card step-content d-none" id="step-6">
-    <h5>Membership Duration</h5>
-    <div class="form-check mt-2">
-        <input class="form-check-input" type="radio" checked>
-        <label>1 Year</label>
-    </div>
-    <div class="form-check">
-        <input class="form-check-input" type="radio">
-        <label>Lifetime</label>
-    </div>
+{{-- STEP 4 --}}
+<div class="step-content hidden" id="step4">
+<div class="card">
+<h5>Institutional Engagement</h5>
+<label>Number of Representatives</label>
+<input type="number" class="form-control mb-3" value="1">
+<label>Areas of Interest</label>
+<div><input type="checkbox"> Conferences</div>
+<div><input type="checkbox"> Publications</div>
+<div><input type="checkbox"> Research Collaboration</div>
+</div>
 </div>
 
-<!-- STEP 7 -->
-<div class="form-card step-content d-none" id="step-7">
-    <h5>Declaration & Ethics</h5>
-    <div class="form-check mt-3">
-        <input class="form-check-input" type="checkbox">
-        <label>I confirm all information is correct</label>
-    </div>
+{{-- STEP 5 --}}
+<div class="step-content hidden" id="step5">
+<div class="card">
+<h5>Fellowship Nomination</h5>
+<label>Brief Justification</label>
+<textarea class="form-control mb-3"></textarea>
+<label>Upload CV</label>
+<input type="file" class="form-control mb-3">
+<label>Recommendation Letter</label>
+<input type="file" class="form-control">
+</div>
 </div>
 
-<!-- STEP 8 -->
-<div class="form-card step-content d-none" id="step-8">
-    <h5>Submit Application</h5>
-    <p class="mt-3">Please review before final submission.</p>
+{{-- STEP 6 --}}
+<div class="step-content hidden" id="step6">
+<div class="card">
+<h5>Membership Duration</h5>
+<div><input type="radio" name="duration"> 1 Year</div>
+<div><input type="radio" name="duration"> 3 Years</div>
+<div><input type="radio" name="duration"> Lifetime</div>
+</div>
 </div>
 
-<!-- FOOTER -->
-<div class="form-footer">
-    <button type="button" class="btn btn-outline" onclick="prevStep()">Previous</button>
-    <button type="button" class="btn btn-primary" onclick="nextStep()">Next Step</button>
+{{-- STEP 7 --}}
+<div class="step-content hidden" id="step7">
+<div class="card">
+<h5>Declaration & Ethics</h5>
+<div><input type="checkbox"> Information is true</div>
+<div><input type="checkbox"> Agree to IAAM code</div>
+<div><input type="checkbox"> Consent data usage</div>
+</div>
+</div>
+
+{{-- STEP 8 --}}
+<div class="step-content hidden" id="step8">
+<div class="card text-center">
+<h5>Submit Application</h5>
+<p>Please review all details before submission.</p>
+<button class="btn btn-success">Submit Membership Application</button>
+</div>
+</div>
+
+<div class="d-flex justify-content-between mt-4">
+<button type="button" onclick="prev()">Previous</button>
+<button type="button" onclick="next()">Next</button>
 </div>
 
 </form>
 </div>
 
 <script>
-let currentStep = 1;
-
-function showStep(step) {
-    document.querySelectorAll('.step-content').forEach(el => el.classList.add('d-none'));
-    document.getElementById('step-'+step).classList.remove('d-none');
-
-    document.querySelectorAll('.step').forEach(s => {
-        s.classList.remove('active','completed');
-        if (s.dataset.step < step) s.classList.add('completed');
-    });
-
-    document.querySelector('.step[data-step="'+step+'"]').classList.add('active');
-    document.getElementById('progressFill').style.width = (step/8*100)+'%';
+let step=1,total=8;
+function show(){
+document.querySelectorAll('.step-content').forEach(d=>d.classList.add('hidden'));
+document.getElementById('step'+step).classList.remove('hidden');
+document.querySelectorAll('.step').forEach(s=>{
+s.classList.remove('active','done');
+if(s.dataset.step<step)s.classList.add('done');
+});
+document.querySelector(`[data-step="${step}"]`).classList.add('active');
+document.getElementById('progressBar').style.width=(step/total*100)+'%';
 }
-
-function nextStep() {
-    if (currentStep < 8) {
-        currentStep++;
-        showStep(currentStep);
-    }
+function next(){if(step<total){step++;show();}}
+function prev(){if(step>1){step--;show();}}
+function toggleType(t){
+individual.classList.toggle('hidden',t!=='individual');
+institution.classList.toggle('hidden',t!=='institution');
 }
-
-function prevStep() {
-    if (currentStep > 1) {
-        currentStep--;
-        showStep(currentStep);
-    }
-}
-
-function toggleApplicant(type) {
-    document.getElementById('individualFields').classList.toggle('d-none', type !== 'individual');
-    document.getElementById('institutionFields').classList.toggle('d-none', type !== 'institution');
-
-    document.querySelectorAll('.toggle-tabs button').forEach(btn => btn.classList.remove('active'));
-    event.target.classList.add('active');
-}
+show();
 </script>
 
 @endsection
