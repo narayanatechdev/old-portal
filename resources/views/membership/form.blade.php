@@ -1,6 +1,5 @@
 @extends('layouts.afterlogin')
 @section('content')
-<body class="bg-gradient-to-br from-gray-50 to-gray-100">
     <div class="min-h-screen py-8 px-4 sm:px-6 lg:px-8">
         <div class="max-w-4xl mx-auto">
             <div class="bg-white rounded-xl shadow-lg overflow-hidden">
@@ -642,5 +641,4 @@
             to { opacity: 1; }
         }
     </style>
-</body>
 @endsection
