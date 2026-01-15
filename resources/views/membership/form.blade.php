@@ -648,222 +648,204 @@
 @extends('layouts.afterlogin')
 
 @section('content')
-<div class="container-fluid p-0">
-
-    {{-- ===== HEADER ===== --}}
-    <div class="bg-primary text-white p-4">
-        <h3 class="mb-1">IAAM Membership Application</h3>
-        <p class="mb-0">International Association of Advanced Materials</p>
-    </div>
-
-    {{-- ===== STEPPER ===== --}}
-    <div class="bg-white py-4 shadow-sm">
-        <div class="container">
-
-            {{-- Progress Bar --}}
-            <div class="progress mb-4" style="height:6px;">
-                <div id="progressBar" class="progress-bar bg-dark" style="width:14%;"></div>
-            </div>
-
-            {{-- Steps --}}
-            <div class="d-flex justify-content-between text-center stepper">
-
-                <div class="step active" data-step="1">
-                    <div class="step-icon bg-success text-white">👤</div>
-                    <small class="text-success">Membership Type</small>
-                </div>
-
-                <div class="step" data-step="2">
-                    <div class="step-icon">🧑</div>
-                    <small>Applicant Info</small>
-                </div>
-
-                <div class="step">
-                    <div class="step-icon">🎓</div>
-                    <small>Background</small>
-                </div>
-
-                <div class="step">
-                    <div class="step-icon">🏛</div>
-                    <small>Engagement</small>
-                </div>
-
-                <div class="step">
-                    <div class="step-icon">🏅</div>
-                    <small>Fellowship</small>
-                </div>
-
-                <div class="step">
-                    <div class="step-icon">📅</div>
-                    <small>Duration</small>
-                </div>
-
-                <div class="step">
-                    <div class="step-icon">📄</div>
-                    <small>Declaration</small>
-                </div>
-
-                <div class="step">
-                    <div class="step-icon">✈️</div>
-                    <small>Submit</small>
-                </div>
-
-            </div>
-        </div>
-    </div>
-
-    {{-- ===== FORM BODY ===== --}}
-    <div class="container my-5">
-
-        {{-- ================= STEP 1 ================= --}}
-        <div id="step-1" class="step-content">
-
-            <h4 class="mb-4">Select Membership Type</h4>
-
-            <div class="row">
-                <div class="col-md-6">
-                    <div class="card membership-card active" onclick="selectMembership('individual')">
-                        <div class="card-body text-center">
-                            <h5>Individual Membership</h5>
-                            <p class="text-muted">For individual researchers & professionals</p>
-                            <input type="radio" name="membership_type" value="individual" checked hidden>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-md-6">
-                    <div class="card membership-card" onclick="selectMembership('institutional')">
-                        <div class="card-body text-center">
-                            <h5>Institutional Membership</h5>
-                            <p class="text-muted">For universities, institutes & companies</p>
-                            <input type="radio" name="membership_type" value="institutional" hidden>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="text-end mt-4">
-                <button class="btn btn-primary" onclick="nextStep(2)">Next</button>
-            </div>
-        </div>
-
-        {{-- ================= STEP 2 ================= --}}
-        <div id="step-2" class="step-content d-none">
-
-            <h4 class="mb-4">Applicant Information</h4>
-
-            {{-- Individual --}}
-            <div id="individualForm">
-                <div class="row">
-                    <div class="col-md-6 mb-3">
-                        <label class="form-label">Full Name</label>
-                        <input type="text" class="form-control">
-                    </div>
-
-                    <div class="col-md-6 mb-3">
-                        <label class="form-label">Email</label>
-                        <input type="email" class="form-control">
-                    </div>
-                </div>
-            </div>
-
-            {{-- Institutional --}}
-            <div id="institutionalForm" class="d-none">
-                <div class="row">
-                    <div class="col-md-6 mb-3">
-                        <label class="form-label">Institution Name</label>
-                        <input type="text" class="form-control">
-                    </div>
-
-                    <div class="col-md-6 mb-3">
-                        <label class="form-label">Contact Person</label>
-                        <input type="text" class="form-control">
-                    </div>
-                </div>
-            </div>
-
-            <div class="d-flex justify-content-between mt-4">
-                <button class="btn btn-outline-secondary" onclick="prevStep(1)">Back</button>
-                <button class="btn btn-primary">Save & Continue</button>
-            </div>
-        </div>
-
-    </div>
-</div>
-
-{{-- ===== STYLES ===== --}}
 <style>
-.stepper .step {
-    width: 100%;
-}
+    :root{
+        --iaam-blue:#143f60;
+        --soft-gray:#f4f6f8;
+        --border:#e5e7eb;
+        --success:#22c55e;
+    }
+    .iaam-header{background:var(--iaam-blue);color:#fff;padding:30px}
+    .stepper{display:flex;justify-content:space-between;align-items:center;margin:25px 0}
+    .step{flex:1;text-align:center;font-size:13px;color:#9ca3af}
+    .step.active,.step.done{color:var(--success);font-weight:600}
+    .step i{display:inline-flex;width:38px;height:38px;border-radius:50%;align-items:center;justify-content:center;background:#eef2f7;margin-bottom:6px}
+    .step.active i{background:var(--iaam-blue);color:#fff}
+    .step.done i{background:#dcfce7;color:#15803d}
 
-.step-icon {
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    background: #f1f1f1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto 6px;
-    font-size: 20px;
-}
+    .progress-bar{height:4px;background:#d1d5db;position:relative;margin:10px 0 25px}
+    .progress-fill{height:4px;background:#111827;width:0%;transition:.3s}
 
-.step.active .step-icon {
-    background: #198754;
-    color: #fff;
-}
+    .card{border-radius:10px;border:1px solid var(--border);padding:25px}
+    .hidden{display:none}
 
-.membership-card {
-    cursor: pointer;
-    border: 2px solid #eee;
-}
+    .toggle{display:flex;background:#eee;border-radius:30px;padding:4px}
+    .toggle button{flex:1;border:0;background:transparent;padding:8px;border-radius:25px}
+    .toggle .active{background:#fff;font-weight:600}
 
-.membership-card.active {
-    border-color: #198754;
-    background: #f0fff6;
-}
+    .radio-card{border:1px solid var(--border);padding:15px;border-radius:8px;margin-bottom:12px;cursor:pointer}
+    .radio-card:hover{border-color:var(--iaam-blue)}
+
+    .btn-primary{background:var(--iaam-blue);border:0}
 </style>
 
-{{-- ===== JS ===== --}}
+<div class="iaam-header">
+    <h3>IAAM Membership Application</h3>
+    <p class="mb-0">International Association of Advanced Materials</p>
+</div>
+
+<div class="container py-4">
+
+    {{-- STEPPER --}}
+    <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="stepper">
+        <div class="step active" data-step="1"><i>👤</i><br>Membership Type</div>
+        <div class="step" data-step="2"><i>🧑</i><br>Applicant Info</div>
+        <div class="step" data-step="3"><i>🎓</i><br>Background</div>
+        <div class="step" data-step="4"><i>🏢</i><br>Engagement</div>
+        <div class="step" data-step="5"><i>🏅</i><br>Fellowship</div>
+    </div>
+
+    <form>
+
+        {{-- STEP 1 --}}
+        <div class="step-content" id="step1">
+            <div class="card">
+                <h5>Membership Type Selection</h5>
+
+                <h6 class="mt-3">Individual Membership</h6>
+                <label class="radio-card">
+                    <input type="radio" name="membership_type"> Student Membership
+                </label>
+                <label class="radio-card">
+                    <input type="radio" name="membership_type"> Regular Membership
+                </label>
+                <label class="radio-card">
+                    <input type="radio" name="membership_type"> Senior Membership
+                </label>
+
+                <h6 class="mt-4 text-warning">Fellow & Honors (Nomination Required)</h6>
+                <label class="radio-card border-warning">
+                    <input type="radio" name="membership_type" value="fiaam"> Fellow of IAAM (FIAAM)
+                </label>
+                <label class="radio-card border-warning">
+                    <input type="radio" name="membership_type" value="dfiaam"> Distinguished Fellow of IAAM (DFIAAM)
+                </label>
+
+                <h6 class="mt-4">Institutional Membership</h6>
+                <label class="radio-card">
+                    <input type="radio" name="membership_type" value="institutional"> Institutional Membership
+                </label>
+            </div>
+        </div>
+
+        {{-- STEP 2 --}}
+        <div class="step-content hidden" id="step2">
+            <div class="card">
+                <h5>Applicant Information</h5>
+
+                <div class="toggle my-3">
+                    <button type="button" class="active" id="btnIndividual">Individual Applicant</button>
+                    <button type="button" id="btnInstitution">Institutional Applicant</button>
+                </div>
+
+                <div id="individualForm">
+                    <div class="row">
+                        <div class="col-md-4 mb-3"><label>Title *</label><input class="form-control"></div>
+                        <div class="col-md-4 mb-3"><label>First Name *</label><input class="form-control"></div>
+                        <div class="col-md-4 mb-3"><label>Last Name *</label><input class="form-control"></div>
+                        <div class="col-md-6 mb-3"><label>Email *</label><input class="form-control"></div>
+                        <div class="col-md-6 mb-3"><label>Phone *</label><input class="form-control"></div>
+                        <div class="col-md-6 mb-3"><label>Nationality *</label><input class="form-control"></div>
+                        <div class="col-md-6 mb-3"><label>Institution *</label><input class="form-control"></div>
+                    </div>
+                </div>
+
+                <div id="institutionForm" class="hidden">
+                    <div class="row">
+                        <div class="col-md-6 mb-3"><label>Institution Name *</label><input class="form-control"></div>
+                        <div class="col-md-6 mb-3"><label>Contact Person *</label><input class="form-control"></div>
+                        <div class="col-md-6 mb-3"><label>Email *</label><input class="form-control"></div>
+                        <div class="col-md-6 mb-3"><label>Phone *</label><input class="form-control"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {{-- STEP 3 --}}
+        <div class="step-content hidden" id="step3">
+            <div class="card">
+                <h5>Academic / Professional Background</h5>
+                <div class="row">
+                    <div class="col-md-6 mb-3"><label>Highest Qualification *</label><input class="form-control"></div>
+                    <div class="col-md-6 mb-3"><label>Professional Sector *</label><input class="form-control"></div>
+                    <div class="col-md-12 mb-3">
+                        <label>Research Summary (200 words)</label>
+                        <textarea class="form-control" rows="4"></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {{-- STEP 4 --}}
+        <div class="step-content hidden" id="step4">
+            <div class="card">
+                <h5>Institutional Engagement Details</h5>
+                <div class="mb-3"><label>No. of Representatives</label><input type="number" class="form-control" value="1"></div>
+                <div class="row">
+                    <div class="col-md-6"><input type="checkbox"> Conference Participation</div>
+                    <div class="col-md-6"><input type="checkbox"> Research Collaboration</div>
+                    <div class="col-md-6"><input type="checkbox"> Joint Publications</div>
+                    <div class="col-md-6"><input type="checkbox"> Industry Partnerships</div>
+                </div>
+            </div>
+        </div>
+
+        {{-- STEP 5 --}}
+        <div class="step-content hidden" id="step5">
+            <div class="card text-center">
+                <h5>Fellowship Nomination Details</h5>
+                <p class="text-muted">
+                    This section applies only for FIAAM / DFIAAM applications.
+                    You may proceed if not applicable.
+                </p>
+            </div>
+        </div>
+
+        {{-- NAV --}}
+        <div class="d-flex justify-content-between mt-4">
+            <button type="button" class="btn btn-outline-secondary" onclick="prevStep()">Previous</button>
+            <button type="button" class="btn btn-primary" onclick="nextStep()">Next Step</button>
+        </div>
+    </form>
+</div>
+
 <script>
-let membershipType = 'individual';
+let currentStep=1;
+const totalSteps=5;
 
-function selectMembership(type) {
-    membershipType = type;
+function showStep(step){
+    document.querySelectorAll('.step-content').forEach(s=>s.classList.add('hidden'));
+    document.getElementById('step'+step).classList.remove('hidden');
 
-    document.querySelectorAll('.membership-card').forEach(c => c.classList.remove('active'));
-    event.currentTarget.classList.add('active');
-}
-
-function nextStep(step) {
-    document.querySelectorAll('.step-content').forEach(s => s.classList.add('d-none'));
-    document.getElementById('step-' + step).classList.remove('d-none');
-
-    updateStepper(step);
-    toggleForms();
-}
-
-function prevStep(step) {
-    nextStep(step);
-}
-
-function toggleForms() {
-    if (membershipType === 'individual') {
-        document.getElementById('individualForm').classList.remove('d-none');
-        document.getElementById('institutionalForm').classList.add('d-none');
-    } else {
-        document.getElementById('institutionalForm').classList.remove('d-none');
-        document.getElementById('individualForm').classList.add('d-none');
-    }
-}
-
-function updateStepper(step) {
-    document.querySelectorAll('.step').forEach((s, i) => {
-        s.classList.toggle('active', i < step);
+    document.querySelectorAll('.step').forEach(s=>{
+        s.classList.remove('active','done');
+        if(s.dataset.step < step) s.classList.add('done');
+        if(s.dataset.step == step) s.classList.add('active');
     });
 
-    document.getElementById('progressBar').style.width = (step * 14) + '%';
+    document.getElementById('progressFill').style.width=((step-1)/(totalSteps-1))*100+'%';
 }
+
+function nextStep(){ if(currentStep<totalSteps){ currentStep++; showStep(currentStep);} }
+function prevStep(){ if(currentStep>1){ currentStep--; showStep(currentStep);} }
+
+document.getElementById('btnIndividual').onclick=()=>{
+    btnIndividual.classList.add('active');
+    btnInstitution.classList.remove('active');
+    individualForm.classList.remove('hidden');
+    institutionForm.classList.add('hidden');
+};
+
+document.getElementById('btnInstitution').onclick=()=>{
+    btnInstitution.classList.add('active');
+    btnIndividual.classList.remove('active');
+    institutionForm.classList.remove('hidden');
+    individualForm.classList.add('hidden');
+};
+
+showStep(1);
 </script>
 @endsection
