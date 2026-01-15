@@ -1,546 +1,646 @@
 @extends('layouts.afterlogin')
-
 @section('content')
-    <title>IAAM Membership Form</title>
-    <style>
-        body {
-            line-height: 1.6;
-            color: #333;
-            background-color: #f8f9fa;
-            margin: 0;
-            padding: 0;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-
-        .header {
-            background-color: #2b5978;
-            color: white;
-            padding: 15px;
-            margin-bottom: 20px;
-            border-radius: 4px;
-        }
-
-        .header h1 {
-            margin-bottom: 5px;
-            font-size: 22px;
-        }
-
-        .form-container {
-            background-color: #fff;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-            padding: 30px;
-            margin-bottom: 30px;
-        }
-
-        .form-section {
-            margin-bottom: 30px;
-            border-bottom: 1px solid #eee;
-            padding-bottom: 20px;
-        }
-
-        .form-section:last-child {
-            border-bottom: none;
-        }
-
-        .form-section h2 {
-            color: #2b5978;
-            font-size: 20px;
-            margin-bottom: 20px;
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: 600;
-        }
-
-        input[type="text"],
-        input[type="email"],
-        input[type="date"],
-        input[type="tel"],
-        input[type="number"],
-        input[type="url"],
-        select,
-        textarea {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            font-size: 16px;
-            transition: border-color 0.3s;
-        }
-
-        input[type="text"]:focus,
-        input[type="email"]:focus,
-        input[type="date"]:focus,
-        input[type="tel"]:focus,
-        input[type="number"]:focus,
-        input[type="url"]:focus,
-        select:focus,
-        textarea:focus {
-            border-color: #2b5978;
-            outline: none;
-        }
-
-        textarea {
-            min-height: 100px;
-            resize: vertical;
-        }
-
-        .word-count {
-            display: block;
-            text-align: right;
-            color: #666;
-            font-size: 14px;
-            margin-top: 5px;
-        }
-
-        .required:after {
-            content: "*";
-            color: #e74c3c;
-            margin-left: 3px;
-        }
-
-        .checkbox-container {
-            display: flex;
-            align-items: flex-start;
-            margin-bottom: 15px;
-        }
-
-        .checkbox-container input[type="checkbox"] {
-            margin-top: 5px;
-            margin-right: 10px;
-        }
-
-        .btn-submit {
-            background-color: #2b5978;
-            color: white;
-            border: none;
-            padding: 12px 24px;
-            font-size: 18px;
-            border-radius: 4px;
-            cursor: pointer;
-            transition: background-color 0.3s;
-            width: 25%;
-        }
-
-        .btn-submit:hover {
-            background-color: #2b5978;
-        }
-
-        .invalid-feedback {
-            color: #e74c3c;
-            font-size: 14px;
-            margin-top: 5px;
-        }
-
-        .is-invalid {
-            border-color: #e74c3c !important;
-        }
-
-        .security-code {
-            background-color: #ffc107;
-            color: #212529;
-            padding: 10px;
-            border-radius: 4px;
-            text-align: center;
-        }
-
-        .row {
-            display: flex;
-            flex-wrap: wrap;
-            margin-right: -15px;
-            margin-left: -15px;
-        }
-
-        .col-md-4, .col-md-6, .col-md-12 {
-            position: relative;
-            width: 100%;
-            padding-right: 15px;
-            padding-left: 15px;
-        }
-
-        @media (min-width: 768px) {
-            .col-md-4 {
-                flex: 0 0 33.333333%;
-                max-width: 33.333333%;
-            }
-            .col-md-6 {
-                flex: 0 0 50%;
-                max-width: 50%;
-            }
-            .col-md-12 {
-                flex: 0 0 100%;
-                max-width: 100%;
-            }
-        }
-    </style>
-
-    <div class="container">
-        <!-- Header -->
-        <div class="header">
-            <h1>Membership Form</h1>
-        </div>
-
-        <div class="form-container">
-            @if(session('success'))
-                <div class="alert alert-success" role="alert">
-                    {{ session('success') }}
-                </div>
-            @endif
-
-            @if(session('error'))
-                <div class="alert alert-danger" role="alert">
-                    {{ session('error') }}
-                </div>
-            @endif
-
-            @if ($errors->any())
-                <div class="alert alert-danger">
-                    <ul>
-                        @foreach ($errors->all() as $error)
-                            <li>{{ $error }}</li>
-                        @endforeach
-                    </ul>
-                </div>
-            @endif
-
-            <form method="POST" action="{{ route('membership.form.store') }}">
-                @csrf
-
-                <!-- Personal Information Section -->
-                <div class="form-section">
-                    <h2>Personal Information</h2>
-
-                    <div class="row">
-                        <div class="col-md-4 form-group">
-                            <label>Title</label>
-                            <select class="form-select" name="title" required>
-                                <option value="" selected>Title</option>
-                                <option value="Mr" {{ (old('title') ?? $user->title) == 'Mr' ? 'selected' : '' }}>Mr.</option>
-                                <option value="Ms" {{ (old('title') ?? $user->title) == 'Ms' ? 'selected' : '' }}>Ms.</option>
-                                <option value="Dr" {{ (old('title') ?? $user->title) == 'Dr' ? 'selected' : '' }}>Dr.</option>
-                                <option value="Prof" {{ (old('title') ?? $user->title) == 'Prof' ? 'selected' : '' }}>Prof.</option>
-                            </select>
+<body class="bg-gradient-to-br from-gray-50 to-gray-100">
+    <div class="min-h-screen py-8 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto">
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                <div class="bg-gradient-to-r from-[#143f60] to-[#1a5a80] px-6 sm:px-8 py-8">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
+                            <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z"/>
+                            </svg>
                         </div>
-                        <div class="col-md-4 form-group">
-                            <label>First Name</label>
-                            <input type="text" class="form-control" name="first_name" value="{{ old('first_name') ?? $user->first_name }}" required>
-                        </div>
-                        <div class="col-md-4 form-group">
-                            <label>Last Name</label>
-                            <input type="text" class="form-control" name="last_name" value="{{ old('last_name') ?? $user->last_name }}" required>
+                        <div>
+                            <h1 class="text-3xl font-bold text-white">IAAM Membership</h1>
+                            <p class="text-white text-opacity-80">International Association of Advanced Materials</p>
                         </div>
                     </div>
 
-                    <div class="row">
-                        <div class="col-md-6 form-group">
-                            <label>Date of Birth</label>
-                            <input type="date" class="form-control" name="date_of_birth" value="{{ old('date_of_birth') ?? $user->date_of_birth }}" required onchange="validateAge()">
-                        </div>
-                        <div class="col-md-6 form-group">
-                            <label>Gender</label>
-                            <select class="form-select" name="gender" required>
-                                <option value="" selected>Gender</option>
-                                <option value="Male" {{ (old('gender') ?? $user->gender) == 'Male' ? 'selected' : '' }}>Male</option>
-                                <option value="Female" {{ (old('gender') ?? $user->gender) == 'Female' ? 'selected' : '' }}>Female</option>
-                                <option value="Other" {{ (old('gender') ?? $user->gender) == 'Other' ? 'selected' : '' }}>Other</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div class="row">
-                        <div class="col-md-6 form-group">
-                            <label>Work Email</label>
-                            <input type="email" class="form-control" name="email" value="{{ old('email') ?? $user->email }}" required>
-                        </div>
-                        <div class="col-md-6 form-group">
-                            <label>Alternative Email</label>
-                            <input type="email" class="form-control" name="alternative_email" value="{{ old('alternative_email') ?? $user->alternative_email }}">
-                        </div>
-                    </div>
-
-                    <div class="row">
-                        <div class="col-md-4 form-group">
-                            <label>Country</label>
-                            <select class="form-select" name="country" required>
-                                <option value="" selected>Select Country</option>
-                                @foreach($countries as $country)
-                                    <option value="{{ $country->id }}" 
-                                        {{ (old('country') ?? $user->country) == $country->id ? 'selected' : '' }}
-                                        data-code="{{ $country->code }}">
-                                        {{ $country->name }}
-                                    </option>
-                                @endforeach
-                            </select>
-                        </div>
-                        <div class="col-md-4 form-group">
-                            <label>Country Code</label>
-                            <input type="text" class="form-control" name="country_code" id="country_code" 
-                                value="{{ old('country_code') ?? $user->country_code }}" readonly>
-                        </div>
-                        <div class="col-md-4 form-group">
-                            <label>Work Phone</label>
-                            <input type="tel" class="form-control" name="work_phone" value="{{ old('work_phone') ?? $user->work_phone }}">
-                        </div>
-                    </div>
-
-                    <div class="row">
-                        <div class="col-md-12 form-group">
-                            <label>Select Category of Membership</label>
-                            <select class="form-select" name="category" required>
-                                <option value="" selected>Select Category</option>
-                                <optgroup label="Advanced Materials Awards">
-                                    <option value="academic-member" {{ old('category') == 'academic-member' ? 'selected' : '' }}>Academic Member</option>
-                                    <option value="associate-fellow-member" {{ old('category') == 'associate-fellow-member' ? 'selected' : '' }}>Associate Fellow Member</option>
-                                    <option value="corporate-member" {{ old('category') == 'corporate-member' ? 'selected' : '' }}>Corporate Member</option>
-                                    <option value="fellow-member" {{ old('category') == 'fellow-member' ? 'selected' : '' }}>Fellow Member</option>
-                                    <option value="student-member" {{ old('category') == 'student-member' ? 'selected' : '' }}>Student Member</option>
-                                </optgroup>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div class="row">
-                        <div class="col-md-12 form-group">
-                            <label>Subject Area</label>
-                            <select class="form-select" name="subject_area" onchange="toggleOtherInput()" required>
-                                <option value="" selected>Select Subject Area</option>
-                                <option value="Biomaterials & Biodevices" {{ old('subject_area') == 'Biomaterials & Biodevices' ? 'selected' : '' }}>Biomaterials & Biodevices</option>
-                                <option value="Catalytic Materials" {{ old('subject_area') == 'Catalytic Materials' ? 'selected' : '' }}>Catalytic Materials</option>
-                                <option value="Composite & Ceramic Materials" {{ old('subject_area') == 'Composite & Ceramic Materials' ? 'selected' : '' }}>Composite & Ceramic Materials</option>
-                                <option value="Computational Materials & Modelling" {{ old('subject_area') == 'Computational Materials & Modelling' ? 'selected' : '' }}>Computational Materials & Modelling</option>
-                                <option value="Electronic Magnetic & Optical Materials" {{ old('subject_area') == 'Electronic Magnetic & Optical Materials' ? 'selected' : '' }}>Electronic Magnetic & Optical Materials</option>
-                                <option value="Energy Materials & Technology" {{ old('subject_area') == 'Energy Materials & Technology' ? 'selected' : '' }}>Energy Materials & Technology</option>
-                                <option value="Environmental & Green Materials" {{ old('subject_area') == 'Environmental & Green Materials' ? 'selected' : '' }}>Environmental & Green Materials</option>
-                                <option value="Functional Materials" {{ old('subject_area') == 'Functional Materials' ? 'selected' : '' }}>Functional Materials</option>
-                                <option value="Nanomaterials & Nanotechnology" {{ old('subject_area') == 'Nanomaterials & Nanotechnology' ? 'selected' : '' }}>Nanomaterials & Nanotechnology</option>
-                                <option value="Polymer Science & Technology" {{ old('subject_area') == 'Polymer Science & Technology' ? 'selected' : '' }}>Polymer Science & Technology</option>
-                                <option value="Structural & Engineering Materials" {{ old('subject_area') == 'Structural & Engineering Materials' ? 'selected' : '' }}>Structural & Engineering Materials</option>
-                                <option value="Sustainable Construction & Building Materials" {{ old('subject_area') == 'Sustainable Construction & Building Materials' ? 'selected' : '' }}>Sustainable Construction & Building Materials</option>
-                                <option value="Thin Films Materials Surface & Interface" {{ old('subject_area') == 'Thin Films Materials Surface & Interface' ? 'selected' : '' }}>Thin Films Materials Surface & Interface</option>
-                                <option value="Other" {{ old('subject_area') == 'Other' ? 'selected' : '' }}>Other</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div class="row" id="otherSubjectAreaContainer" style="{{ old('subject_area') == 'Other' ? '' : 'display: none;' }}">
-                        <div class="col-md-12 form-group">
-                            <label>Other Subject Area</label>
-                            <input type="text" class="form-control" name="other_subject_area" value="{{ old('other_subject_area') }}">
-                        </div>
+                    <div class="mt-6 flex gap-2 overflow-x-auto pb-2" id="progressIndicator">
+                        @for ($i = 1; $i <= 8; $i++)
+                            <div class="flex items-center gap-2 flex-shrink-0">
+                                <div class="w-8 h-8 rounded-full bg-white bg-opacity-30 flex items-center justify-center text-white text-sm font-semibold step-indicator" data-step="{{ $i }}">
+                                    {{ $i }}
+                                </div>
+                                @if ($i < 8)
+                                    <div class="w-8 h-0.5 bg-white bg-opacity-30"></div>
+                                @endif
+                            </div>
+                        @endfor
                     </div>
                 </div>
 
-                <!-- Academic Information Section -->
-                <div class="form-section">
-                    <h2>Academic Information</h2>
+                <form id="membershipForm" action="{{ route('membership.store') }}" method="POST" enctype="multipart/form-data" class="p-6 sm:p-8">
+                    @csrf
 
-                    <div class="row">
-                        <div class="col-md-6 form-group">
-                            <label>Current Position</label>
-                            <input type="text" class="form-control" name="current_position" value="{{ old('current_position') ?? $user->current_position }}" required>
+                    <div id="section1" class="step-section">
+                        <div class="mb-8">
+                            <h2 class="text-2xl font-bold text-[#143f60] mb-2 flex items-center gap-2">
+                                <span class="bg-[#143f60] text-white w-8 h-8 rounded-full flex items-center justify-center text-sm">1</span>
+                                Membership Type Selection
+                            </h2>
+                            <p class="text-gray-600 ml-10">Choose your membership category</p>
                         </div>
-                        <div class="col-md-6 form-group">
-                            <label>Affiliation</label>
-                            <input type="text" class="form-control" name="academic_affiliation" value="{{ old('academic_affiliation') ?? $user->academic_affiliation }}" required>
-                        </div>
-                    </div>
 
-                    <div class="row">
-                        <div class="col-md-6 form-group">
-                            <label>City</label>
-                            <input type="text" class="form-control" name="city" value="{{ old('city') ?? $user->city }}" required>
-                        </div>
-                        <div class="col-md-6 form-group">
-                            <label>Country of Affiliation</label>
-                            <select class="form-select" name="academic_country" required>
-                                <option value="" selected>Select Country</option>
-                                @foreach($countries as $country)
-                                    <option value="{{ $country->id }}" {{ (old('academic_country') ?? $user->academic_country) == $country->id ? 'selected' : '' }}>
-                                        {{ $country->name }}
-                                    </option>
-                                @endforeach
-                            </select>
-                        </div>
-                    </div>
+                        <div class="space-y-3">
+                            <label class="flex items-start p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-[#143f60] hover:bg-blue-50 transition-all membership-type-option" data-type="individual">
+                                <input type="radio" name="membership_type" value="individual" class="mt-1 w-5 h-5 text-[#143f60]" required>
+                                <div class="ml-4 flex-1">
+                                    <p class="font-semibold text-gray-900">Individual Membership</p>
+                                    <p class="text-sm text-gray-600">For researchers, professors, and professionals</p>
+                                </div>
+                            </label>
 
-                    <div class="row">
-                        <div class="col-md-6 form-group">
-                            <label>Website</label>
-                            <input type="url" class="form-control" name="website" value="{{ old('website') ?? $user->website }}">
-                        </div>
-                        <div class="col-md-6 form-group">
-                            <label>ORCID</label>
-                            <input type="text" class="form-control" name="orcid" value="{{ old('orcid') ?? $user->orcid }}">
-                        </div>
-                    </div>
+                            <label class="flex items-start p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-[#143f60] hover:bg-blue-50 transition-all membership-type-option" data-type="fellow">
+                                <input type="radio" name="membership_type" value="fellow" class="mt-1 w-5 h-5 text-[#143f60]" required>
+                                <div class="ml-4 flex-1">
+                                    <div class="flex items-center gap-2">
+                                        <p class="font-semibold text-gray-900">Fellow/Honors (FIAAM/DFIAAM)</p>
+                                        <span class="px-2 py-1 bg-amber-100 text-amber-800 text-xs font-semibold rounded">Nomination Required</span>
+                                    </div>
+                                    <p class="text-sm text-gray-600">By invitation for distinguished contributions to materials science</p>
+                                </div>
+                            </label>
 
-                    <div class="row">
-                        <div class="col-md-6 form-group">
-                            <label>Researcher ID</label>
-                            <input type="text" class="form-control" name="researcher_id" value="{{ old('researcher_id') ?? $user->researcher_id }}">
-                        </div>
-                        <div class="col-md-6 form-group">
-                            <label>Scopus ID</label>
-                            <input type="text" class="form-control" name="scopus_id" value="{{ old('scopus_id') ?? $user->scopus_id }}">
-                        </div>
-                    </div>
-
-                    <div class="row">
-                        <div class="col-md-6 form-group">
-                            <label>Google Scholar URL</label>
-                            <input type="url" class="form-control" name="google_scholar" value="{{ old('google_scholar') ?? $user->google_scholar }}">
-                        </div>
-                        <div class="col-md-6 form-group">
-                            <label>H-Index</label>
-                            <input type="number" class="form-control" name="h_index" value="{{ old('h_index') ?? $user->h_index }}">
-                        </div>
-                    </div>
-
-                    <div class="row">
-                        <div class="col-md-12 form-group">
-                            <label>Number of Publications</label>
-                            <input type="number" class="form-control" name="publications" value="{{ old('publications') ?? $user->publications }}">
-                        </div>
-                    </div>
-
-                    <div class="row">
-                        <div class="col-md-12 form-group">
-                            <label>Research Interest</label>
-                            <textarea class="form-control" name="research_interest" rows="3" oninput="countWords(this, 'researchInterestCount')" maxlength="300">{{ old('research_interest') ?? $user->research_interest }}</textarea>
-                            <small id="researchInterestCount" class="word-count">0/300 words</small>
-                        </div>
-                    </div>
-
-                    <div class="row">
-                        <div class="col-md-12 form-group">
-                            <label>Research Summary</label>
-                            <textarea class="form-control" name="research_summary" rows="3" oninput="countWords(this, 'researchSummaryCount')" maxlength="300">{{ old('research_summary') }}</textarea>
-                            <small id="researchSummaryCount" class="word-count">0/300 words</small>
-                        </div>
-                    </div>
-
-                    <div class="row">
-                        <div class="col-md-12 form-group">
-                            <label>Achievements</label>
-                            <textarea class="form-control" name="achievements" rows="3" oninput="countWords(this, 'achievementsCount')" maxlength="300">{{ old('achievements') ?? $user->achievements }}</textarea>
-                            <small id="achievementsCount" class="word-count">0/300 words</small>
-                        </div>
-                    </div>
-
-                    <div class="row">
-                        <div class="col-md-12 form-group">
-                            <label>Key Publications</label>
-                            <textarea class="form-control" name="key_publications" rows="3" oninput="countWords(this, 'publicationsCount')" maxlength="300">{{ old('key_publications') ?? $user->key_publications }}</textarea>
-                            <small id="publicationsCount" class="word-count">0/300 words</small>
-                        </div>
-                    </div>
-
-                    <div class="row">
-                        <div class="col-md-12 form-group">
-                            <label>Motivation Letter</label>
-                            <textarea class="form-control" name="motivation_letter" rows="3" oninput="countWords(this, 'motivationLetterCount')" maxlength="300">{{ old('motivation_letter') }}</textarea>
-                            <small id="motivationLetterCount" class="word-count">0/300 words</small>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Terms and Conditions -->
-                <div class="form-section">
-                    <div class="form-group">
-                        <div class="checkbox-container">
-                            <input type="checkbox" id="terms" name="terms" required>
-                            <label for="terms">
-                                I agree to the <a href="#">Terms and Conditions</a> and HEREBY CERTIFY that the information 
-                                provided in this form is complete, true and correct to the best of my knowledge.
+                            <label class="flex items-start p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-[#143f60] hover:bg-blue-50 transition-all membership-type-option" data-type="institutional">
+                                <input type="radio" name="membership_type" value="institutional" class="mt-1 w-5 h-5 text-[#143f60]" required>
+                                <div class="ml-4 flex-1">
+                                    <p class="font-semibold text-gray-900">Institutional Membership</p>
+                                    <p class="text-sm text-gray-600">For universities, research institutes, and organizations</p>
+                                </div>
                             </label>
                         </div>
-                    </div>
-                </div>
 
-                <!-- Submit Button -->
-                <div class="form-group text-center">
-                    <button type="submit" class="btn btn-submit">Submit Application</button>
-                </div>
-            </form>
+                        <div id="institutionTypeDiv" class="mt-6 hidden">
+                            <label class="block text-sm font-semibold text-gray-700 mb-3">Institution Type</label>
+                            <select name="institution_type" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#143f60] focus:border-transparent">
+                                <option value="">Select institution type</option>
+                                <option value="university">University</option>
+                                <option value="research_institute">Research Institute</option>
+                                <option value="government">Government Agency</option>
+                                <option value="industry">Industry / Corporate</option>
+                                <option value="non_profit">Non-Profit Organization</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <button type="button" class="mt-8 w-full bg-[#143f60] text-white py-3 rounded-lg font-semibold hover:bg-[#0f2d45] transition-colors next-step">Next Step</button>
+                    </div>
+
+                    <div id="section2" class="step-section hidden">
+                        <div class="mb-8">
+                            <h2 class="text-2xl font-bold text-[#143f60] mb-2 flex items-center gap-2">
+                                <span class="bg-[#143f60] text-white w-8 h-8 rounded-full flex items-center justify-center text-sm">2</span>
+                                Applicant Information
+                            </h2>
+                            <p class="text-gray-600 ml-10">Your personal and institutional details</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">First Name <span class="text-red-500">*</span></label>
+                                <input type="text" name="first_name" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#143f60] focus:border-transparent">
+                                @error('first_name')<span class="text-red-500 text-sm">{{ $message }}</span>@enderror
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Last Name <span class="text-red-500">*</span></label>
+                                <input type="text" name="last_name" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#143f60] focus:border-transparent">
+                                @error('last_name')<span class="text-red-500 text-sm">{{ $message }}</span>@enderror
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Email <span class="text-red-500">*</span></label>
+                                <input type="email" name="email" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#143f60] focus:border-transparent">
+                                @error('email')<span class="text-red-500 text-sm">{{ $message }}</span>@enderror
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Phone</label>
+                                <input type="tel" name="phone" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#143f60] focus:border-transparent">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Institution Name</label>
+                                <input type="text" name="institution_name" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#143f60] focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Department</label>
+                                <input type="text" name="department" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#143f60] focus:border-transparent">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Job Title</label>
+                                <input type="text" name="job_title" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#143f60] focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Country</label>
+                                <input type="text" name="country" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#143f60] focus:border-transparent">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">City</label>
+                            <input type="text" name="city" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#143f60] focus:border-transparent">
+                        </div>
+
+                        <div class="flex gap-3 mt-8">
+                            <button type="button" class="flex-1 bg-gray-200 text-gray-800 py-3 rounded-lg font-semibold hover:bg-gray-300 transition-colors prev-step">Back</button>
+                            <button type="button" class="flex-1 bg-[#143f60] text-white py-3 rounded-lg font-semibold hover:bg-[#0f2d45] transition-colors next-step">Next Step</button>
+                        </div>
+                    </div>
+
+                    <div id="section3" class="step-section hidden">
+                        <div class="mb-8">
+                            <h2 class="text-2xl font-bold text-[#143f60] mb-2 flex items-center gap-2">
+                                <span class="bg-[#143f60] text-white w-8 h-8 rounded-full flex items-center justify-center text-sm">3</span>
+                                Academic & Professional Background
+                            </h2>
+                            <p class="text-gray-600 ml-10">Your qualifications and expertise</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Highest Qualification</label>
+                                <select name="highest_qualification" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#143f60] focus:border-transparent">
+                                    <option value="">Select qualification</option>
+                                    <option value="bachelor">Bachelor's Degree</option>
+                                    <option value="master">Master's Degree</option>
+                                    <option value="phd">Ph.D.</option>
+                                    <option value="postdoc">Post-Doctoral</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Field of Study</label>
+                                <input type="text" name="field_of_study" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#143f60] focus:border-transparent">
+                            </div>
+                        </div>
+
+                        <div class="mb-6">
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Professional Sector</label>
+                            <select name="sector" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#143f60] focus:border-transparent">
+                                <option value="">Select sector</option>
+                                <option value="academia">Academia</option>
+                                <option value="industry">Industry</option>
+                                <option value="research">Research Institute</option>
+                                <option value="government">Government</option>
+                                <option value="nonprofit">Non-Profit</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-6">
+                            <label class="block text-sm font-semibold text-gray-700 mb-3">Fields of Expertise</label>
+                            <div id="expertiseChips" class="flex flex-wrap gap-2 mb-3">
+                                <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm cursor-pointer hover:bg-blue-200" data-expertise="Materials Science">Materials Science</span>
+                                <span class="px-3 py-1 bg-gray-100 text-gray-800 rounded-full text-sm cursor-pointer hover:bg-gray-200" data-expertise="Nanotechnology">Nanotechnology</span>
+                                <span class="px-3 py-1 bg-gray-100 text-gray-800 rounded-full text-sm cursor-pointer hover:bg-gray-200" data-expertise="Polymer Science">Polymer Science</span>
+                                <span class="px-3 py-1 bg-gray-100 text-gray-800 rounded-full text-sm cursor-pointer hover:bg-gray-200" data-expertise="Metallurgy">Metallurgy</span>
+                                <span class="px-3 py-1 bg-gray-100 text-gray-800 rounded-full text-sm cursor-pointer hover:bg-gray-200" data-expertise="Ceramics">Ceramics</span>
+                                <span class="px-3 py-1 bg-gray-100 text-gray-800 rounded-full text-sm cursor-pointer hover:bg-gray-200" data-expertise="Composites">Composites</span>
+                                <span class="px-3 py-1 bg-gray-100 text-gray-800 rounded-full text-sm cursor-pointer hover:bg-gray-200" data-expertise="Sustainability">Sustainability</span>
+                            </div>
+                            <input type="hidden" name="fields_of_expertise" id="fieldsOfExpertise" value="">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Research Interests (Max 200 words)</label>
+                            <textarea name="research_interests" id="researchInterests" maxlength="5000" rows="5" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#143f60] focus:border-transparent resize-none"></textarea>
+                            <div class="flex justify-between mt-2">
+                                <p class="text-gray-600 text-sm">Describe your main research interests and contributions</p>
+                                <span id="wordCount" class="text-gray-500 text-sm">0 words</span>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-3 mt-8">
+                            <button type="button" class="flex-1 bg-gray-200 text-gray-800 py-3 rounded-lg font-semibold hover:bg-gray-300 transition-colors prev-step">Back</button>
+                            <button type="button" class="flex-1 bg-[#143f60] text-white py-3 rounded-lg font-semibold hover:bg-[#0f2d45] transition-colors next-step">Next Step</button>
+                        </div>
+                    </div>
+
+                    <div id="section4" class="step-section hidden">
+                        <div class="mb-8">
+                            <h2 class="text-2xl font-bold text-[#143f60] mb-2 flex items-center gap-2">
+                                <span class="bg-[#143f60] text-white w-8 h-8 rounded-full flex items-center justify-center text-sm">4</span>
+                                Institutional Engagement
+                            </h2>
+                            <p class="text-gray-600 ml-10">Details for institutional membership (if applicable)</p>
+                        </div>
+
+                        <div id="institutionalSection" class="hidden bg-gray-50 p-6 rounded-lg">
+                            <div class="mb-6">
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Number of Representatives</label>
+                                <div class="flex items-center gap-4">
+                                    <input type="range" name="num_representatives" min="1" max="100" value="1" class="flex-1" id="numRepresentatives">
+                                    <span id="numRepValue" class="text-lg font-semibold text-[#143f60] w-12">1</span>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-3">Areas of Interest</label>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                    @foreach (['Research Collaboration', 'Industry Partnerships', 'Student Programs', 'Conference Participation', 'Standards Development', 'Technical Working Groups'] as $area)
+                                        <label class="flex items-center">
+                                            <input type="checkbox" name="areas_of_interest[]" value="{{ $area }}" class="w-4 h-4 text-[#143f60] rounded">
+                                            <span class="ml-2 text-gray-700">{{ $area }}</span>
+                                        </label>
+                                    @endforeach
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="text-gray-500 text-center py-8" id="noInstitutionalMsg">This section applies only to institutional membership. Please select institutional membership in Step 1 to complete this section.</p>
+
+                        <div class="flex gap-3 mt-8">
+                            <button type="button" class="flex-1 bg-gray-200 text-gray-800 py-3 rounded-lg font-semibold hover:bg-gray-300 transition-colors prev-step">Back</button>
+                            <button type="button" class="flex-1 bg-[#143f60] text-white py-3 rounded-lg font-semibold hover:bg-[#0f2d45] transition-colors next-step">Next Step</button>
+                        </div>
+                    </div>
+
+                    <div id="section5" class="step-section hidden">
+                        <div class="mb-8">
+                            <h2 class="text-2xl font-bold text-[#143f60] mb-2 flex items-center gap-2">
+                                <span class="bg-[#143f60] text-white w-8 h-8 rounded-full flex items-center justify-center text-sm">5</span>
+                                Fellowship Nomination Details
+                            </h2>
+                            <p class="text-gray-600 ml-10">Information for Fellow/Honors applicants</p>
+                        </div>
+
+                        <div id="fellowshipSection" class="hidden">
+                            <div class="bg-amber-50 border border-amber-200 rounded-lg p-4 mb-6">
+                                <p class="text-sm text-amber-800">This section is visible only for Fellow (FIAAM) and Distinguished Fellow (DFIAAM) nominations.</p>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-2">Nominator Name</label>
+                                    <input type="text" name="nominator_name" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#143f60] focus:border-transparent">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-2">Nominator Email</label>
+                                    <input type="email" name="nominator_email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#143f60] focus:border-transparent">
+                                </div>
+                            </div>
+
+                            <div class="mb-6">
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Nominator Institution</label>
+                                <input type="text" name="nominator_institution" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#143f60] focus:border-transparent">
+                            </div>
+
+                            <div class="mb-6">
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Nomination Statement</label>
+                                <textarea name="nomination_statement" rows="4" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#143f60] focus:border-transparent resize-none"></textarea>
+                            </div>
+
+                            <div class="mb-6">
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Contribution Summary</label>
+                                <textarea name="contribution_summary" rows="4" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#143f60] focus:border-transparent resize-none"></textarea>
+                            </div>
+
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-2">Curriculum Vitae (CV)</label>
+                                    <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-[#143f60] transition-colors cursor-pointer file-upload" data-type="cv">
+                                        <input type="file" name="cv_file" accept=".pdf,.doc,.docx" class="hidden" id="cvFile">
+                                        <svg class="w-8 h-8 text-gray-400 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10"/>
+                                        </svg>
+                                        <p class="text-gray-600">Click to upload or drag and drop</p>
+                                        <p class="text-xs text-gray-500">PDF, DOC or DOCX (max 5 MB)</p>
+                                        <p id="cvFileName" class="text-sm text-[#143f60] mt-2 hidden"></p>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-2">Recommendation Letters</label>
+                                    <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-[#143f60] transition-colors cursor-pointer file-upload" data-type="recommendation">
+                                        <input type="file" name="recommendation_files[]" accept=".pdf,.doc,.docx" multiple class="hidden" id="recommendationFiles">
+                                        <svg class="w-8 h-8 text-gray-400 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10"/>
+                                        </svg>
+                                        <p class="text-gray-600">Click to upload or drag and drop</p>
+                                        <p class="text-xs text-gray-500">PDF, DOC or DOCX (max 5 MB per file)</p>
+                                        <p id="recommendationFileNames" class="text-sm text-[#143f60] mt-2 hidden"></p>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-2">Publications / Patents</label>
+                                    <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-[#143f60] transition-colors cursor-pointer file-upload" data-type="publication">
+                                        <input type="file" name="publication_files[]" accept=".pdf,.doc,.docx" multiple class="hidden" id="publicationFiles">
+                                        <svg class="w-8 h-8 text-gray-400 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10"/>
+                                        </svg>
+                                        <p class="text-gray-600">Click to upload or drag and drop</p>
+                                        <p class="text-xs text-gray-500">PDF, DOC or DOCX (max 10 MB per file)</p>
+                                        <p id="publicationFileNames" class="text-sm text-[#143f60] mt-2 hidden"></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="text-gray-500 text-center py-8" id="noFellowshipMsg">This section applies only to Fellowship nominations. Please select Fellow/Honors membership in Step 1 to complete this section.</p>
+
+                        <div class="flex gap-3 mt-8">
+                            <button type="button" class="flex-1 bg-gray-200 text-gray-800 py-3 rounded-lg font-semibold hover:bg-gray-300 transition-colors prev-step">Back</button>
+                            <button type="button" class="flex-1 bg-[#143f60] text-white py-3 rounded-lg font-semibold hover:bg-[#0f2d45] transition-colors next-step">Next Step</button>
+                        </div>
+                    </div>
+
+                    <div id="section6" class="step-section hidden">
+                        <div class="mb-8">
+                            <h2 class="text-2xl font-bold text-[#143f60] mb-2 flex items-center gap-2">
+                                <span class="bg-[#143f60] text-white w-8 h-8 rounded-full flex items-center justify-center text-sm">6</span>
+                                Membership Duration
+                            </h2>
+                            <p class="text-gray-600 ml-10">Select your membership period</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                            <label class="flex items-center p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-[#143f60] hover:bg-blue-50 transition-all">
+                                <input type="radio" name="duration_years" value="1" class="w-5 h-5 text-[#143f60]">
+                                <div class="ml-4">
+                                    <p class="font-semibold text-gray-900">1 Year</p>
+                                    <p class="text-sm text-gray-600">EUR 150 / year</p>
+                                </div>
+                            </label>
+
+                            <label class="flex items-center p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-[#143f60] hover:bg-blue-50 transition-all">
+                                <input type="radio" name="duration_years" value="3" class="w-5 h-5 text-[#143f60]">
+                                <div class="ml-4">
+                                    <p class="font-semibold text-gray-900">3 Years</p>
+                                    <p class="text-sm text-gray-600">EUR 400 (save 20%)</p>
+                                </div>
+                            </label>
+
+                            <label class="flex items-center p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-[#143f60] hover:bg-blue-50 transition-all">
+                                <input type="radio" name="duration_years" value="5" class="w-5 h-5 text-[#143f60]">
+                                <div class="ml-4">
+                                    <p class="font-semibold text-gray-900">5 Years</p>
+                                    <p class="text-sm text-gray-600">EUR 600 (save 20%)</p>
+                                </div>
+                            </label>
+
+                            <label class="flex items-center p-4 border-2 border-[#143f60] rounded-lg cursor-pointer hover:bg-blue-50 transition-all bg-blue-50">
+                                <input type="radio" name="is_lifetime" value="1" class="w-5 h-5 text-[#143f60]">
+                                <div class="ml-4">
+                                    <p class="font-semibold text-gray-900">Lifetime Membership</p>
+                                    <p class="text-sm text-gray-600">EUR 2,500 (one-time)</p>
+                                </div>
+                            </label>
+                        </div>
+
+                        <div class="flex gap-3 mt-8">
+                            <button type="button" class="flex-1 bg-gray-200 text-gray-800 py-3 rounded-lg font-semibold hover:bg-gray-300 transition-colors prev-step">Back</button>
+                            <button type="button" class="flex-1 bg-[#143f60] text-white py-3 rounded-lg font-semibold hover:bg-[#0f2d45] transition-colors next-step">Next Step</button>
+                        </div>
+                    </div>
+
+                    <div id="section7" class="step-section hidden">
+                        <div class="mb-8">
+                            <h2 class="text-2xl font-bold text-[#143f60] mb-2 flex items-center gap-2">
+                                <span class="bg-[#143f60] text-white w-8 h-8 rounded-full flex items-center justify-center text-sm">7</span>
+                                Declaration & Ethics Compliance
+                            </h2>
+                            <p class="text-gray-600 ml-10">Confirm your commitment to IAAM values</p>
+                        </div>
+
+                        <div class="bg-gray-50 p-6 rounded-lg space-y-4">
+                            <label class="flex items-start">
+                                <input type="checkbox" name="code_of_conduct" value="1" required class="mt-1 w-4 h-4 text-[#143f60] rounded">
+                                <span class="ml-3 text-sm text-gray-700">I agree to uphold the <strong>IAAM Code of Conduct</strong> and professional ethics in all interactions</span>
+                            </label>
+
+                            <label class="flex items-start">
+                                <input type="checkbox" name="confidentiality" value="1" required class="mt-1 w-4 h-4 text-[#143f60] rounded">
+                                <span class="ml-3 text-sm text-gray-700">I commit to maintaining <strong>confidentiality</strong> of proprietary information shared within IAAM</span>
+                            </label>
+
+                            <label class="flex items-start">
+                                <input type="checkbox" name="no_plagiarism" value="1" required class="mt-1 w-4 h-4 text-[#143f60] rounded">
+                                <span class="ml-3 text-sm text-gray-700">I confirm that all information provided is <strong>original and truthful</strong>, with no plagiarism or misrepresentation</span>
+                            </label>
+
+                            <label class="flex items-start">
+                                <input type="checkbox" name="conflict_interest" value="1" required class="mt-1 w-4 h-4 text-[#143f60] rounded">
+                                <span class="ml-3 text-sm text-gray-700">I have disclosed any <strong>conflicts of interest</strong> relevant to my IAAM membership</span>
+                            </label>
+
+                            <label class="flex items-start">
+                                <input type="checkbox" name="ethics_approval" value="1" required class="mt-1 w-4 h-4 text-[#143f60] rounded">
+                                <span class="ml-3 text-sm text-gray-700">I confirm my research has received appropriate <strong>ethics approvals</strong> and follows institutional guidelines</span>
+                            </label>
+
+                            <label class="flex items-start">
+                                <input type="checkbox" name="data_privacy" value="1" required class="mt-1 w-4 h-4 text-[#143f60] rounded">
+                                <span class="ml-3 text-sm text-gray-700">I acknowledge the <strong>Privacy Policy</strong> and consent to my data being processed per GDPR requirements</span>
+                            </label>
+                        </div>
+
+                        <div class="flex gap-3 mt-8">
+                            <button type="button" class="flex-1 bg-gray-200 text-gray-800 py-3 rounded-lg font-semibold hover:bg-gray-300 transition-colors prev-step">Back</button>
+                            <button type="button" class="flex-1 bg-[#143f60] text-white py-3 rounded-lg font-semibold hover:bg-[#0f2d45] transition-colors next-step">Review & Submit</button>
+                        </div>
+                    </div>
+
+                    <div id="section8" class="step-section hidden">
+                        <div class="mb-8">
+                            <h2 class="text-2xl font-bold text-[#143f60] mb-2 flex items-center gap-2">
+                                <span class="bg-[#143f60] text-white w-8 h-8 rounded-full flex items-center justify-center text-sm">8</span>
+                                Review & Submit
+                            </h2>
+                            <p class="text-gray-600 ml-10">Verify your application before submission</p>
+                        </div>
+
+                        <div class="bg-gradient-to-br from-blue-50 to-blue-100 border border-blue-200 rounded-lg p-6 mb-6">
+                            <h3 class="font-semibold text-gray-900 mb-3">Application Summary</h3>
+                            <dl class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <dt class="text-sm font-medium text-gray-600">Membership Type</dt>
+                                    <dd id="summaryMembershipType" class="text-gray-900 font-semibold">-</dd>
+                                </div>
+                                <div>
+                                    <dt class="text-sm font-medium text-gray-600">Full Name</dt>
+                                    <dd id="summaryFullName" class="text-gray-900 font-semibold">-</dd>
+                                </div>
+                                <div>
+                                    <dt class="text-sm font-medium text-gray-600">Email</dt>
+                                    <dd id="summaryEmail" class="text-gray-900 font-semibold">-</dd>
+                                </div>
+                                <div>
+                                    <dt class="text-sm font-medium text-gray-600">Institution</dt>
+                                    <dd id="summaryInstitution" class="text-gray-900 font-semibold">-</dd>
+                                </div>
+                                <div>
+                                    <dt class="text-sm font-medium text-gray-600">Duration</dt>
+                                    <dd id="summaryDuration" class="text-gray-900 font-semibold">-</dd>
+                                </div>
+                                <div>
+                                    <dt class="text-sm font-medium text-gray-600">Expertise Areas</dt>
+                                    <dd id="summaryExpertise" class="text-gray-900 font-semibold">-</dd>
+                                </div>
+                            </dl>
+                        </div>
+
+                        <button type="submit" class="w-full bg-[#143f60] text-white py-3 rounded-lg font-semibold hover:bg-[#0f2d45] transition-colors mb-3">Submit Membership Application</button>
+                        <button type="button" class="w-full bg-gray-200 text-gray-800 py-3 rounded-lg font-semibold hover:bg-gray-300 transition-colors prev-step">Back to Review</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="mt-8 text-center text-gray-600 text-sm">
+                <p>Need help? Contact IAAM Membership Office at <a href="mailto:membership@iaam.org" class="text-[#143f60] hover:underline">membership@iaam.org</a></p>
+            </div>
         </div>
     </div>
 
     <script>
-        function toggleOtherInput() {
-            const subjectAreaDropdown = document.querySelector('select[name="subject_area"]');
-            const otherSubjectAreaContainer = document.getElementById('otherSubjectAreaContainer');
-            
-            if (subjectAreaDropdown.value === 'Other') {
-                otherSubjectAreaContainer.style.display = 'block';
-            } else {
-                otherSubjectAreaContainer.style.display = 'none';
-            }
-        }
-
-        function countWords(textarea, countId) {
-            const words = textarea.value.trim().split(/\s+/).filter(word => word.length > 0);
-            const wordCount = words.length;
-            document.getElementById(countId).innerText = `${wordCount}/300 words`;
-            
-            if (wordCount > 300) {
-                textarea.value = words.slice(0, 300).join(' ');
-                document.getElementById(countId).innerText = `300/300 words`;
-            }
-        }
-
-        function validateAge() {
-            const dobInput = document.querySelector('input[name="date_of_birth"]');
-            const dobValue = dobInput.value;
-            if (!dobValue) return;
-
-            const dobDate = new Date(dobValue);
-            const today = new Date();
-
-            let age = today.getFullYear() - dobDate.getFullYear();
-            const monthDiff = today.getMonth() - dobDate.getMonth();
-
-            if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < dobDate.getDate())) {
-                age--;
-            }
-
-            if (age < 18) {
-                alert('Members should be at least 18 years old.');
-                dobInput.value = '';
-            }
-        }
-
-        // Initialize on page load
         document.addEventListener('DOMContentLoaded', function() {
-            toggleOtherInput();
-        });
+            const form = document.getElementById('membershipForm');
+            const sections = document.querySelectorAll('.step-section');
+            const stepIndicators = document.querySelectorAll('.step-indicator');
+            let currentStep = 1;
+            const totalSteps = sections.length;
 
-        document.addEventListener('DOMContentLoaded', function() {
-            const countrySelect = document.querySelector('select[name="country"]');
-            const countryCodeInput = document.getElementById('country_code');
-            
-            // Update country code when country changes
-            countrySelect.addEventListener('change', function() {
-                const selectedOption = this.options[this.selectedIndex];
-                countryCodeInput.value = selectedOption.dataset.code || '';
+            function showStep(step) {
+                sections.forEach(section => section.classList.add('hidden'));
+                sections[step - 1].classList.remove('hidden');
+                document.getElementById(`section${step}`).classList.remove('hidden');
+
+                stepIndicators.forEach((indicator, index) => {
+                    if (index < step) {
+                        indicator.classList.add('bg-[#143f60]', 'text-white');
+                        indicator.classList.remove('bg-white', 'bg-opacity-30', 'text-white');
+                    } else if (index === step - 1) {
+                        indicator.classList.add('bg-white', 'text-[#143f60]');
+                        indicator.classList.remove('bg-opacity-30');
+                    } else {
+                        indicator.classList.add('bg-white', 'bg-opacity-30', 'text-white');
+                        indicator.classList.remove('bg-[#143f60]', 'text-white');
+                    }
+                });
+
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            document.querySelectorAll('.next-step').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    if (currentStep < totalSteps) {
+                        currentStep++;
+                        showStep(currentStep);
+                    }
+                });
             });
-            
-            // Initialize country code if a country is already selected
-            if (countrySelect.value) {
-                const selectedOption = countrySelect.options[countrySelect.selectedIndex];
-                countryCodeInput.value = selectedOption.dataset.code || '';
+
+            document.querySelectorAll('.prev-step').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    if (currentStep > 1) {
+                        currentStep--;
+                        showStep(currentStep);
+                    }
+                });
+            });
+
+            document.querySelectorAll('.membership-type-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    const type = this.dataset.type;
+                    document.getElementById('institutionTypeDiv').classList.toggle('hidden', type !== 'institutional');
+                    document.getElementById('institutionalSection').classList.toggle('hidden', type !== 'institutional');
+                    document.getElementById('noInstitutionalMsg').classList.toggle('hidden', type === 'institutional');
+                    document.getElementById('fellowshipSection').classList.toggle('hidden', type !== 'fellow');
+                    document.getElementById('noFellowshipMsg').classList.toggle('hidden', type === 'fellow');
+                });
+            });
+
+            document.querySelectorAll('#expertiseChips span').forEach(chip => {
+                chip.addEventListener('click', function() {
+                    this.classList.toggle('bg-blue-100');
+                    this.classList.toggle('bg-gray-100');
+                    this.classList.toggle('text-blue-800');
+                    this.classList.toggle('text-gray-800');
+                    updateExpertiseField();
+                });
+            });
+
+            function updateExpertiseField() {
+                const selected = Array.from(document.querySelectorAll('#expertiseChips span.bg-blue-100')).map(el => el.dataset.expertise);
+                document.getElementById('fieldsOfExpertise').value = JSON.stringify(selected);
             }
+
+            document.getElementById('researchInterests').addEventListener('input', function() {
+                const words = this.value.trim().split(/\s+/).filter(w => w.length > 0).length;
+                document.getElementById('wordCount').textContent = `${words} words`;
+            });
+
+            document.getElementById('numRepresentatives').addEventListener('input', function() {
+                document.getElementById('numRepValue').textContent = this.value;
+            });
+
+            document.querySelectorAll('.file-upload').forEach(area => {
+                const type = area.dataset.type;
+                const input = area.querySelector('input[type="file"]');
+                const fileNames = area.querySelector(`#${type}FileNames`);
+                const fileName = area.querySelector(`#${type}FileName`);
+
+                area.addEventListener('click', () => input.click());
+
+                area.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    area.classList.add('border-[#143f60]', 'bg-blue-50');
+                });
+
+                area.addEventListener('dragleave', () => {
+                    area.classList.remove('border-[#143f60]', 'bg-blue-50');
+                });
+
+                area.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    input.files = e.dataTransfer.files;
+                    updateFileDisplay();
+                });
+
+                input.addEventListener('change', updateFileDisplay);
+
+                function updateFileDisplay() {
+                    if (input.files.length > 0) {
+                        if (input.multiple) {
+                            fileNames.textContent = `${input.files.length} file(s) selected`;
+                            fileNames.classList.remove('hidden');
+                        } else {
+                            fileName.textContent = input.files[0].name;
+                            fileName.classList.remove('hidden');
+                        }
+                    }
+                }
+            });
+
+            form.addEventListener('submit', function(e) {
+                if (currentStep !== totalSteps) {
+                    e.preventDefault();
+                }
+            });
+
+            showStep(1);
         });
     </script>
+
+    <style>
+        .step-section {
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</body>
 @endsection
