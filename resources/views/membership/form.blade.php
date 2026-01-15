@@ -856,8 +856,8 @@ body{font-family:Inter,Source Sans 3,sans-serif;font-size:14px}
 </div>
 
 <div class="d-flex justify-content-between mt-4">
-<button type="button" onclick="prev()">Previous</button>
-<button type="button" onclick="next()">Next</button>
+<button type="button" onclick="prev()" class="btn btn-outline" >Previous</button>
+<button type="button" onclick="next()" class="btn btn-primary">Next</button>
 </div>
 
 </form>
