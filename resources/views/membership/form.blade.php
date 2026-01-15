@@ -648,342 +648,222 @@
 @extends('layouts.afterlogin')
 
 @section('content')
+<div class="container-fluid p-0">
 
-<style>
-/* ================= IAAM MULTI STEP FORM ================= */
-
-.iaam-container{
-    max-width: 980px;
-    margin: 30px auto;
-}
-
-/* Card */
-.iaam-card{
-    background:#fff;
-    border-radius:12px;
-    padding:28px 30px;
-    border:1px solid #e5e7eb;
-    box-shadow:0 4px 10px rgba(0,0,0,.04);
-}
-
-/* Progress */
-.progress-bar{
-    height:6px;
-    background:#e5e7eb;
-    border-radius:6px;
-    overflow:hidden;
-    margin-bottom:25px;
-}
-.progress-fill{
-    height:100%;
-    width:25%;
-    background:#143f60;
-    transition:.3s;
-}
-
-/* Headings */
-.section-title{
-    font-size:18px;
-    font-weight:600;
-    margin-bottom:20px;
-}
-
-/* STEP VISIBILITY */
-.step{ display:none; }
-.step.active{ display:block; }
-
-/* OPTION CARDS */
-.option-card{
-    display:flex;
-    gap:14px;
-    border:1px solid #e5e7eb;
-    border-radius:8px;
-    padding:14px;
-    margin-bottom:12px;
-    cursor:pointer;
-}
-.option-card input{ margin-top:4px; }
-.option-card p{
-    margin:4px 0 0;
-    font-size:12px;
-    color:#6b7280;
-}
-
-/* Fellow Box */
-.fellow-box{
-    background:#fff7d6;
-    border:1px solid #fde68a;
-    border-radius:10px;
-    padding:18px;
-    margin:22px 0;
-}
-.badge{
-    background:#facc15;
-    font-size:11px;
-    padding:4px 8px;
-    border-radius:6px;
-}
-
-/* Toggle */
-.applicant-toggle{
-    display:flex;
-    background:#f3f4f6;
-    border-radius:999px;
-    padding:4px;
-    margin-bottom:26px;
-}
-.applicant-toggle button{
-    flex:1;
-    border:none;
-    background:transparent;
-    padding:10px;
-    font-size:13px;
-    border-radius:999px;
-    cursor:pointer;
-}
-.applicant-toggle button.active{
-    background:#fff;
-    font-weight:600;
-    box-shadow:0 1px 4px rgba(0,0,0,.08);
-}
-
-/* FORM GRID */
-.form-grid{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:18px;
-}
-.form-group{
-    display:flex;
-    flex-direction:column;
-}
-.form-group.full{ grid-column:span 3; }
-
-.form-group label{
-    font-size:12px;
-    margin-bottom:6px;
-}
-.form-group label span{ color:#dc2626; }
-
-.form-group input,
-.form-group select{
-    height:42px;
-    padding:0 14px;
-    border-radius:8px;
-    border:none;
-    background:#f3f4f6;
-    font-size:13px;
-}
-
-/* ACTIONS */
-.actions{
-    display:flex;
-    justify-content:space-between;
-    margin-top:25px;
-}
-.btn-outline{
-    border:1px solid #143f60;
-    color:#143f60;
-    background:#fff;
-    padding:10px 22px;
-    border-radius:6px;
-}
-.btn-primary{
-    background:#143f60;
-    color:#fff;
-    border:none;
-    padding:10px 22px;
-    border-radius:6px;
-}
-</style>
-
-<div class="iaam-container">
-
-    <!-- Progress -->
-    <div class="progress-bar">
-        <div class="progress-fill" id="progressFill"></div>
+    {{-- ===== HEADER ===== --}}
+    <div class="bg-primary text-white p-4">
+        <h3 class="mb-1">IAAM Membership Application</h3>
+        <p class="mb-0">International Association of Advanced Materials</p>
     </div>
 
-    <div class="iaam-card">
+    {{-- ===== STEPPER ===== --}}
+    <div class="bg-white py-4 shadow-sm">
+        <div class="container">
 
-        <!-- ================= STEP 1 ================= -->
-        <div class="step active" id="step1">
-
-            <div class="section-title">Membership Type Selection</div>
-
-            <h4>Individual Membership</h4>
-
-            <label class="option-card">
-                <input type="radio" name="membership_type">
-                <div>
-                    <strong>Student Membership</strong>
-                    <p>For undergraduate and graduate students</p>
-                </div>
-            </label>
-
-            <label class="option-card">
-                <input type="radio" name="membership_type">
-                <div>
-                    <strong>Regular Membership</strong>
-                    <p>For researchers and professionals</p>
-                </div>
-            </label>
-
-            <label class="option-card">
-                <input type="radio" name="membership_type">
-                <div>
-                    <strong>Senior Membership</strong>
-                    <p>For established researchers</p>
-                </div>
-            </label>
-
-            <div class="fellow-box">
-                <div style="display:flex;justify-content:space-between;">
-                    <strong>Fellow & Honors</strong>
-                    <span class="badge">Nomination Required</span>
-                </div>
-
-                <label class="option-card">
-                    <input type="radio" name="membership_type">
-                    <div>
-                        <strong>Fellow of IAAM (FIAAM)</strong>
-                        <p>Outstanding contributions</p>
-                    </div>
-                </label>
-
-                <label class="option-card">
-                    <input type="radio" name="membership_type">
-                    <div>
-                        <strong>Distinguished Fellow (DFIAAM)</strong>
-                        <p>Lifetime achievements</p>
-                    </div>
-                </label>
+            {{-- Progress Bar --}}
+            <div class="progress mb-4" style="height:6px;">
+                <div id="progressBar" class="progress-bar bg-dark" style="width:14%;"></div>
             </div>
 
-            <h4>Institutional Membership</h4>
+            {{-- Steps --}}
+            <div class="d-flex justify-content-between text-center stepper">
 
-            <label class="option-card">
-                <input type="radio" name="membership_type">
-                <div>
-                    <strong>Institution / Industry / Government</strong>
+                <div class="step active" data-step="1">
+                    <div class="step-icon bg-success text-white">👤</div>
+                    <small class="text-success">Membership Type</small>
                 </div>
-            </label>
 
-            <div class="actions">
-                <div></div>
-                <button class="btn-primary" onclick="goStep(2)">Next Step</button>
+                <div class="step" data-step="2">
+                    <div class="step-icon">🧑</div>
+                    <small>Applicant Info</small>
+                </div>
+
+                <div class="step">
+                    <div class="step-icon">🎓</div>
+                    <small>Background</small>
+                </div>
+
+                <div class="step">
+                    <div class="step-icon">🏛</div>
+                    <small>Engagement</small>
+                </div>
+
+                <div class="step">
+                    <div class="step-icon">🏅</div>
+                    <small>Fellowship</small>
+                </div>
+
+                <div class="step">
+                    <div class="step-icon">📅</div>
+                    <small>Duration</small>
+                </div>
+
+                <div class="step">
+                    <div class="step-icon">📄</div>
+                    <small>Declaration</small>
+                </div>
+
+                <div class="step">
+                    <div class="step-icon">✈️</div>
+                    <small>Submit</small>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    {{-- ===== FORM BODY ===== --}}
+    <div class="container my-5">
+
+        {{-- ================= STEP 1 ================= --}}
+        <div id="step-1" class="step-content">
+
+            <h4 class="mb-4">Select Membership Type</h4>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card membership-card active" onclick="selectMembership('individual')">
+                        <div class="card-body text-center">
+                            <h5>Individual Membership</h5>
+                            <p class="text-muted">For individual researchers & professionals</p>
+                            <input type="radio" name="membership_type" value="individual" checked hidden>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card membership-card" onclick="selectMembership('institutional')">
+                        <div class="card-body text-center">
+                            <h5>Institutional Membership</h5>
+                            <p class="text-muted">For universities, institutes & companies</p>
+                            <input type="radio" name="membership_type" value="institutional" hidden>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-end mt-4">
+                <button class="btn btn-primary" onclick="nextStep(2)">Next</button>
             </div>
         </div>
 
-        <!-- ================= STEP 2 ================= -->
-        <div class="step" id="step2">
+        {{-- ================= STEP 2 ================= --}}
+        <div id="step-2" class="step-content d-none">
 
-            <div class="section-title">Applicant Information</div>
+            <h4 class="mb-4">Applicant Information</h4>
 
-            <div class="applicant-toggle">
-                <button type="button" class="active" onclick="toggleApplicant('individual')">
-                    Individual Applicant
-                </button>
-                <button type="button" onclick="toggleApplicant('institutional')">
-                    Institutional / Industry / Government Applicant
-                </button>
-            </div>
+            {{-- Individual --}}
+            <div id="individualForm">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" class="form-control">
+                    </div>
 
-            <div class="form-grid" id="individualForm">
-
-                <div class="form-group">
-                    <label>Title <span>*</span></label>
-                    <select>
-                        <option>Select</option>
-                        <option>Dr.</option>
-                        <option>Prof.</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label>First Name <span>*</span></label>
-                    <input type="text">
-                </div>
-
-                <div class="form-group">
-                    <label>Last Name <span>*</span></label>
-                    <input type="text">
-                </div>
-
-                <div class="form-group full">
-                    <label>Email Address <span>*</span></label>
-                    <input type="email">
-                </div>
-
-                <div class="form-group">
-                    <label>Phone Number <span>*</span></label>
-                    <input type="text">
-                </div>
-
-                <div class="form-group">
-                    <label>Date of Birth</label>
-                    <input type="text">
-                </div>
-
-                <div class="form-group">
-                    <label>Nationality <span>*</span></label>
-                    <input type="text">
-                </div>
-
-                <div class="form-group">
-                    <label>Current Position <span>*</span></label>
-                    <input type="text">
-                </div>
-
-                <div class="form-group">
-                    <label>Current Institution <span>*</span></label>
-                    <input type="text">
-                </div>
-
-            </div>
-
-            <div class="form-grid" id="institutionForm" style="display:none;">
-                <div class="form-group full">
-                    <label>Organization Name <span>*</span></label>
-                    <input type="text">
-                </div>
-                <div class="form-group full">
-                    <label>Official Email <span>*</span></label>
-                    <input type="email">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control">
+                    </div>
                 </div>
             </div>
 
-            <div class="actions">
-                <button class="btn-outline" onclick="goStep(1)">Previous</button>
-                <button class="btn-primary">Next Step</button>
+            {{-- Institutional --}}
+            <div id="institutionalForm" class="d-none">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Institution Name</label>
+                        <input type="text" class="form-control">
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Contact Person</label>
+                        <input type="text" class="form-control">
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-between mt-4">
+                <button class="btn btn-outline-secondary" onclick="prevStep(1)">Back</button>
+                <button class="btn btn-primary">Save & Continue</button>
             </div>
         </div>
 
     </div>
 </div>
 
-<script>
-function goStep(step){
-    document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
-    document.getElementById('step'+step).classList.add('active');
-
-    document.getElementById('progressFill').style.width =
-        step === 1 ? '25%' : '50%';
+{{-- ===== STYLES ===== --}}
+<style>
+.stepper .step {
+    width: 100%;
 }
 
-function toggleApplicant(type){
-    document.querySelectorAll('.applicant-toggle button')
-        .forEach(btn => btn.classList.remove('active'));
+.step-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #f1f1f1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 6px;
+    font-size: 20px;
+}
 
-    event.target.classList.add('active');
+.step.active .step-icon {
+    background: #198754;
+    color: #fff;
+}
 
-    document.getElementById('individualForm').style.display =
-        type === 'individual' ? 'grid' : 'none';
+.membership-card {
+    cursor: pointer;
+    border: 2px solid #eee;
+}
 
-    document.getElementById('institutionForm').style.display =
-        type === 'institutional' ? 'grid' : 'none';
+.membership-card.active {
+    border-color: #198754;
+    background: #f0fff6;
+}
+</style>
+
+{{-- ===== JS ===== --}}
+<script>
+let membershipType = 'individual';
+
+function selectMembership(type) {
+    membershipType = type;
+
+    document.querySelectorAll('.membership-card').forEach(c => c.classList.remove('active'));
+    event.currentTarget.classList.add('active');
+}
+
+function nextStep(step) {
+    document.querySelectorAll('.step-content').forEach(s => s.classList.add('d-none'));
+    document.getElementById('step-' + step).classList.remove('d-none');
+
+    updateStepper(step);
+    toggleForms();
+}
+
+function prevStep(step) {
+    nextStep(step);
+}
+
+function toggleForms() {
+    if (membershipType === 'individual') {
+        document.getElementById('individualForm').classList.remove('d-none');
+        document.getElementById('institutionalForm').classList.add('d-none');
+    } else {
+        document.getElementById('institutionalForm').classList.remove('d-none');
+        document.getElementById('individualForm').classList.add('d-none');
+    }
+}
+
+function updateStepper(step) {
+    document.querySelectorAll('.step').forEach((s, i) => {
+        s.classList.toggle('active', i < step);
+    });
+
+    document.getElementById('progressBar').style.width = (step * 14) + '%';
 }
 </script>
-
 @endsection
-
