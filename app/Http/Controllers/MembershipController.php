@@ -19,7 +19,7 @@ use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Support\Facades\Auth;
 
 class MembershipController extends Controller
-{ß
+{
     // Save email to unsubscribed table
     public function storeold(Request $request)
     {
