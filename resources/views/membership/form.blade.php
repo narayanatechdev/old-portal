@@ -1,6 +1,7 @@
-@extends('layouts.afterlogin')
+ {{-- @extends('layouts.afterlogin')
 @section('content')
-    <div class="min-h-screen py-8 px-4 sm:px-6 lg:px-8">
+
+    {{-- <div class="min-h-screen py-8 px-4 sm:px-6 lg:px-8">
         <div class="max-w-4xl mx-auto">
             <div class="bg-white rounded-xl shadow-lg overflow-hidden">
                 <div class="bg-gradient-to-r from-[#143f60] to-[#1a5a80] px-6 sm:px-8 py-8">
@@ -640,5 +641,236 @@
             from { opacity: 0; }
             to { opacity: 1; }
         }
-    </style>
+    </style> 
+@endsection--}}
+
+
+@extends('layouts.afterlogin')
+
+@section('content')
+
+<style>
+/* ===== IAAM Applicant Form (Pixel Match) ===== */
+
+.iaam-wrapper {
+    max-width: 920px;
+    margin: 30px auto;
+}
+
+/* Card */
+.iaam-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 28px 30px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+}
+
+.iaam-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 22px;
+    color: #111827;
+}
+
+/* Toggle */
+.applicant-toggle {
+    display: flex;
+    background: #f3f4f6;
+    border-radius: 999px;
+    padding: 4px;
+    margin-bottom: 26px;
+}
+
+.applicant-toggle button {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 10px 14px;
+    font-size: 13px;
+    border-radius: 999px;
+    cursor: pointer;
+    color: #374151;
+}
+
+.applicant-toggle button.active {
+    background: #ffffff;
+    font-weight: 600;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+
+/* Grid */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group.full {
+    grid-column: span 3;
+}
+
+/* Labels */
+.form-group label {
+    font-size: 12px;
+    font-weight: 500;
+    margin-bottom: 6px;
+    color: #111827;
+}
+
+.form-group label span {
+    color: #dc2626;
+}
+
+/* Inputs */
+.form-group input,
+.form-group select {
+    height: 42px;
+    padding: 0 14px;
+    border-radius: 8px;
+    border: none;
+    background: #f3f4f6;
+    font-size: 13px;
+    color: #111827;
+}
+
+.form-group input::placeholder {
+    color: #9ca3af;
+}
+
+/* Actions */
+.form-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 22px;
+}
+
+.btn-prev {
+    border: 1px solid #143f60;
+    color: #143f60;
+    background: #ffffff;
+    padding: 10px 22px;
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.btn-next {
+    background: #143f60;
+    color: #ffffff;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+/* Footer links */
+.form-footer {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 12px;
+}
+
+.form-footer a {
+    color: #143f60;
+    margin: 0 10px;
+    text-decoration: none;
+}
+</style>
+
+<div class="iaam-wrapper">
+
+    <div class="iaam-card">
+
+        <div class="iaam-title">Applicant Information</div>
+
+        <!-- Applicant Type Toggle -->
+        <div class="applicant-toggle">
+            <button type="button" class="active">Individual Applicant</button>
+            <button type="button">Institutional / Industry / Government Applicant</button>
+        </div>
+
+        <!-- Form -->
+        <form method="POST" action="#">
+            @csrf
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Title <span>*</span></label>
+                    <select name="title">
+                        <option value="">Select</option>
+                        <option>Dr.</option>
+                        <option>Prof.</option>
+                        <option>Mr.</option>
+                        <option>Ms.</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>First Name <span>*</span></label>
+                    <input type="text" name="first_name" placeholder="Enter first name">
+                </div>
+
+                <div class="form-group">
+                    <label>Last Name <span>*</span></label>
+                    <input type="text" name="last_name" placeholder="Enter last name">
+                </div>
+
+                <div class="form-group full">
+                    <label>Email Address <span>*</span></label>
+                    <input type="email" name="email" placeholder="your.email@institution.edu">
+                </div>
+
+                <div class="form-group">
+                    <label>Phone Number <span>*</span></label>
+                    <input type="text" name="phone" placeholder="+1 (555) 000-0000">
+                </div>
+
+                <div class="form-group">
+                    <label>Date of Birth</label>
+                    <input type="text" name="dob" placeholder="dd/mm/yyyy">
+                </div>
+
+                <div class="form-group">
+                    <label>Nationality <span>*</span></label>
+                    <input type="text" name="nationality" placeholder="Enter nationality">
+                </div>
+
+                <div class="form-group">
+                    <label>Current Position <span>*</span></label>
+                    <input type="text" name="position" placeholder="e.g., Associate Professor, Research Scientist">
+                </div>
+
+                <div class="form-group">
+                    <label>Current Institution <span>*</span></label>
+                    <input type="text" name="institution" placeholder="Enter institution name">
+                </div>
+
+            </div>
+
+            <!-- Actions -->
+            <div class="form-actions">
+                <button type="button" class="btn-prev">Previous</button>
+                <button type="submit" class="btn-next">Next Step</button>
+            </div>
+
+        </form>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="form-footer">
+        <a href="#">Download Membership Guidelines</a>
+        <a href="#">Contact IAAM Membership Office</a>
+    </div>
+
+</div>
+
 @endsection
