@@ -650,227 +650,340 @@
 @section('content')
 
 <style>
-/* ===== IAAM Applicant Form (Pixel Match) ===== */
+/* ================= IAAM MULTI STEP FORM ================= */
 
-.iaam-wrapper {
-    max-width: 920px;
+.iaam-container{
+    max-width: 980px;
     margin: 30px auto;
 }
 
 /* Card */
-.iaam-card {
-    background: #ffffff;
-    border-radius: 12px;
-    padding: 28px 30px;
-    border: 1px solid #e5e7eb;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+.iaam-card{
+    background:#fff;
+    border-radius:12px;
+    padding:28px 30px;
+    border:1px solid #e5e7eb;
+    box-shadow:0 4px 10px rgba(0,0,0,.04);
 }
 
-.iaam-title {
-    font-size: 18px;
-    font-weight: 600;
-    margin-bottom: 22px;
-    color: #111827;
+/* Progress */
+.progress-bar{
+    height:6px;
+    background:#e5e7eb;
+    border-radius:6px;
+    overflow:hidden;
+    margin-bottom:25px;
+}
+.progress-fill{
+    height:100%;
+    width:25%;
+    background:#143f60;
+    transition:.3s;
+}
+
+/* Headings */
+.section-title{
+    font-size:18px;
+    font-weight:600;
+    margin-bottom:20px;
+}
+
+/* STEP VISIBILITY */
+.step{ display:none; }
+.step.active{ display:block; }
+
+/* OPTION CARDS */
+.option-card{
+    display:flex;
+    gap:14px;
+    border:1px solid #e5e7eb;
+    border-radius:8px;
+    padding:14px;
+    margin-bottom:12px;
+    cursor:pointer;
+}
+.option-card input{ margin-top:4px; }
+.option-card p{
+    margin:4px 0 0;
+    font-size:12px;
+    color:#6b7280;
+}
+
+/* Fellow Box */
+.fellow-box{
+    background:#fff7d6;
+    border:1px solid #fde68a;
+    border-radius:10px;
+    padding:18px;
+    margin:22px 0;
+}
+.badge{
+    background:#facc15;
+    font-size:11px;
+    padding:4px 8px;
+    border-radius:6px;
 }
 
 /* Toggle */
-.applicant-toggle {
-    display: flex;
-    background: #f3f4f6;
-    border-radius: 999px;
-    padding: 4px;
-    margin-bottom: 26px;
+.applicant-toggle{
+    display:flex;
+    background:#f3f4f6;
+    border-radius:999px;
+    padding:4px;
+    margin-bottom:26px;
+}
+.applicant-toggle button{
+    flex:1;
+    border:none;
+    background:transparent;
+    padding:10px;
+    font-size:13px;
+    border-radius:999px;
+    cursor:pointer;
+}
+.applicant-toggle button.active{
+    background:#fff;
+    font-weight:600;
+    box-shadow:0 1px 4px rgba(0,0,0,.08);
 }
 
-.applicant-toggle button {
-    flex: 1;
-    border: none;
-    background: transparent;
-    padding: 10px 14px;
-    font-size: 13px;
-    border-radius: 999px;
-    cursor: pointer;
-    color: #374151;
+/* FORM GRID */
+.form-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
 }
-
-.applicant-toggle button.active {
-    background: #ffffff;
-    font-weight: 600;
-    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+.form-group{
+    display:flex;
+    flex-direction:column;
 }
+.form-group.full{ grid-column:span 3; }
 
-/* Grid */
-.form-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
+.form-group label{
+    font-size:12px;
+    margin-bottom:6px;
 }
+.form-group label span{ color:#dc2626; }
 
-.form-group {
-    display: flex;
-    flex-direction: column;
-}
-
-.form-group.full {
-    grid-column: span 3;
-}
-
-/* Labels */
-.form-group label {
-    font-size: 12px;
-    font-weight: 500;
-    margin-bottom: 6px;
-    color: #111827;
-}
-
-.form-group label span {
-    color: #dc2626;
-}
-
-/* Inputs */
 .form-group input,
-.form-group select {
-    height: 42px;
-    padding: 0 14px;
-    border-radius: 8px;
-    border: none;
-    background: #f3f4f6;
-    font-size: 13px;
-    color: #111827;
+.form-group select{
+    height:42px;
+    padding:0 14px;
+    border-radius:8px;
+    border:none;
+    background:#f3f4f6;
+    font-size:13px;
 }
 
-.form-group input::placeholder {
-    color: #9ca3af;
+/* ACTIONS */
+.actions{
+    display:flex;
+    justify-content:space-between;
+    margin-top:25px;
 }
-
-/* Actions */
-.form-actions {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 22px;
+.btn-outline{
+    border:1px solid #143f60;
+    color:#143f60;
+    background:#fff;
+    padding:10px 22px;
+    border-radius:6px;
 }
-
-.btn-prev {
-    border: 1px solid #143f60;
-    color: #143f60;
-    background: #ffffff;
-    padding: 10px 22px;
-    border-radius: 6px;
-    font-size: 13px;
-    cursor: pointer;
-}
-
-.btn-next {
-    background: #143f60;
-    color: #ffffff;
-    border: none;
-    padding: 10px 22px;
-    border-radius: 6px;
-    font-size: 13px;
-    cursor: pointer;
-}
-
-/* Footer links */
-.form-footer {
-    text-align: center;
-    margin-top: 18px;
-    font-size: 12px;
-}
-
-.form-footer a {
-    color: #143f60;
-    margin: 0 10px;
-    text-decoration: none;
+.btn-primary{
+    background:#143f60;
+    color:#fff;
+    border:none;
+    padding:10px 22px;
+    border-radius:6px;
 }
 </style>
 
-<div class="iaam-wrapper">
+<div class="iaam-container">
+
+    <!-- Progress -->
+    <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
 
     <div class="iaam-card">
 
-        <div class="iaam-title">Applicant Information</div>
+        <!-- ================= STEP 1 ================= -->
+        <div class="step active" id="step1">
 
-        <!-- Applicant Type Toggle -->
-        <div class="applicant-toggle">
-            <button type="button" class="active">Individual Applicant</button>
-            <button type="button">Institutional / Industry / Government Applicant</button>
+            <div class="section-title">Membership Type Selection</div>
+
+            <h4>Individual Membership</h4>
+
+            <label class="option-card">
+                <input type="radio" name="membership_type">
+                <div>
+                    <strong>Student Membership</strong>
+                    <p>For undergraduate and graduate students</p>
+                </div>
+            </label>
+
+            <label class="option-card">
+                <input type="radio" name="membership_type">
+                <div>
+                    <strong>Regular Membership</strong>
+                    <p>For researchers and professionals</p>
+                </div>
+            </label>
+
+            <label class="option-card">
+                <input type="radio" name="membership_type">
+                <div>
+                    <strong>Senior Membership</strong>
+                    <p>For established researchers</p>
+                </div>
+            </label>
+
+            <div class="fellow-box">
+                <div style="display:flex;justify-content:space-between;">
+                    <strong>Fellow & Honors</strong>
+                    <span class="badge">Nomination Required</span>
+                </div>
+
+                <label class="option-card">
+                    <input type="radio" name="membership_type">
+                    <div>
+                        <strong>Fellow of IAAM (FIAAM)</strong>
+                        <p>Outstanding contributions</p>
+                    </div>
+                </label>
+
+                <label class="option-card">
+                    <input type="radio" name="membership_type">
+                    <div>
+                        <strong>Distinguished Fellow (DFIAAM)</strong>
+                        <p>Lifetime achievements</p>
+                    </div>
+                </label>
+            </div>
+
+            <h4>Institutional Membership</h4>
+
+            <label class="option-card">
+                <input type="radio" name="membership_type">
+                <div>
+                    <strong>Institution / Industry / Government</strong>
+                </div>
+            </label>
+
+            <div class="actions">
+                <div></div>
+                <button class="btn-primary" onclick="goStep(2)">Next Step</button>
+            </div>
         </div>
 
-        <!-- Form -->
-        <form method="POST" action="#">
-            @csrf
+        <!-- ================= STEP 2 ================= -->
+        <div class="step" id="step2">
 
-            <div class="form-grid">
+            <div class="section-title">Applicant Information</div>
+
+            <div class="applicant-toggle">
+                <button type="button" class="active" onclick="toggleApplicant('individual')">
+                    Individual Applicant
+                </button>
+                <button type="button" onclick="toggleApplicant('institutional')">
+                    Institutional / Industry / Government Applicant
+                </button>
+            </div>
+
+            <div class="form-grid" id="individualForm">
 
                 <div class="form-group">
                     <label>Title <span>*</span></label>
-                    <select name="title">
-                        <option value="">Select</option>
+                    <select>
+                        <option>Select</option>
                         <option>Dr.</option>
                         <option>Prof.</option>
-                        <option>Mr.</option>
-                        <option>Ms.</option>
                     </select>
                 </div>
 
                 <div class="form-group">
                     <label>First Name <span>*</span></label>
-                    <input type="text" name="first_name" placeholder="Enter first name">
+                    <input type="text">
                 </div>
 
                 <div class="form-group">
                     <label>Last Name <span>*</span></label>
-                    <input type="text" name="last_name" placeholder="Enter last name">
+                    <input type="text">
                 </div>
 
                 <div class="form-group full">
                     <label>Email Address <span>*</span></label>
-                    <input type="email" name="email" placeholder="your.email@institution.edu">
+                    <input type="email">
                 </div>
 
                 <div class="form-group">
                     <label>Phone Number <span>*</span></label>
-                    <input type="text" name="phone" placeholder="+1 (555) 000-0000">
+                    <input type="text">
                 </div>
 
                 <div class="form-group">
                     <label>Date of Birth</label>
-                    <input type="text" name="dob" placeholder="dd/mm/yyyy">
+                    <input type="text">
                 </div>
 
                 <div class="form-group">
                     <label>Nationality <span>*</span></label>
-                    <input type="text" name="nationality" placeholder="Enter nationality">
+                    <input type="text">
                 </div>
 
                 <div class="form-group">
                     <label>Current Position <span>*</span></label>
-                    <input type="text" name="position" placeholder="e.g., Associate Professor, Research Scientist">
+                    <input type="text">
                 </div>
 
                 <div class="form-group">
                     <label>Current Institution <span>*</span></label>
-                    <input type="text" name="institution" placeholder="Enter institution name">
+                    <input type="text">
                 </div>
 
             </div>
 
-            <!-- Actions -->
-            <div class="form-actions">
-                <button type="button" class="btn-prev">Previous</button>
-                <button type="submit" class="btn-next">Next Step</button>
+            <div class="form-grid" id="institutionForm" style="display:none;">
+                <div class="form-group full">
+                    <label>Organization Name <span>*</span></label>
+                    <input type="text">
+                </div>
+                <div class="form-group full">
+                    <label>Official Email <span>*</span></label>
+                    <input type="email">
+                </div>
             </div>
 
-        </form>
+            <div class="actions">
+                <button class="btn-outline" onclick="goStep(1)">Previous</button>
+                <button class="btn-primary">Next Step</button>
+            </div>
+        </div>
 
     </div>
-
-    <!-- Footer -->
-    <div class="form-footer">
-        <a href="#">Download Membership Guidelines</a>
-        <a href="#">Contact IAAM Membership Office</a>
-    </div>
-
 </div>
 
+<script>
+function goStep(step){
+    document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+    document.getElementById('step'+step).classList.add('active');
+
+    document.getElementById('progressFill').style.width =
+        step === 1 ? '25%' : '50%';
+}
+
+function toggleApplicant(type){
+    document.querySelectorAll('.applicant-toggle button')
+        .forEach(btn => btn.classList.remove('active'));
+
+    event.target.classList.add('active');
+
+    document.getElementById('individualForm').style.display =
+        type === 'individual' ? 'grid' : 'none';
+
+    document.getElementById('institutionForm').style.display =
+        type === 'institutional' ? 'grid' : 'none';
+}
+</script>
+
 @endsection
+
