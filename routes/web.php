@@ -236,5 +236,6 @@ Route::get('/abstracts/{id}/export', [AbstractController::class, 'exportWord'])-
 Route::get('/set-password', [SetPasswordController::class, 'showSetPasswordForm'])->name('password.set');
 Route::post('/set-password', [SetPasswordController::class, 'setPassword'])->name('password.set.post');
 Route::put('/abstracts/{id}/revoke', [AbstractController::class, 'revoke'])->name('abstract.revoke');
-
+Route::post('/membership/submit', [MembershipFormController::class, 'store'])->name('membership.store');
+Route::get('/membership/confirmation/{reference_id}', [MembershipFormController::class, 'confirmation'])->name('membership.confirmation');
 require __DIR__.'/auth.php';

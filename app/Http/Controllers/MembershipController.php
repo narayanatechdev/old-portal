@@ -19,9 +19,9 @@ use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Support\Facades\Auth;
 
 class MembershipController extends Controller
-{
+{ß
     // Save email to unsubscribed table
-    public function store(Request $request)
+    public function storeold(Request $request)
     {
     
        
@@ -834,6 +834,193 @@ class MembershipController extends Controller
         }else{
             return redirect()->route('membership.index')->with('success', 'Receipt Send Sucessfully!');
         }
+    }
+
+
+     public function store(Request $request)
+    {
+        $validated = $this->validateForm($request);
+
+        $application = MembershipApplication::create([
+            'membership_type' => $validated['membership_type'],
+            'status' => 'submitted',
+            'submitted_at' => now(),
+        ]);
+
+        ApplicantInformation::create([
+            'application_id' => $application->id,
+            'first_name' => $validated['first_name'],
+            'last_name' => $validated['last_name'],
+            'email' => $validated['email'],
+            'phone' => $validated['phone'] ?? null,
+            'institution_name' => $validated['institution_name'] ?? null,
+            'institution_type' => $validated['institution_type'] ?? null,
+            'department' => $validated['department'] ?? null,
+            'job_title' => $validated['job_title'] ?? null,
+            'country' => $validated['country'] ?? null,
+            'city' => $validated['city'] ?? null,
+        ]);
+
+        ProfessionalBackground::create([
+            'application_id' => $application->id,
+            'highest_qualification' => $validated['highest_qualification'] ?? null,
+            'field_of_study' => $validated['field_of_study'] ?? null,
+            'sector' => $validated['sector'] ?? null,
+            'fields_of_expertise' => $validated['fields_of_expertise'] ?? [],
+            'research_interests' => $validated['research_interests'] ?? null,
+            'research_interests_word_count' => $this->countWords($validated['research_interests'] ?? ''),
+        ]);
+
+        if ($validated['membership_type'] === 'institutional') {
+            InstitutionalEngagement::create([
+                'application_id' => $application->id,
+                'num_representatives' => $validated['num_representatives'] ?? 1,
+                'areas_of_interest' => $validated['areas_of_interest'] ?? [],
+            ]);
+        }
+
+        if ($validated['membership_type'] === 'fellow') {
+            FellowshipNomination::create([
+                'application_id' => $application->id,
+                'nominator_name' => $validated['nominator_name'] ?? null,
+                'nominator_email' => $validated['nominator_email'] ?? null,
+                'nominator_institution' => $validated['nominator_institution'] ?? null,
+                'nomination_statement' => $validated['nomination_statement'] ?? null,
+                'contribution_summary' => $validated['contribution_summary'] ?? null,
+            ]);
+
+            $this->handleFileUploads($application, $request);
+        }
+
+        MembershipDuration::create([
+            'application_id' => $application->id,
+            'duration_years' => $validated['duration_years'] ?? null,
+            'is_lifetime' => $validated['is_lifetime'] ?? false,
+            'start_date' => now()->toDateString(),
+            'end_date' => $validated['is_lifetime'] ? null : now()->addYears($validated['duration_years'] ?? 1)->toDateString(),
+        ]);
+
+        DeclarationsCompliance::create([
+            'application_id' => $application->id,
+            'code_of_conduct_accepted' => $validated['code_of_conduct'] ?? false,
+            'confidentiality_accepted' => $validated['confidentiality'] ?? false,
+            'no_plagiarism_accepted' => $validated['no_plagiarism'] ?? false,
+            'conflict_interest_accepted' => $validated['conflict_interest'] ?? false,
+            'ethics_approval_accepted' => $validated['ethics_approval'] ?? false,
+            'data_privacy_accepted' => $validated['data_privacy'] ?? false,
+        ]);
+
+        return redirect()->route('membership.confirmation', ['reference_id' => $application->reference_id])
+            ->with('success', 'Your membership application has been submitted successfully.');
+    }
+
+    public function confirmation($referenceId)
+    {
+        $application = MembershipApplication::where('reference_id', $referenceId)
+            ->with(['applicantInformation', 'professionalBackground', 'membershipDuration'])
+            ->firstOrFail();
+
+        return view('confirmation', ['application' => $application]);
+    }
+
+    private function validateForm(Request $request): array
+    {
+        $rules = [
+            'membership_type' => 'required|in:individual,fellow,institutional',
+            'first_name' => 'required|string|max:255',
+            'last_name' => 'required|string|max:255',
+            'email' => 'required|email|max:255',
+            'phone' => 'nullable|string|max:20',
+            'institution_name' => 'nullable|string|max:255',
+            'institution_type' => 'nullable|string|max:255',
+            'department' => 'nullable|string|max:255',
+            'job_title' => 'nullable|string|max:255',
+            'country' => 'nullable|string|max:255',
+            'city' => 'nullable|string|max:255',
+            'highest_qualification' => 'nullable|string|max:255',
+            'field_of_study' => 'nullable|string|max:255',
+            'sector' => 'nullable|string|max:255',
+            'fields_of_expertise' => 'nullable|array',
+            'fields_of_expertise.*' => 'string|max:255',
+            'research_interests' => 'nullable|string|max:5000',
+            'duration_years' => 'nullable|in:1,3,5',
+            'is_lifetime' => 'nullable|boolean',
+            'code_of_conduct' => 'required|boolean|accepted',
+            'confidentiality' => 'required|boolean|accepted',
+            'no_plagiarism' => 'required|boolean|accepted',
+            'conflict_interest' => 'required|boolean|accepted',
+            'ethics_approval' => 'required|boolean|accepted',
+            'data_privacy' => 'required|boolean|accepted',
+        ];
+
+        if ($request->input('membership_type') === 'institutional') {
+            $rules['num_representatives'] = 'required|integer|min:1|max:100';
+            $rules['areas_of_interest'] = 'nullable|array';
+            $rules['areas_of_interest.*'] = 'string|max:255';
+        }
+
+        if ($request->input('membership_type') === 'fellow') {
+            $rules['nominator_name'] = 'required|string|max:255';
+            $rules['nominator_email'] = 'required|email|max:255';
+            $rules['nominator_institution'] = 'required|string|max:255';
+            $rules['nomination_statement'] = 'required|string|max:5000';
+            $rules['contribution_summary'] = 'required|string|max:5000';
+            $rules['cv_file'] = 'nullable|file|mimes:pdf,doc,docx|max:5120';
+            $rules['recommendation_files'] = 'nullable|array';
+            $rules['recommendation_files.*'] = 'file|mimes:pdf,doc,docx|max:5120';
+            $rules['publication_files'] = 'nullable|array';
+            $rules['publication_files.*'] = 'file|mimes:pdf,doc,docx|max:10240';
+        }
+
+        return $request->validate($rules);
+    }
+
+    private function handleFileUploads(MembershipApplication $application, Request $request): void
+    {
+        $baseDir = "membership-applications/{$application->id}";
+
+        if ($request->hasFile('cv_file')) {
+            $file = $request->file('cv_file');
+            $path = $file->store($baseDir . '/cv', 'private');
+            MembershipAttachment::create([
+                'application_id' => $application->id,
+                'file_type' => 'cv',
+                'file_path' => $path,
+                'original_filename' => $file->getClientOriginalName(),
+                'file_size' => $file->getSize(),
+            ]);
+        }
+
+        if ($request->hasFile('recommendation_files')) {
+            foreach ($request->file('recommendation_files') as $file) {
+                $path = $file->store($baseDir . '/recommendations', 'private');
+                MembershipAttachment::create([
+                    'application_id' => $application->id,
+                    'file_type' => 'recommendation',
+                    'file_path' => $path,
+                    'original_filename' => $file->getClientOriginalName(),
+                    'file_size' => $file->getSize(),
+                ]);
+            }
+        }
+
+        if ($request->hasFile('publication_files')) {
+            foreach ($request->file('publication_files') as $file) {
+                $path = $file->store($baseDir . '/publications', 'private');
+                MembershipAttachment::create([
+                    'application_id' => $application->id,
+                    'file_type' => 'publication',
+                    'file_path' => $path,
+                    'original_filename' => $file->getClientOriginalName(),
+                    'file_size' => $file->getSize(),
+                ]);
+            }
+        }
+    }
+
+    private function countWords(string $text): int
+    {
+        return str_word_count(trim($text));
     }
     
 }
