@@ -644,245 +644,398 @@
     </style> 
 @endsection--}}
 
-
 @extends('layouts.afterlogin')
-
 @section('content')
-
 <style>
-:root{
-    --primary:#143f60;
-    --border:#e5e7eb;
-    --muted:#6b7280;
-    --bg:#f8fafc;
-    --success:#22c55e;
-}
-body{font-family:Inter,Source Sans 3,sans-serif;font-size:14px}
-.card{border-radius:8px;border:1px solid var(--border);padding:28px}
-.stepper{display:flex;justify-content:space-between}
-.step{text-align:center;font-size:12px;color:#9ca3af}
-.step.active{color:var(--primary);font-weight:600}
-.step.done{color:var(--success)}
-.step-circle{
-    width:36px;height:36px;border-radius:50%;
-    background:#f1f5f9;margin:0 auto 6px;
-    display:flex;align-items:center;justify-content:center
-}
-.step.active .step-circle{background:var(--primary);color:#fff}
-.progress{height:6px;border-radius:20px;background:#d1d5db}
-.progress-bar{background:#000}
-.toggle{display:flex;background:#f1f5f9;border-radius:30px;padding:4px}
-.toggle button{flex:1;border:0;background:none;padding:8px}
-.toggle .active{background:#fff;border-radius:30px;font-weight:600}
-.hidden{display:none}
-/* STEP NAV BUTTONS – FIGMA MATCH */
-.step-actions {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 32px;
+    :root{
+  --bg:#f5f7fb;
+  --card:#ffffff;
+  --ink:#0f172a;
+  --muted:#64748b;
+  --line:#e5e7eb;
+
+  --nav:#1f3b5b;           /* topbar navy */
+  --primary:#1f3b5b;
+  --primary-2:#2b4b72;
+
+  --gold-bg:#fff7e6;
+  --gold-line:#f3c977;
+
+  --shadow: 0 10px 28px rgba(15, 23, 42, .08);
+  --radius:14px;
 }
 
-.btn-prev {
-    background: #ffffff;
-    border: 1px solid var(--border);
-    color: #374151;
-    padding: 10px 28px;
-    border-radius: 8px;
-    font-weight: 500;
+*{ box-sizing:border-box; }
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+  background:var(--bg);
+  color:var(--ink);
+}
+.container{
+  width:min(980px, 92vw);
+  margin:0 auto;
 }
 
-.btn-prev:hover {
-    background: #f9fafb;
+/* Topbar */
+.topbar{
+  background:var(--nav);
+  padding:22px 0;
+  color:#fff;
+}
+.topbar__title{
+  font-weight:700;
+  font-size:20px;
+  letter-spacing:.2px;
+}
+.topbar__subtitle{
+  margin-top:4px;
+  opacity:.9;
+  font-size:13px;
 }
 
-.btn-next {
-    background: var(--primary);
-    border: none;
-    color: #ffffff;
-    padding: 10px 32px;
-    border-radius: 8px;
-    font-weight: 600;
+/* Stepper */
+.stepper{
+  position:relative;
+  margin:18px 0 16px;
+  padding:14px 14px 6px;
+}
+.stepper__track{
+  position:absolute;
+  left:14px; right:14px;
+  top:26px;
+  height:6px;
+  background:#dbe3ef;
+  border-radius:999px;
+}
+.stepper__row{
+  position:relative;
+  display:grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap:10px;
+  align-items:start;
+}
+.stepper__item{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  min-width:0;
+}
+.stepper__dot{
+  width:36px; height:36px;
+  border-radius:999px;
+  display:grid;
+  place-items:center;
+  background:#e9eef7;
+  border:2px solid #cdd8ea;
+  box-shadow: 0 6px 16px rgba(15,23,42,.06);
+}
+.stepper__emoji{ font-size:16px; }
+.stepper__text{
+  margin-top:8px;
+  font-size:11px;
+  color:var(--muted);
+  line-height:1.2;
+  max-width:90px;
 }
 
-.btn-next:hover {
-    background: #0f314d;
+/* Step states */
+.stepper__item.active .stepper__dot{
+  background:#fff;
+  border-color: var(--primary);
+}
+.stepper__item.active .stepper__text{
+  color:var(--ink);
+  font-weight:600;
+}
+.stepper__item.done .stepper__dot{
+  background: var(--primary);
+  border-color: var(--primary);
+}
+.stepper__item.done .stepper__emoji{ filter: brightness(200%); }
+.stepper__item.done .stepper__text{ color:var(--muted); }
+
+/* Card */
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:26px;
+  margin-bottom:30px;
+}
+.card__title{
+  margin:0 0 16px;
+  font-size:22px;
 }
 
-</style>
+/* Blocks */
+.block{ margin-top:18px; }
+.block__title{
+  margin:0 0 10px;
+  font-size:14px;
+  color:var(--ink);
+  font-weight:700;
+}
+.block__head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:10px;
+}
+.block--highlight{
+  background: var(--gold-bg);
+  border:1px solid var(--gold-line);
+  border-radius:12px;
+  padding:14px;
+}
 
-<div class="container py-4">
-<!-- HEADER -->
-<div class="iaam-header">
-    <h1>IAAM Membership Application</h1>
-    <p>International Association of Advanced Materials</p>
-</div>
-{{-- STEPPER --}}
-<div class="mb-4">
-    <div class="progress mb-3">
-        <div class="progress-bar" id="progressBar" style="width:12%"></div>
-    </div>
-    <div class="stepper">
-        @foreach(['Membership','Applicant','Background','Engagement','Fellowship','Duration','Declaration','Submit'] as $i=>$s)
-        <div class="step {{ $i==0?'active':'' }}" data-step="{{ $i+1 }}">
-            <div class="step-circle">{{ $i+1 }}</div>{{ $s }}
+/* Pill */
+.pill{
+  font-size:11px;
+  font-weight:700;
+  color:#7a4a00;
+  background:#ffe3b3;
+  border:1px solid #f6c36d;
+  padding:5px 10px;
+  border-radius:999px;
+}
+
+/* Choices */
+.choice{
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:14px;
+  background:#fff;
+  cursor:pointer;
+  transition: transform .06s ease, border-color .12s ease, box-shadow .12s ease;
+  margin-bottom:10px;
+}
+.choice:hover{
+  border-color:#cbd5e1;
+  box-shadow: 0 10px 24px rgba(15,23,42,.06);
+}
+.choice--gold{
+  border-color: #f2d08a;
+  background: #fffdf6;
+}
+.choice__radio{
+  margin-top:4px;
+  width:16px;
+  height:16px;
+}
+.choice__content{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+.choice__heading{
+  font-weight:700;
+  font-size:13px;
+}
+.choice__desc{
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.35;
+}
+
+/* Checked state (pure CSS) */
+.choice:has(input:checked){
+  border-color: var(--primary);
+  box-shadow: 0 12px 26px rgba(31,59,91,.14);
+}
+.choice--gold:has(input:checked){
+  border-color: #cc9a2e;
+}
+
+/* Note */
+.note{
+  margin-top:16px;
+  border:1px solid #cfe0ff;
+  background:#f2f7ff;
+  color:#1b3a6a;
+  padding:12px 14px;
+  border-radius:12px;
+  font-size:12px;
+  line-height:1.4;
+}
+
+/* Actions */
+.actions{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  margin-top:18px;
+}
+.btn{
+  border-radius:10px;
+  padding:10px 16px;
+  font-weight:700;
+  border:1px solid transparent;
+  cursor:pointer;
+  font-size:13px;
+}
+.btn--ghost{
+  background:#fff;
+  border-color:#cbd5e1;
+  color:#334155;
+}
+.btn--primary{
+  background: var(--primary);
+  color:#fff;
+}
+.btn--primary:hover{ background: var(--primary-2); }
+
+/* Footer links */
+.footer-links{
+  margin-top:18px;
+  display:flex;
+  justify-content:center;
+  gap:18px;
+  flex-wrap:wrap;
+}
+.link{
+  font-size:12px;
+  color:#1b4d8f;
+  text-decoration:none;
+}
+.link:hover{ text-decoration:underline; }
+
+/* Responsive */
+@media (max-width: 880px){
+  .stepper__row{ grid-template-columns: repeat(4, 1fr); row-gap:14px; }
+  .stepper__track{ top:22px; }
+  .card{ padding:18px; }
+}
+
+</style>    
+  <main class="container">
+    <section class="stepper">
+      <div class="stepper__track"></div>
+
+      <div class="stepper__row">
+        <div class="stepper__item active">
+          <div class="stepper__dot"><span class="stepper__emoji">👤</span></div>
+          <div class="stepper__text">Membership Type</div>
         </div>
-        @endforeach
-    </div>
-</div>
+        <div class="stepper__item idle">
+          <div class="stepper__dot"><span class="stepper__emoji">👥</span></div>
+          <div class="stepper__text">Applicant Info</div>
+        </div>
+        <div class="stepper__item idle">
+          <div class="stepper__dot"><span class="stepper__emoji">🎓</span></div>
+          <div class="stepper__text">Background</div>
+        </div>
+        <div class="stepper__item idle">
+          <div class="stepper__dot"><span class="stepper__emoji">🏢</span></div>
+          <div class="stepper__text">Engagement</div>
+        </div>
+        <div class="stepper__item idle">
+          <div class="stepper__dot"><span class="stepper__emoji">🎖️</span></div>
+          <div class="stepper__text">Fellowship</div>
+        </div>
+        <div class="stepper__item idle">
+          <div class="stepper__dot"><span class="stepper__emoji">📅</span></div>
+          <div class="stepper__text">Duration</div>
+        </div>
+        <div class="stepper__item idle">
+          <div class="stepper__dot"><span class="stepper__emoji">📄</span></div>
+          <div class="stepper__text">Declaration</div>
+        </div>
+        <div class="stepper__item idle">
+          <div class="stepper__dot"><span class="stepper__emoji">✈️</span></div>
+          <div class="stepper__text">Submit</div>
+        </div>
+      </div>
+    </section>
 
-<form>
+    <section class="card">
+      <h2 class="card__title">Membership Type Selection</h2>
 
-{{-- STEP 1 --}}
-<div class="step-content" id="step1">
-<div class="card">
-<h5>Membership Type Selection</h5>
+      <form>
+        <div class="block">
+          <h3 class="block__title">Individual Membership</h3>
 
-<h6 class="mt-3">Individual Membership</h6>
-<div><input type="radio" name="membership"> Student</div>
-<div><input type="radio" name="membership"> Regular</div>
-<div><input type="radio" name="membership"> Senior</div>
+          <label class="choice">
+            <input class="choice__radio" type="radio" name="membership_type" value="student" required>
+            <span class="choice__content">
+              <span class="choice__heading">Student Membership</span>
+              <span class="choice__desc">For undergraduate and graduate students actively enrolled in academic programs</span>
+            </span>
+          </label>
 
-<h6 class="mt-4 text-warning">Fellow & Honors (Nomination Required)</h6>
-<div><input type="radio" name="membership"> FIAAM</div>
-<div><input type="radio" name="membership"> DFIAAM</div>
+          <label class="choice">
+            <input class="choice__radio" type="radio" name="membership_type" value="regular">
+            <span class="choice__content">
+              <span class="choice__heading">Regular Membership</span>
+              <span class="choice__desc">For researchers, professionals, and faculty members in materials science and related fields</span>
+            </span>
+          </label>
 
-<h6 class="mt-4">Institutional Membership</h6>
-<div><input type="radio" name="membership"> Academic Institution</div>
-<div><input type="radio" name="membership"> Industry</div>
-<div><input type="radio" name="membership"> Government / Research Body</div>
-</div>
-</div>
+          <label class="choice">
+            <input class="choice__radio" type="radio" name="membership_type" value="senior">
+            <span class="choice__content">
+              <span class="choice__heading">Senior Membership</span>
+              <span class="choice__desc">For established researchers and professionals with significant contributions to the field</span>
+            </span>
+          </label>
+        </div>
 
-{{-- STEP 2 --}}
-<div class="step-content hidden" id="step2">
-<div class="card">
-<h5>Applicant Information</h5>
+        <div class="block block--highlight">
+          <div class="block__head">
+            <h3 class="block__title">Fellow &amp; Honors</h3>
+            <span class="pill">Nomination Required</span>
+          </div>
 
-<div class="toggle my-3">
-<button type="button" class="active" onclick="toggleType('individual')">Individual</button>
-<button type="button" onclick="toggleType('institution')">Institutional</button>
-</div>
+          <label class="choice choice--gold">
+            <input class="choice__radio" type="radio" name="membership_type" value="fiaam">
+            <span class="choice__content">
+              <span class="choice__heading">Fellow of IAAM (FIAAM)</span>
+              <span class="choice__desc">Prestigious recognition for outstanding contributions to advanced materials research</span>
+            </span>
+          </label>
 
-<div id="individual">
-<div class="row g-3">
-<div class="col-md-3"><label>Title*</label><input class="form-control"></div>
-<div class="col-md-3"><label>First Name*</label><input class="form-control"></div>
-<div class="col-md-3"><label>Last Name*</label><input class="form-control"></div>
-<div class="col-md-3"><label>Nationality*</label><input class="form-control"></div>
-<div class="col-md-6"><label>Email*</label><input class="form-control"></div>
-<div class="col-md-6"><label>Phone*</label><input class="form-control"></div>
-<div class="col-md-6"><label>Organization*</label><input class="form-control"></div>
-<div class="col-md-6"><label>Designation*</label><input class="form-control"></div>
-</div>
-</div>
+          <label class="choice choice--gold">
+            <input class="choice__radio" type="radio" name="membership_type" value="dfiaam">
+            <span class="choice__content">
+              <span class="choice__heading">Distinguished Fellow of IAAM (DFIAAM)</span>
+              <span class="choice__desc">Highest honor for exceptional lifetime achievements in materials science</span>
+            </span>
+          </label>
+        </div>
 
-<div id="institution" class="hidden">
-<div class="row g-3">
-<div class="col-md-6"><label>Institution Name*</label><input class="form-control"></div>
-<div class="col-md-6"><label>Institution Type*</label><input class="form-control"></div>
-<div class="col-md-6"><label>Contact Person*</label><input class="form-control"></div>
-<div class="col-md-6"><label>Email*</label><input class="form-control"></div>
-</div>
-</div>
-</div>
-</div>
+        <div class="block">
+          <h3 class="block__title">Institutional Membership</h3>
 
-{{-- STEP 3 --}}
-<div class="step-content hidden" id="step3">
-<div class="card">
-<h5>Academic / Professional Background</h5>
-<label>Highest Qualification</label>
-<input class="form-control mb-3">
-<label>Field of Expertise</label>
-<input class="form-control mb-3">
-<label>Professional Summary (200 words)</label>
-<textarea class="form-control" rows="4"></textarea>
-</div>
-</div>
+          <label class="choice">
+            <input class="choice__radio" type="radio" name="membership_type" value="institutional">
+            <span class="choice__content">
+              <span class="choice__heading">Institutional Membership</span>
+              <span class="choice__desc">For universities, research institutes, government organizations, and industry partners</span>
+            </span>
+          </label>
+        </div>
 
-{{-- STEP 4 --}}
-<div class="step-content hidden" id="step4">
-<div class="card">
-<h5>Institutional Engagement</h5>
-<label>Number of Representatives</label>
-<input type="number" class="form-control mb-3" value="1">
-<label>Areas of Interest</label>
-<div><input type="checkbox"> Conferences</div>
-<div><input type="checkbox"> Publications</div>
-<div><input type="checkbox"> Research Collaboration</div>
-</div>
-</div>
+        <div class="note">
+          <strong>Note:</strong> All membership types include access to IAAM conferences, publications, networking opportunities,
+          and professional development resources. Fellowship nominations require endorsement from existing IAAM Fellows.
+        </div>
 
-{{-- STEP 5 --}}
-<div class="step-content hidden" id="step5">
-<div class="card">
-<h5>Fellowship Nomination</h5>
-<label>Brief Justification</label>
-<textarea class="form-control mb-3"></textarea>
-<label>Upload CV</label>
-<input type="file" class="form-control mb-3">
-<label>Recommendation Letter</label>
-<input type="file" class="form-control">
-</div>
-</div>
+        <div class="actions">
+          <button type="button" class="btn btn--ghost">Previous</button>
+          <button type="button" class="btn btn--primary">Next Step</button>
+        </div>
 
-{{-- STEP 6 --}}
-<div class="step-content hidden" id="step6">
-<div class="card">
-<h5>Membership Duration</h5>
-<div><input type="radio" name="duration"> 1 Year</div>
-<div><input type="radio" name="duration"> 3 Years</div>
-<div><input type="radio" name="duration"> Lifetime</div>
-</div>
-</div>
-
-{{-- STEP 7 --}}
-<div class="step-content hidden" id="step7">
-<div class="card">
-<h5>Declaration & Ethics</h5>
-<div><input type="checkbox"> Information is true</div>
-<div><input type="checkbox"> Agree to IAAM code</div>
-<div><input type="checkbox"> Consent data usage</div>
-</div>
-</div>
-
-{{-- STEP 8 --}}
-<div class="step-content hidden" id="step8">
-<div class="card text-center">
-<h5>Submit Application</h5>
-<p>Please review all details before submission.</p>
-<button class="btn btn-success">Submit Membership Application</button>
-</div>
-</div>
-
-<div class="d-flex justify-content-between mt-4">
-<button type="button" onclick="prev()" class="btn btn-outline" >Previous</button>
-<button type="button" onclick="next()" class="btn btn-primary">Next</button>
-</div>
-
-</form>
-</div>
-
-<script>
-let step=1,total=8;
-function show(){
-document.querySelectorAll('.step-content').forEach(d=>d.classList.add('hidden'));
-document.getElementById('step'+step).classList.remove('hidden');
-document.querySelectorAll('.step').forEach(s=>{
-s.classList.remove('active','done');
-if(s.dataset.step<step)s.classList.add('done');
-});
-document.querySelector(`[data-step="${step}"]`).classList.add('active');
-document.getElementById('progressBar').style.width=(step/total*100)+'%';
-}
-function next(){if(step<total){step++;show();}}
-function prev(){if(step>1){step--;show();}}
-function toggleType(t){
-individual.classList.toggle('hidden',t!=='individual');
-institution.classList.toggle('hidden',t!=='institution');
-}
-show();
-</script>
-
+        <div class="footer-links">
+          <a href="#" class="link">Download Membership Guidelines</a>
+          <a href="#" class="link">Contact IAAM Membership Office</a>
+        </div>
+      </form>
+    </section>
+  </main>
 @endsection
-
