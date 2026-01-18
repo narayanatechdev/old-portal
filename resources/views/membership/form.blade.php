@@ -913,7 +913,13 @@ body{
   .card{ padding:18px; }
 }
 
-</style>    
+</style>   
+<header class="topbar">
+    <div class="container">
+      <div class="topbar__title">IAAM Membership Application</div>
+      <div class="topbar__subtitle">International Association of Advanced Materials</div>
+    </div>
+  </header> 
   <main class="container">
     <section class="stepper">
       <div class="stepper__track"></div>
