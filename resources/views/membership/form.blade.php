@@ -673,7 +673,7 @@ body{
   color:var(--ink);
 }
 .container{
-  width:min(980px, 92vw);
+  /* width:min(980px, 92vw); */
   margin:0 auto;
 }
 
