@@ -1144,7 +1144,23 @@ class AbstractController extends Controller
         $templateProcessor = new \PhpOffice\PhpWord\TemplateProcessor($templatePath);
 
         // Title
-        $templateProcessor->setValue('title', $submission->abstract_title);
+       // $templateProcessor->setValue('title', $submission->abstract_title);
+
+
+        $title = $submission->abstract_title;
+
+        // Decode HTML entities (&nbsp; etc.)
+        $title = html_entity_decode($title, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+
+        // Remove all HTML tags
+        $title = strip_tags($title);
+
+        // Normalize spaces
+        $title = preg_replace('/\s+/', ' ', $title);
+        $title = trim($title);
+
+        $templateProcessor->setValue('title', $title);
+
 
         // Decode authors JSON
         $authorsData = json_decode($submission->authors, true);
