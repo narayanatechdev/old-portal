@@ -234,7 +234,7 @@
                                                     @if ($abstract->abstract_file)
                                                     <a class="dropdown-item"
                                                         href="{{ route('download.file', ['type' => 'abstract', 'id' => $abstract->id]) }}">Download
-                                                        Abstract</a>
+                                                        Graphical Abstract</a>
                                                     @else
                                                     <a class="dropdown-item disabled">No Abstract File</a>
                                                     @endif
