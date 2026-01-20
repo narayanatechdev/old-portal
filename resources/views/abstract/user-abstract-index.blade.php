@@ -288,7 +288,7 @@
                                         <td>{{ optional($abstract->mode)->title ?? 'No Mode' }}</td>
                                        <td>
                                             @if (Str::length(strip_tags($abstract->abstract)) > 100)
-                                                {{ Str::limit(strip_tags($abstract->abstract), 100) }}
+                                               {{ html_entity_decode(Str::limit(strip_tags($abstract->abstract), 100)) }}
                                                 <a href="#" data-bs-toggle="modal" data-bs-target="#abstractModal{{ $abstract->id }}">Read more</a>
 
                                                 <!-- Modal -->
