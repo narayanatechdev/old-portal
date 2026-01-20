@@ -269,7 +269,7 @@
                                         <td>{{ $abstract->registernumber }}</td>
                                       
                                         <td> {{ $abstract->user->first_name }} {{ $abstract->user->last_name }}</td>
-                                        <td>{{ $abstract->abstract_title }}</td>
+                                        <td>{{ html_entity_decode(strip_tags($abstract->abstract_title)) }}</td>
                                         <td>{{ optional($abstract->topicCongress)->title ?? 'No Topic' }}</td>
                                         <td>{{ optional($abstract->theme)->title ?? 'No Theme' }}</td>
                                         <!-- <td>{{ optional($abstract->SubjectArea)->name ?? 'No SubjectArea' }}</td>
