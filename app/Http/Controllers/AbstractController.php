@@ -1201,7 +1201,28 @@ class AbstractController extends Controller
         $templateProcessor->setValue('affiliation', $affiliationsString);
 
         // Abstract
-        $templateProcessor->setValue('abstract', $submission->abstract);
+        //$templateProcessor->setValue('abstract', $submission->abstract);
+        $abstract = $submission->abstract;
+
+        // Convert HTML entities (&nbsp;, &amp;, etc.)
+        $abstract = html_entity_decode($abstract, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+
+        // Keep line breaks
+        $abstract = strip_tags($abstract, '<br><p>');
+        $abstract = str_replace(
+            ['<br>', '<br/>', '<p>', '</p>'],
+            "\n",
+            $abstract
+        );
+
+        // Optional: clean extra spaces & blank lines
+        $abstract = preg_replace("/[ \t]+/", ' ', $abstract);
+        $abstract = preg_replace("/\n{2,}/", "\n\n", $abstract);
+        $abstract = trim($abstract);
+
+        $templateProcessor->setValue('abstract', $abstract);
+
+        
         //$templateProcessor->setValue('abstract', nl2br(htmlspecialchars($submission->abstract)));
 
         // Keywords
