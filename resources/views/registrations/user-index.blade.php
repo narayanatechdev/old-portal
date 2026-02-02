@@ -1344,6 +1344,7 @@ document.getElementById("accompanyToggle").addEventListener("change", function (
     const familyDiv = document.getElementById('family'); //
     const accFamily = document.getElementById('accommodationType3');
     if (this.checked) {
+        syncMainToursToFirstAccompany();
         section.style.display = "block";
          addAccompanyingPersonSummary(document.querySelectorAll('.accompany-card'));
          document.querySelectorAll('.tour-check').forEach(chk => {
@@ -1913,6 +1914,42 @@ function validateSection(container) {
 
     return valid;
 }
+
+
+function syncMainToursToFirstAccompany() {
+
+    // Main participant tours
+    const mainTours = document.querySelectorAll(
+        '#optional-add-ons .tour-check:checked'
+    );
+
+    // Accompanying Person 1 checkboxes
+    const acc1Helsinki = document.querySelector(
+        'input[name="accompany_tour1_1"]'
+    );
+    const acc1Stockholm = document.querySelector(
+        'input[name="accompany_tour2_1"]'
+    );
+
+    if (!acc1Helsinki || !acc1Stockholm) return;
+
+    // Reset first
+    acc1Helsinki.checked = false;
+    acc1Stockholm.checked = false;
+
+    // Copy selections
+    mainTours.forEach(tour => {
+
+        if (tour.value.includes("Helsinki")) {
+            acc1Helsinki.checked = true;
+        }
+
+        if (tour.value.includes("Stockholm")) {
+            acc1Stockholm.checked = true;
+        }
+    });
+}
+
 
 
 
