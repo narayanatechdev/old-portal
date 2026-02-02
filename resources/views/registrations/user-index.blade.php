@@ -1278,6 +1278,8 @@ function updateAccommodationVisibility() {
     familyDiv.style.display = 'none';
     accFamily.checked = false;
 
+     accSingle.checked = true;
+
     // Show Shared or Single depending on radio selection
     sharedDiv.style.display = accShared.checked ? 'block' : 'none';
     singleDiv.style.display = accSingle.checked ? 'block' : 'none';
