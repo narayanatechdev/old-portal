@@ -60,8 +60,10 @@ class StripeController extends Controller
     public function invoices(Request $request)
     {
 
-         $query = Registration::query()->latest();
-
+        //$abstracts->where('user_id',  auth()->id());
+        $query = Registration::query()->where('user_id', auth()->id())->latest();
+        // $query = Registration::query()->latest();
+        
         if ($request->filled('registernumber')) {
             $query->where('registernumber', 'like', '%' . $request->registernumber . '%');
         }
