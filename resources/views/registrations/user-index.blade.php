@@ -1296,6 +1296,7 @@ function updateAccommodationVisibility() {
         visibleOptions = sharedDiv.querySelectorAll('input[name="choose_accommodation_type"]');
     } else if (accSingle.checked) {
         visibleOptions = singleDiv.querySelectorAll('input[name="choose_accommodation_type"]');
+         singleDiv.style.display = 'block';
     }
 
     visibleOptions.forEach((opt, idx) => opt.checked = idx === 0);
