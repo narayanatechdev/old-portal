@@ -276,10 +276,10 @@
                     
                     <div class="mb-3 status-indicator">
                         <span class="status-dot {{ $registration->status == 1 ? 'bg-success' : ($registration->status == 2 ? 'bg-danger' : 'bg-warning') }}"></span>
-                        Status: {{ $registration->status == 1 ? 'Paid' : ($registration->status == 2 ? 'Cancelled' : 'Pending') }}
+                        Status: {{ $registration->status == 1 ? 'Paid' : ($registration->status == 2 ? 'Cancelled' : ($registration->status == 3 ? 'Pending Verification' : 'Pending')) }}
                     </div>
                     
-                    @if($registration->status != 1)
+                    @if($registration->status == 0)
                         <!-- Payment Button -->
                         <button id="payNowButton" class="btn btn-success btn-lg py-2 mb-4 w-100">
                             <i class="fas fa-credit-card me-2"></i> Pay Now
@@ -458,7 +458,7 @@ document.getElementById('payNowButton').addEventListener('click', function () {
                         </div>
                     </div>
                     
-                    @if($registration->status != 1)
+                    @if($registration->status ==0)
                         <!-- Manual Payment Form -->
                         <form id="bankTransferForm" method="POST" action="{{ url('/bank-transfer') }}" enctype="multipart/form-data">
                             @csrf
