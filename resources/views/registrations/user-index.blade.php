@@ -1117,6 +1117,11 @@ prepostOptions.forEach(opt => {
 
         updateSummary();
         updateAccommodationCategory();
+
+        // ⭐ THIS IS THE KEY FIX
+        if (step === 3) {
+            updateAccommodationVisibility();
+        }
     }
 
     // Stepper controls
@@ -1278,7 +1283,7 @@ function updateAccommodationVisibility() {
     familyDiv.style.display = 'none';
     accFamily.checked = false;
 
-     accSingle.checked = true;
+    // accSingle.checked = true;
 
     // Show Shared or Single depending on radio selection
     sharedDiv.style.display = accShared.checked ? 'block' : 'none';
