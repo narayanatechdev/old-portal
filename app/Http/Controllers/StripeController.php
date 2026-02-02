@@ -10,6 +10,8 @@ use Illuminate\Http\Request;
 use Stripe\StripeClient;
 use Stripe\Exception\ApiErrorException;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 
 class StripeController extends Controller
