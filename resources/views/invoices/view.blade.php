@@ -460,10 +460,14 @@ document.getElementById('payNowButton').addEventListener('click', function () {
                     
                     @if($registration->status != 1)
                         <!-- Manual Payment Form -->
-                        <form id="bankTransferForm" method="POST" action="#" enctype="multipart/form-data">
+                        <form id="bankTransferForm" method="POST" action="{{ url('/bank-transfer') }}" enctype="multipart/form-data">
                             @csrf
                             <input type="hidden" name="registration_id" value="{{ $registration->id }}">
-                            
+
+                            <div id="bankTransferSuccess" class="alert alert-success mb-3" style="display: none;"></div>
+                            <div id="bankTransferError" class="alert alert-danger mb-3" style="display: none;"></div>
+                            <div id="bankTransferLoading" class="text-center text-primary mb-3" style="display: none;">Uploading bank receipt...</div>
+
                             <div class="mb-3">
                                 <label for="bankReceipt" class="form-label">Upload Bank Receipt</label>
                                 <div class="input-group">
@@ -474,13 +478,13 @@ document.getElementById('payNowButton').addEventListener('click', function () {
                                 </div>
                                 <div class="form-text">Accepted formats: PDF, JPG, PNG</div>
                             </div>
-                            
+
                             <div class="mb-4">
                                 <label for="transferDate" class="form-label">Date of Transfer</label>
                                 <input type="date" class="form-control" id="transferDate" name="transfer_date" placeholder="mm / dd / yyyy" required>
                             </div>
-                            
-                            <button type="submit" class="btn btn-success btn-lg w-100">Paid Via Bank Transfer</button>
+
+                            <button type="submit" class="btn btn-success btn-lg w-100" id="bankTransferSubmit">Paid Via Bank Transfer</button>
                         </form>
                     @endif
                     
@@ -777,6 +781,94 @@ document.getElementById('payNowButton').addEventListener('click', function () {
                 window.print(); // As a simple alternative, we'll just use print for now
             });
         }
-    });
+
+
+        // Bank transfer AJAX submission
+    const bankTransferForm = document.getElementById('bankTransferForm');
+    if (bankTransferForm) {
+        const submitButton = document.getElementById('bankTransferSubmit');
+        const loading = document.getElementById('bankTransferLoading');
+        const successBox = document.getElementById('bankTransferSuccess');
+        const errorBox = document.getElementById('bankTransferError');
+
+        const resetAlerts = () => {
+            if (successBox) {
+                successBox.style.display = 'none';
+                successBox.textContent = '';
+            }
+            if (errorBox) {
+                errorBox.style.display = 'none';
+                errorBox.textContent = '';
+            }
+        };
+
+        bankTransferForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            resetAlerts();
+
+            const fileInputEl = document.getElementById('bankReceipt');
+            const dateInputEl = document.getElementById('transferDate');
+
+            if (!fileInputEl || !dateInputEl || !fileInputEl.files.length || !dateInputEl.value) {
+                if (errorBox) {
+                    errorBox.textContent = 'Please select a receipt file and transfer date.';
+                    errorBox.style.display = 'block';
+                }
+                return;
+            }
+
+            if (submitButton) submitButton.disabled = true;
+            if (loading) loading.style.display = 'block';
+
+            const formData = new FormData(bankTransferForm);
+
+            fetch(bankTransferForm.action, {
+                method: 'POST',
+                headers: {
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '{{ csrf_token() }}',
+                    'Accept': 'application/json'
+                },
+                body: formData
+            })
+            .then(async (res) => {
+                const contentType = res.headers.get('content-type') || '';
+                let data = null;
+
+                if (contentType.includes('application/json')) {
+                    data = await res.json();
+                } else {
+                    const text = await res.text();
+                    data = { message: text };
+                }
+
+                if (!res.ok) {
+                    const message = data?.message || data?.error || 'Unable to submit bank transfer.';
+                    throw new Error(message);
+                }
+
+                return data;
+            })
+            .then((data) => {
+                if (successBox) {
+                    successBox.textContent = data?.message || 'Bank transfer submitted successfully.';
+                    successBox.style.display = 'block';
+                }
+
+                bankTransferForm.reset();
+                if (fileSelected) fileSelected.textContent = 'No file selected.';
+            })
+            .catch((err) => {
+                if (errorBox) {
+                    errorBox.textContent = err.message || 'Unable to submit bank transfer.';
+                    errorBox.style.display = 'block';
+                }
+            })
+            .finally(() => {
+                if (submitButton) submitButton.disabled = false;
+                if (loading) loading.style.display = 'none';
+            });
+        });
+    }
+});
 </script>
 @endsection

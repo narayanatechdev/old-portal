@@ -238,4 +238,5 @@ Route::post('/set-password', [SetPasswordController::class, 'setPassword'])->nam
 Route::put('/abstracts/{id}/revoke', [AbstractController::class, 'revoke'])->name('abstract.revoke');
 Route::post('/membership/submit', [MembershipFormController::class, 'store'])->name('membership.store');
 Route::get('/membership/confirmation/{reference_id}', [MembershipFormController::class, 'confirmation'])->name('membership.confirmation');
+Route::post('/bank-transfer', [StripeController::class, 'storeBankTransfer'])->name('bank-transfer.store');
 require __DIR__.'/auth.php';

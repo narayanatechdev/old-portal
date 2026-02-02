@@ -63,7 +63,7 @@ class StripeController extends Controller
         //$abstracts->where('user_id',  auth()->id());
         $query = Registration::query()->where('user_id', auth()->id())->latest();
         // $query = Registration::query()->latest();
-        
+
         if ($request->filled('registernumber')) {
             $query->where('registernumber', 'like', '%' . $request->registernumber . '%');
         }
@@ -605,5 +605,50 @@ class StripeController extends Controller
 
         // Use the event's invoice_type to determine gateway (1 or 2)
         return $registration->event->invoice_type == 2 ? 2 : 1;
+    }
+
+
+    public function storeBankTransfer(Request $request)
+    {
+        $validated = $request->validate([
+            'registration_id' => ['required', 'exists:registrations,id'],
+            'transfer_date' => ['required', 'date'],
+            'bank_receipt' => ['required', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:5120'], // 5MB
+        ]);
+
+        $registration = Registration::findOrFail($validated['registration_id']);
+
+        // Optional: prevent if already paid
+        if ($registration->status == 1) {
+            return response()->json([
+                'message' => 'Invoice already paid.'
+            ], 400);
+        }
+
+        $file = $request->file('bank_receipt');
+        $filename = Str::uuid()->toString() . '.' . $file->getClientOriginalExtension();
+
+        // Store in storage/app/public/bank-receipts
+        $path = $file->storeAs('bank-receipts', $filename, 'public');
+
+        // Save to DB (adjust column names)
+        $registration->update([
+            'bank_receipt_path' => $path,
+            'transfer_date' => $validated['transfer_date'],
+            'status' => 3, // or keep pending; set whatever status you use for "pending verification"
+        ]);
+
+        activity()
+            ->performedOn($registration)
+            ->causedBy(auth()->user())
+            ->withProperties([
+                'bank_receipt_path' => $path,
+                'transfer_date' => $validated['transfer_date'],
+            ])
+            ->log('Bank transfer submitted');
+
+        return response()->json([
+            'message' => 'Bank transfer submitted successfully. We will verify and update your status.'
+        ]);
     }
 }
