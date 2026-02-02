@@ -52,6 +52,8 @@ class Registration extends Model
         'sub_total',
         'currency_type',
         'mode_payment_price',
+        'bank_receipt_path',
+        'transfer_date',
         'status'
     ];
 
