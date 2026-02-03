@@ -434,7 +434,8 @@ class AbstractController extends Controller
         set_time_limit(120); // Increase execution time
         Log::info('PDF generation started.');
         $abstract = AbstractSubmission::with(['event', 'user', 'topicCongress', 'theme', 'mode', 'status'])->findOrFail($id);
-        $user = User::with(['Country'])->findOrFail($abstract->user_id);
+        //$user = User::with(['Country'])->findOrFail($abstract->user_id);
+        $user = User::with('country')->findOrFail($abstract->user_id);
         $currentDate = Carbon::now()->toFormattedDateString();
         $signaturePath = public_path('img/singutofcoordinator.png');
         $invitationbanner = storage_path('app/public/' . $abstract->event->invitationbanner);
