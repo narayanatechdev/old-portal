@@ -436,10 +436,11 @@ class AbstractController extends Controller
         $abstract = AbstractSubmission::with(['event', 'user', 'topicCongress', 'theme', 'mode', 'status'])->findOrFail($id);
         //$user = User::with(['Country'])->findOrFail($abstract->user_id);
         $user = User::with('country')->findOrFail($abstract->user_id);
+        $country = Country::find($user->country_id);
         $currentDate = Carbon::now()->toFormattedDateString();
         $signaturePath = public_path('img/singutofcoordinator.png');
         $invitationbanner = storage_path('app/public/' . $abstract->event->invitationbanner);
-        $pdf = Pdf::loadView('pdf.invitation', compact('abstract', 'currentDate', 'signaturePath', 'invitationbanner', 'user'))->setPaper('a4');
+        $pdf = Pdf::loadView('pdf.invitation', compact('abstract', 'currentDate', 'signaturePath', 'invitationbanner', 'user','country'))->setPaper('a4');
         Log::info('PDF generated successfully.');
 
         // Specify the filename
