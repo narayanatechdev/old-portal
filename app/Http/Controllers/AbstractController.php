@@ -436,6 +436,9 @@ class AbstractController extends Controller
         $abstract = AbstractSubmission::with(['event', 'user', 'topicCongress', 'theme', 'mode', 'status'])->findOrFail($id);
         //$user = User::with(['Country'])->findOrFail($abstract->user_id);
         $user = User::with('country')->findOrFail($abstract->user_id);
+        echo "<pre>";
+        print_r($user);
+        die();
         $currentDate = Carbon::now()->toFormattedDateString();
         $signaturePath = public_path('img/singutofcoordinator.png');
         $invitationbanner = storage_path('app/public/' . $abstract->event->invitationbanner);
