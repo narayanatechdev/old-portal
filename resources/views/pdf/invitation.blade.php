@@ -168,7 +168,7 @@
             <p style="width: 100%; line-height: 25px; border: 0px solid #000; text-align: center; font-size: 16px;"><strong>INVITATION LETTER</strong></p>
             <p style="text-align: justify; font-size: 14px; width: 100%; line-height: 5px;">To,</p>
             <p style="text-align: justify; font-size: 14px; width: 100%; line-height: 5px;"><strong>{{ $abstract->user->title }} {{ $abstract->user->first_name }} {{ $abstract->user->last_name }},</strong></p>
-            {{-- <p style="text-align: justify; font-size: 14px; width: 100%; line-height: 5px;">{{ $abstract->user->affiliation }}, {{ $user->country->name }}</p> --}}
+            <p style="text-align: justify; font-size: 14px; width: 100%; line-height: 5px;">{{ $abstract->user->affiliation }}</p>
             <p style="text-align: justify; font-size: 14px; width: 100%; line-height: 5px;">E-mail: {{ $abstract->user->email }}</p><br/>
             <p style="text-align: justify; font-size: 14px; width: 100%; line-height: 5px;">Dear <strong>{{ $abstract->user->title }} {{ $abstract->user->last_name }}</strong>,</p>
             <p style="text-align: justify; font-size: 14px;">
