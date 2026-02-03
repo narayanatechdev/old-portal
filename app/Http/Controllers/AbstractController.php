@@ -440,7 +440,9 @@ class AbstractController extends Controller
         $country = Country::find($user->country_id);
         $currentDate = Carbon::now()->toFormattedDateString();
         $signaturePath = public_path('img/singutofcoordinator.png');
-        $invitationbanner = storage_path('app/public/' . $abstract->event->invitationbanner);
+
+       echo $invitationbanner = storage_path('app/public/' . $abstract->event->invitationbanner);
+die();
         $pdf = Pdf::loadView('pdf.invitation', compact('abstract', 'currentDate', 'signaturePath', 'invitationbanner', 'user','country'))->setPaper('a4');
         Log::info('PDF generated successfully.');
 
