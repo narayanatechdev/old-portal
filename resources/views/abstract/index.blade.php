@@ -312,7 +312,7 @@
                                         <td>{{ optional($abstract->mode)->title ?? 'No Mode' }}</td>
                                         <td>{{ optional($abstract->topicCongress)->title ?? 'No Topic' }}</td>
                                         <td>{{ optional($abstract->theme)->title ?? 'No Theme' }}</td>
-                                        <td>{{ optional($abstract->status)->name ?? 'No Status' }}</td>
+                                       
                                         <td>
                                         @php
                                             $keywords = json_decode($abstract->keywords, true);
@@ -366,6 +366,7 @@
                                                 <span class="text-muted">No authors</span>
                                             @endif
                                         </td>
+                                         <td>{{ optional($abstract->status)->name ?? 'No Status' }}</td>
                                         <td>{{ $abstract->statusdate }}</td>
                                         <td>{{ $abstract->created_at }}</td>
                                     </tr>
