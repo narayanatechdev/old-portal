@@ -28,13 +28,13 @@
                             
                         </div>
                     </div>
-                    <div style="background:#fff; padding:0; margin:0;">
+                    <div style="background:#fff;">
                         <embed 
-                            src="{{ route('registration.invoice', [$registration->id, 'type' => 'view']) }}#toolbar=0&navpanes=0"
+                            src="{{ route('registration.invoice', [$registration->id, 'type' => 'view']) }}#toolbar=0&navpanes=0&view=FitH"
                             type="application/pdf"
                             width="100%"
                             height="900px"
-                            style="background:white;"
+                            style="border:none; background:white;"
                         />
                     </div>
 
