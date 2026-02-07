@@ -28,7 +28,13 @@
                             
                         </div>
                     </div>
-                
+                    <iframe 
+                        src="{{ route('registration.invoice', [$registration->id, 'type' => 'view']) }}#toolbar=0&navpanes=0&scrollbar=0"
+                        width="100%" 
+                        height="900px"
+                        style="border:none;">
+                    </iframe>
+
                     <div style="background:#fff;">
                         <embed 
                             src="{{ route('registration.invoice', [$registration->id, 'type' => 'view']) }}#toolbar=0&navpanes=0&view=FitH"
