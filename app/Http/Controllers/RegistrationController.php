@@ -611,9 +611,23 @@ class RegistrationController extends Controller
         // }
 
         //$latestSubmission = AbstractSubmission::where('event_id', $request->event_id)->orderBy('id', 'DESC')->first();
+        $request->status=1;
         $events = Event::where('id',$request->event_id)->first();
         if (empty($latestSubmission)) {
             $request->registernumber= env('ABSTRACT_START_NUMBER',$event->startNumber);
+            $submission = AbstractSubmission::create([
+                'registernumber' =>$request->registernumber,
+                'user_id' => $user->id,
+                'event_id' => $request->event_id,
+                'topic_congress_id' =>"0",
+                'theme_id' => "0",
+                'mode_id' => "0",
+                'abstract_title' => "Registration without Abstract Submission",
+                'webpage' =>"",
+                'abstract_file' =>"",
+                'biography_file' =>"",
+                'status_id' => $request->status,
+            ]);
         } else {
             $string = $latestSubmission->registernumber;
             $totalString = strlen($string);
@@ -623,8 +637,6 @@ class RegistrationController extends Controller
             $request->registernumber = env('ABSTRACT_NEXT_NUMBER','AMC-A').$newNumber;
         }
         $registerNumber=$request->registernumber;
-
-
         /* ---------------------------------------------
            2. PARTICIPANT DETAILS (STEP 1)
         ---------------------------------------------*/
@@ -722,29 +734,37 @@ class RegistrationController extends Controller
         ---------------------------------------------*/
         $dateAfterFiveDays = Carbon::now()->addDays(14)->format('Y-m-d');
         //$registration->duedate = $dateAfterFiveDays;
-        $registration = Registration::create([
-            'event_id'            => $request->event_id,
-            'user_id'             => Auth::id(),
-            'registernumber'      => $registerNumber,
-            'reg_name'            => $request->registration_type,
-            'reg_price'           => $request->reg_price,
-            'accommodations_type' => $request->choose_accommodation_type,
-            'accommodation_price' => $request->accommodation_price,
-            'accompanying_price'    => $request->accompanying_price,
-            'participant_tours'   => json_encode($participantTours),
-            'dinner_price'        => $request->dinner_price,
-            'tour_price'          => $request->tour_price,
-            'currency_type'       => 'EUR',
-            'mode_payment_price' => $request->total_price-$request->sub_total,
-            'sub_total'           => $request->sub_total,
-            'total_price'         => $request->total_price,
-            'participant_details'   => json_encode($participant),
-            'organization_details'  => json_encode($organization),
-            'accompanying_details'  => json_encode($accompanying),
-            'prepost_details'       => json_encode($prepost),
-            'status'               => 0,
-            'duedate'              => $dateAfterFiveDays
-        ]);
+
+        $registration = Registration::updateOrCreate(
+            [
+                'event_id'       => $request->event_id,
+                'user_id'        => Auth::id(),
+                'registernumber' => $registerNumber,
+             ],
+             [
+                'event_id'            => $request->event_id,
+                'user_id'             => Auth::id(),
+                'registernumber'      => $registerNumber,
+                'reg_name'            => $request->registration_type,
+                'reg_price'           => $request->reg_price,
+                'accommodations_type' => $request->choose_accommodation_type,
+                'accommodation_price' => $request->accommodation_price,
+                'accompanying_price'    => $request->accompanying_price,
+                'participant_tours'   => json_encode($participantTours),
+                'dinner_price'        => $request->dinner_price,
+                'tour_price'          => $request->tour_price,
+                'currency_type'       => 'EUR',
+                'mode_payment_price' => $request->total_price-$request->sub_total,
+                'sub_total'           => $request->sub_total,
+                'total_price'         => $request->total_price,
+                'participant_details'   => json_encode($participant),
+                'organization_details'  => json_encode($organization),
+                'accompanying_details'  => json_encode($accompanying),
+                'prepost_details'       => json_encode($prepost),
+                'status'               => 0,
+                'duedate'              => $dateAfterFiveDays
+            ]
+          );
 
             DB::commit();
            return response()->json([
