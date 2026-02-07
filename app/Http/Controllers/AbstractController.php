@@ -236,6 +236,7 @@ class AbstractController extends Controller
             $newNumber = $rest + 1;
             $request->registernumber = env('ABSTRACT_NEXT_NUMBER', 'AMC-A') . $newNumber;
         }
+
         $user = User::where('email_verification_token', $request->token)->firstOrFail();
 
         $existingSubmission = AbstractSubmission::where('user_id', $user->id)

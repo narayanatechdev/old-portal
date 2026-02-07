@@ -598,17 +598,30 @@ class RegistrationController extends Controller
             ->where('user_id', Auth::id())
             ->orderBy('id', 'DESC')
             ->first();
-
         $event = Event::findOrFail($request->event_id);
 
-        if (!$latestSubmission) {
-            $registerNumber = env('ABSTRACT_START_NUMBER', $event->startNumber);
+        // if (!$latestSubmission) {
+        //     $registerNumber = env('ABSTRACT_START_NUMBER', $event->startNumber);
+        // } else {
+        //     $string = $latestSubmission->registernumber;
+        //     preg_match('/(\d+)$/', $string, $matches);
+        //     $next = isset($matches[1]) ? ((int)$matches[1] + 1) : 1;
+        //     $registerNumber = env('ABSTRACT_NEXT_NUMBER', 'AMC-A') . $next;
+        // }
+
+        //$latestSubmission = AbstractSubmission::where('event_id', $request->event_id)->orderBy('id', 'DESC')->first();
+        $events = Event::where('id',$request->event_id)->first();
+        if (empty($latestSubmission)) {
+            $request->registernumber= env('ABSTRACT_START_NUMBER',$event->startNumber);
         } else {
             $string = $latestSubmission->registernumber;
-            preg_match('/(\d+)$/', $string, $matches);
-            $next = isset($matches[1]) ? ((int)$matches[1] + 1) : 1;
-            $registerNumber = env('ABSTRACT_NEXT_NUMBER', 'AMC-A') . $next;
+            $totalString = strlen($string);
+            $num = $totalString - 3;
+            $rest = substr($string, -4, $num);
+            $newNumber = $rest + 1;
+            $request->registernumber = env('ABSTRACT_NEXT_NUMBER','AMC-A').$newNumber;
         }
+
 
         /* ---------------------------------------------
            2. PARTICIPANT DETAILS (STEP 1)
@@ -623,6 +636,7 @@ class RegistrationController extends Controller
             'dietary'      => $request->dietary,
             'price'        => $request->participant_price ?? 0, // include participant pric
         ];
+
 
         /* ---------------------------------------------
            3. ORGANIZATION DETAILS (STEP 2)
