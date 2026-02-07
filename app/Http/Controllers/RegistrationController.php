@@ -577,10 +577,11 @@ class RegistrationController extends Controller
 
     public function congressRegistrationStore(Request $request)
     {
+        
+        $latestSubmission = AbstractSubmission::where('event_id', $request->event_id)->where('user_id', Auth::id())->orderBy('id', 'DESC')->first();
         $existingRegistration = Registration::where('event_id', $request->event_id)->where('user_id', Auth::id())->first();
-        if ($existingRegistration) {
+        if ($existingRegistration && !$latestSubmission) {
             DB::rollBack();
-
             return response()->json([
                 'success' => false,
                 'type'    => 'already_registered',
@@ -594,10 +595,7 @@ class RegistrationController extends Controller
              /* ---------------------------------------------
            1. GENERATE REGISTER NUMBER
         ---------------------------------------------*/
-        $latestSubmission = AbstractSubmission::where('event_id', $request->event_id)
-            ->where('user_id', Auth::id())
-            ->orderBy('id', 'DESC')
-            ->first();
+       
         $event = Event::findOrFail($request->event_id);
         $request->registernumber="";
 
