@@ -632,6 +632,7 @@ class RegistrationController extends Controller
                 'biography_file' =>"",
                 'status_id' => $request->status,
             ]);
+            $abstract_submission_id = $submission['id'];
         } else {
             $string = $latestSubmission->registernumber;
             // $totalString = strlen($string);
@@ -639,6 +640,7 @@ class RegistrationController extends Controller
             // $rest = substr($string, -4, $num);
             //$newNumber = $rest + 1;
             $request->registernumber = $string;
+            $abstract_submission_id=$latestSubmission->id;
         }
         $registerNumber=$request->registernumber;
         /* ---------------------------------------------
@@ -746,6 +748,7 @@ class RegistrationController extends Controller
                 'registernumber' => $registerNumber,
              ],
              [
+                'abstract_submission_id'=>$abstract_submission_id,
                 'event_id'            => $request->event_id,
                 'user_id'             => Auth::id(),
                 'registernumber'      => $registerNumber,
