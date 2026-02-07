@@ -94,6 +94,7 @@ class AbstractController extends Controller
 
         return response()->json($themes);
     }
+
     public function storere(Request $request)
     {
         $request->validate([
@@ -114,15 +115,11 @@ class AbstractController extends Controller
         if ($captcha_answer != ($first_num + $second_num)) {
             return back()->withErrors(['captcha_answer' => 'Incorrect CAPTCHA answer. Please try again.'])->withInput();
         }
-
-
        
         // Handle file uploads
         $abstractFile = $request->file('abstract_file')->store('abstracts', 'public');
         //$biographyFile = $request->file('biography_file')->store('biographies', 'public');
-
         $biographyFile = $request->file('biography_file') ? $request->file('biography_file')->store('biographies', 'public') : null;
-
         $request->status = 1;
         // Create abstract submission
         $request->registernumber = "";
@@ -251,7 +248,13 @@ class AbstractController extends Controller
             ])->with('success', 'You have already submitted an abstract for this event.');
         }
         
-        $submission = AbstractSubmission::create([
+        $submission = AbstractSubmission::updateOrCreate(
+            [
+                'registernumber' => $registernumber,
+                'user_id'        => $user->id,
+                'event_id'       => $request->event_id,
+            ],
+            [
             'registernumber' => $request->registernumber,
             'user_id' => $user->id,
             'event_id' => $request->event_id,
@@ -264,7 +267,8 @@ class AbstractController extends Controller
             'biography_file' => $biographyFile, // Can be null if not provided
             'status_id' => $request->status,
             'pregisternumber'=>""
-        ]);
+            ]
+        );
 
 
         if ($submission) {
