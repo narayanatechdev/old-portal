@@ -615,7 +615,7 @@ class RegistrationController extends Controller
             $request->registernumber= env('ABSTRACT_START_NUMBER',$event->startNumber);
             $submission = AbstractSubmission::create([
                 'registernumber' =>$request->registernumber,
-                'user_id' => $user->id,
+                'user_id' => Auth::id(),
                 'event_id' => $request->event_id,
                 'topic_congress_id' =>"0",
                 'theme_id' => "0",
