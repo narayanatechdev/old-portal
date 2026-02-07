@@ -28,10 +28,20 @@
                             
                         </div>
                     </div>
-                    <embed src="{{ route('registration.invoice', [$registration->id, 'type' => 'view']) }}#toolbar=0&navpanes=0"
+                    <div style="background:#fff; padding:0; margin:0;">
+                        <embed 
+                            src="{{ route('registration.invoice', [$registration->id, 'type' => 'view']) }}#toolbar=0&navpanes=0"
+                            type="application/pdf"
+                            width="100%"
+                            height="900px"
+                            style="background:white;"
+                        />
+                    </div>
+
+                    {{-- <embed src="{{ route('registration.invoice', [$registration->id, 'type' => 'view']) }}#toolbar=0&navpanes=0"
                         type="application/pdf"
                         width="100%"
-                        height="900px">
+                        height="900px"> --}}
                 </div>
             </div>
         </div>
