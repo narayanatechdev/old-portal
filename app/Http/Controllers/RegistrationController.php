@@ -599,6 +599,7 @@ class RegistrationController extends Controller
             ->orderBy('id', 'DESC')
             ->first();
         $event = Event::findOrFail($request->event_id);
+        $request->registernumber="";
 
         // if (!$latestSubmission) {
         //     $registerNumber = env('ABSTRACT_START_NUMBER', $event->startNumber);
