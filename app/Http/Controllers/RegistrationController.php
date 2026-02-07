@@ -183,6 +183,9 @@ class RegistrationController extends Controller
     {
         //$registration = Registration::findOrFail($id);
         $registration = Registration::where('id', $id)->first();
+        if ($request->methodcall === 'admin') {
+            $registration = Registration::where('abstract_submission_id',$id)->first();
+        }
 
         set_time_limit(120); // Increase execution 
         Log::info('PDF generation Invoice started.');

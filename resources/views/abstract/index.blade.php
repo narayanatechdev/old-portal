@@ -270,7 +270,7 @@
                                                 
                                                     <a href="{{ route('registration', ['id' => $abstract->id]) }}" class="dropdown-item">Congress Registration</a>
                                                     <div class="dropdown-divider"></div>
-                                                    <a href="{{ route('registration.invoice', ['id' => $abstract->id]) }}" class="dropdown-item">Generate Invoice</a>
+                                                    <a href="{{ route('registration.invoice',  [$registration->id, 'methodcall' => 'admin']) }}" class="dropdown-item">Generate Invoice</a>
                                                     
                                                     <div class="dropdown-divider"></div>
 
