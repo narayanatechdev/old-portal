@@ -8,7 +8,7 @@
             <div class="card shadow-sm mb-4">
                 <div class="card-body p-4" id="invoice-printable">
                     <!-- Header with Logo and Document Controls -->
-                    <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div class="justify-content-between align-items-center mb-4">
                        
                         {{-- <div class="logo-section">
                             <img src="{{ asset('img/iaamonline.png') }}" alt="IAAM Logo" class="logo-img me-2">
