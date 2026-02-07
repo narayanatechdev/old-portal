@@ -94,7 +94,6 @@ class AbstractController extends Controller
 
         return response()->json($themes);
     }
-
     public function storere(Request $request)
     {
         $request->validate([
@@ -115,11 +114,15 @@ class AbstractController extends Controller
         if ($captcha_answer != ($first_num + $second_num)) {
             return back()->withErrors(['captcha_answer' => 'Incorrect CAPTCHA answer. Please try again.'])->withInput();
         }
+
+
        
         // Handle file uploads
         $abstractFile = $request->file('abstract_file')->store('abstracts', 'public');
         //$biographyFile = $request->file('biography_file')->store('biographies', 'public');
+
         $biographyFile = $request->file('biography_file') ? $request->file('biography_file')->store('biographies', 'public') : null;
+
         $request->status = 1;
         // Create abstract submission
         $request->registernumber = "";
@@ -233,7 +236,6 @@ class AbstractController extends Controller
             $newNumber = $rest + 1;
             $request->registernumber = env('ABSTRACT_NEXT_NUMBER', 'AMC-A') . $newNumber;
         }
-
         $user = User::where('email_verification_token', $request->token)->firstOrFail();
 
         $existingSubmission = AbstractSubmission::where('user_id', $user->id)
@@ -248,13 +250,7 @@ class AbstractController extends Controller
             ])->with('success', 'You have already submitted an abstract for this event.');
         }
         
-        $submission = AbstractSubmission::updateOrCreate(
-            [
-                'registernumber' => $registernumber,
-                'user_id'        => $user->id,
-                'event_id'       => $request->event_id,
-            ],
-            [
+        $submission = AbstractSubmission::create([
             'registernumber' => $request->registernumber,
             'user_id' => $user->id,
             'event_id' => $request->event_id,
@@ -267,8 +263,7 @@ class AbstractController extends Controller
             'biography_file' => $biographyFile, // Can be null if not provided
             'status_id' => $request->status,
             'pregisternumber'=>""
-            ]
-        );
+        ]);
 
 
         if ($submission) {
@@ -709,15 +704,15 @@ class AbstractController extends Controller
             'data_protection' => 'nullable'
         ]);
 
-        $existingAbstract = AbstractSubmission::where('user_id', Auth::id())
-            ->where('event_id', $request->event_id)
-            ->first();
+            $existingAbstract = AbstractSubmission::where('user_id', Auth::id())
+                ->where('event_id', $request->event_id)
+                ->first();
 
-        // if ($existingAbstract) {
-        // return redirect()->back()
-        //     ->withInput()
-        //     ->with('error', 'You have already submitted an abstract for this event. Your Abstract Submission number is: ' . $existingAbstract->registernumber . '. Please go to "Manage Abstract Submission" to view or edit your submission.');
-        // }
+            if ($existingAbstract) {
+            return redirect()->back()
+                ->withInput()
+                ->with('error', 'You have already submitted an abstract for this event. Your Abstract Submission number is: ' . $existingAbstract->registernumber . '. Please go to "Manage Abstract Submission" to view or edit your submission.');
+            }
 
         // if ($validated->fails()) {
         //     $data = $this->loadFormData($request->input('subject_area_id'));
@@ -754,13 +749,10 @@ class AbstractController extends Controller
 
         $oldnumber = $existingSubmission ? $existingSubmission->registernumber : "";
 
-          $submission = AbstractSubmission::updateOrCreate(
-            [
-                'registernumber' => $request->registernumber,
-                'user_id'        => $user->id,
-                'event_id'       => $request->event_id,
-            ],
-            [
+        $submission = AbstractSubmission::create([
+            'registernumber' => $request->registernumber,
+            'user_id' => $user->id,
+            'event_id' => $request->event_id,
             'subject_area_id' => $request->subject_area_id,
             'research_field_id' => $request->research_field_id,
             'mode_id' => $request->mode_id,
