@@ -31,6 +31,12 @@
                             
                         </div>
                     </div>
+                    <iframe 
+                        src="{{ route('registration.invoice', [$registration->id, 'type' => 'view']) }}"
+                        width="100%"
+                        height="900px"
+                        style="border:none;">
+                    </iframe>
                     
                     <div class="row">
                         <!-- Left Column -->

@@ -206,6 +206,9 @@ class RegistrationController extends Controller
 
         Log::info('PDF generation Invoice saved successfully.');
 
+        if ($request->type === 'view') {
+         return $pdf->stream($fileName);
+        }
         return $pdf->download($fileName);
     }
 
