@@ -8,12 +8,12 @@
             <div class="card shadow-sm mb-4">
                 <div class="card-body p-4" id="invoice-printable">
                     <!-- Header with Logo and Document Controls -->
-                    {{-- <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
                        
-                        <div class="logo-section">
+                        {{-- <div class="logo-section">
                             <img src="{{ asset('img/iaamonline.png') }}" alt="IAAM Logo" class="logo-img me-2">
                             <h3 class="mb-0">International Association of Advanced Materials</h3>
-                        </div>
+                        </div> --}}
                       
                         <div class="document-controls">
                             <a href="{{ route('registration.invoice', $registration->id) }}" class="btn btn-sm mx-2 btn-outline-secondary">
@@ -27,7 +27,7 @@
                            
                             
                         </div>
-                    </div> --}}
+                    </div>
                     <embed src="{{ route('registration.invoice', [$registration->id, 'type' => 'view']) }}#toolbar=0&navpanes=0"
                         type="application/pdf"
                         width="100%"
