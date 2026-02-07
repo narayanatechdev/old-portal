@@ -756,7 +756,7 @@ class AbstractController extends Controller
 
           $submission = AbstractSubmission::updateOrCreate(
             [
-                'registernumber' => $registernumber,
+                'registernumber' => $request->registernumber,
                 'user_id'        => $user->id,
                 'event_id'       => $request->event_id,
             ],
