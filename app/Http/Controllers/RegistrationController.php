@@ -179,7 +179,7 @@ class RegistrationController extends Controller
         return redirect()->route('abstracts.index')->with('success', 'The Registration has been created successfully.');
     }
 
-    public function generateInvoice($id)
+    public function generateInvoice($id,Request $request)
     {
         //$registration = Registration::findOrFail($id);
         $registration = Registration::where('id', $id)->first();
