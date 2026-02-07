@@ -622,6 +622,7 @@ class RegistrationController extends Controller
             $newNumber = $rest + 1;
             $request->registernumber = env('ABSTRACT_NEXT_NUMBER','AMC-A').$newNumber;
         }
+        $registerNumber=$request->registernumber;
 
 
         /* ---------------------------------------------
