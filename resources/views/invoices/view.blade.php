@@ -8,14 +8,13 @@
             <div class="card shadow-sm mb-4">
                 <div class="card-body p-4" id="invoice-printable">
                     <!-- Header with Logo and Document Controls -->
-                    <div class="d-flex justify-content-between align-items-center mb-4">
-                        <!-- Logo and Organization Name -->
+                    {{-- <div class="d-flex justify-content-between align-items-center mb-4">
+                       
                         <div class="logo-section">
                             <img src="{{ asset('img/iaamonline.png') }}" alt="IAAM Logo" class="logo-img me-2">
                             <h3 class="mb-0">International Association of Advanced Materials</h3>
                         </div>
-                        
-                        <!-- Document Controls (Right-aligned) -->
+                      
                         <div class="document-controls">
                             <a href="{{ route('registration.invoice', $registration->id) }}" class="btn btn-sm mx-2 btn-outline-secondary">
                                 <i class="fas fa-print me-1"></i> Print
@@ -25,246 +24,16 @@
                             class="btn btn-sm btn-primary ms-2">
                                 <i class="fas fa-download me-1"></i> Download PDF
                             </a>
-                            {{-- <button class="btn btn-sm btn-primary ms-2" id="downloadPDF">
-                                <i class="fas fa-download me-1"></i> Download PDF
-                            </button> --}}
+                           
                             
                         </div>
-                    </div>
+                    </div> --}}
                     <iframe 
                         src="{{ route('registration.invoice', [$registration->id, 'type' => 'view']) }}"
                         width="100%"
                         height="900px"
                         style="border:none;">
                     </iframe>
-                    
-                    <div class="row">
-                        <!-- Left Column -->
-                        <div class="col-md-6">
-                            <!-- Invoice Number -->
-                            <div class="mb-4">
-                                <h5 class="mb-2">Invoice Number</h5>
-                                <h4 class="mb-0 fw-bold">{{ $registration->registernumber ?? 'AMC-A4002' }}</h4>
-                            </div>
-                            
-                            <!-- Bill To Section -->
-                            <div class="mb-4">
-                                <h5 class="mb-2 fw-bold">BILL TO</h5>
-                                <p class="mb-1">{{ $registration->user->title }} {{ $registration->user->first_name }} {{ $registration->user->last_name }}</p>
-                                <p class="mb-1">{{ $registration->user->affiliation }}</p>
-                                <p class="mb-0">Email: {{ $registration->user->email}}</p>
-                            </div>
-                        </div>
-                        
-                        <!-- Right Column -->
-                        <div class="col-md-6">
-                            <!-- Invoice Title -->
-                            <div class="text-md-end mb-4">
-                                <h2 class="fw-bold mb-1">Invoice</h2>
-                                <p class="mb-0">Org. nr. Org. nr. 802503-6784</p>
-                                <p class="mb-0">VAT nr. SE559167388301</p>
-                            </div>
-                            
-                            <!-- Invoice Details Box -->
-                            <div class="invoice-details-box">
-                                <div class="row mb-2">
-                                    <div class="col-5">Date:</div>
-                                    <div class="col-7">{{ $registration->created_at ? date('d/m/Y', strtotime($registration->created_at)) : '17/09/2024' }}</div>
-                                </div>
-                                <div class="row mb-2">
-                                    <div class="col-5">Invoice nr.</div>
-                                    <div class="col-7">{{ $registration->registernumber ?? 'AMC-A4002' }}</div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-5">Due Date:</div>
-                                    <div class="col-7">{{ $registration->duedate ? date('d/m/Y', strtotime($registration->duedate)) : '14/10/2024' }}</div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <!-- Invoice Items Table -->
-                    <div class="invoice-items-table mt-4">
-                        <div class="row invoice-item py-3">
-                            <div class="col-8">{{ $registration->reg_name}}</div>
-                            <div class="col-4 text-end">
-                                {{ $registration->currency_type === 'EUR' ? '€' : ($registration->currency_type === 'USD' ? '$' : '€') }}
-                                {{ number_format($registration->reg_price ?? 950, 2, '.', ',') }}
-                            </div>
-                        </div>
-                    </div>
-                     <div class="invoice-items-table mt-4">
-                        <div class="row invoice-item py-3">
-                            <div class="col-8">Accommodation : {{ $registration->accommodations_type }}</div>
-                            <div class="col-4 text-end">
-                                {{ $registration->currency_type === 'EUR' ? '€' : ($registration->currency_type === 'USD' ? '$' : '€') }}
-                                {{ number_format($registration->accommodation_price ?? 950, 2, '.', ',') }}
-                            </div>
-                        </div>
-                    </div>
-                    
-                    @if($registration->dinner_price > 0)
-                        <div class="invoice-items-table mt-4">
-                            <div class="row invoice-item py-3">
-                                <div class="col-8">Conference Dinner</div>
-                                <div class="col-4 text-end">
-                                    {{ $registration->currency_type === 'EUR' ? '€' : ($registration->currency_type === 'USD' ? '$' : '€') }}
-                                    {{ number_format($registration->dinner_price, 2, '.', ',') }}
-                                </div>
-                            </div>
-                        </div>
-                    @endif
-
-                     @if($registration->tour_price > 0)
-                        <div class="invoice-items-table mt-4">
-                            <div class="row invoice-item py-3">
-                                <div class="col-8">Sightseeing Tour</div>
-                                <div class="col-4 text-end">
-                                    {{ $registration->currency_type === 'EUR' ? '€' : ($registration->currency_type === 'USD' ? '$' : '€') }}
-                                    {{ number_format($registration->tour_price, 2, '.', ',') }}
-                                </div>
-                            </div>
-                        </div>
-                    @endif
-
-                    @php
-                        $prepost = is_string($registration->prepost_details)
-                            ? json_decode($registration->prepost_details, true)
-                            : $registration->prepost_details;
-                    @endphp
-
-                    @if(!empty($prepost))
-                        <div class="invoice-items-table mt-4 invoice-items-table mt-4 row invoice-item py-3">
-
-                            <h5 class="mb-3">Pre &amp; Post Conference Bookings</h5>
-
-                            {{-- Hotel Options --}}
-                            @if(($prepost['hotel_before'] ?? false) || ($prepost['hotel_after'] ?? false))
-                                <div class="mb-3">
-                                    <strong>Hotel Options</strong>
-
-                                    @if($prepost['hotel_before'] ?? false)
-                                        <div class="row invoice-item py-2">
-                                            <div class="col-8">Night Before the Event</div>
-                                            <div class="col-4 text-end">€150.00</div>
-                                        </div>
-                                    @endif
-
-                                    @if($prepost['hotel_after'] ?? false)
-                                        <div class="row invoice-item py-2">
-                                            <div class="col-8">Night After the Event</div>
-                                            <div class="col-4 text-end">€150.00</div>
-                                        </div>
-                                    @endif
-
-                                    <small class="text-muted">
-                                        Note: Hotel accommodation includes breakfast and transportation to the Congress Venue.
-                                    </small>
-                                </div>
-                            @endif
-
-                            {{-- Airport Transfers --}}
-                            @if(($prepost['airport_pickup'] ?? false) || ($prepost['airport_drop'] ?? false))
-                                <div class="mb-3">
-                                    <strong>Airport Transfers</strong>
-
-                                    @if($prepost['airport_pickup'] ?? false)
-                                        <div class="row invoice-item py-2">
-                                            <div class="col-8">From Airport to Hotel</div>
-                                            <div class="col-4 text-end">€40.00</div>
-                                        </div>
-                                    @endif
-
-                                    @if($prepost['airport_drop'] ?? false)
-                                        <div class="row invoice-item py-2">
-                                            <div class="col-8">From Hotel to Airport</div>
-                                            <div class="col-4 text-end">€40.00</div>
-                                        </div>
-                                    @endif
-
-                                    <small class="text-muted">
-                                        Note: Private transfers are available from Arlanda Airport (ARN). Transfer time is approximately 45 minutes.
-                                    </small>
-                                </div>
-                            @endif
-                        </div>
-                    @endif
-
-                    
-                   
-                    @php
-                        $adminFee = round($registration->sub_total * 0.08, 2);
-                    @endphp
-                    <div class="total-payment-row mt-4">
-                        <!-- Sub Total -->
-                        <div class="row mb-2">
-                            <div class="col-8 text-end">
-                                <h6 class="mb-0">Sub Total</h6>
-                            </div>
-                            <div class="col-4 text-end">
-                                {{ $registration->currency_type === 'EUR' ? '€' : ($registration->currency_type === 'USD' ? '$' : '€') }}
-                                {{ number_format($registration->sub_total, 2, '.', ',') }}
-                            </div>
-                        </div>
-
-                        <!-- Administrative Fee -->
-                        <div class="row mb-2">
-                            <div class="col-8 text-end">
-                                <h6 class="mb-0">Administrative & Processing Fee (8%)</h6>
-                            </div>
-                            <div class="col-4 text-end">
-                                {{ $registration->currency_type === 'EUR' ? '€' : ($registration->currency_type === 'USD' ? '$' : '€') }}
-                                {{ number_format($adminFee, 2, '.', ',') }}
-                            </div>
-                        </div>
-                    </div>
-
-
-                    
-                    <!-- Total Payment - MOVED ABOVE PAYMENT INSTRUCTIONS -->
-                    <div class="total-payment-row mt-4">
-                        <div class="row">
-                            <div class="col-8 text-end">
-                                <h5 class="mb-0">Total Payment</h5>
-                            </div>
-                            <div class="col-4 text-end">
-                                <h5 class="mb-0 fw-bold">
-                                    {{ $registration->currency_type === 'EUR' ? '€' : ($registration->currency_type === 'USD' ? '$' : '€') }}
-                                    {{ number_format($registration->total_price ?? 0, 2, '.', ',') }}
-                                </h5>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    
-                    <!-- Payment Instructions -->
-                    <div class="payment-instructions mt-4">
-                        <p>We accept payments through Wire transfer, Online payment by Credit & Debit card, Alipay etc. Please include the invoice number in your bank transfer and online payment message as applicable.</p>
-                        <ul>
-                            @if($registration->event->invoice_type == 1) <!-- VBRI -->
-                                <li><strong>Wire Transfer Instructions:</strong> Bank Account Name: VBRI Sverige AB, VAT nr. SE556988378701, 
-                                Bank Name: NORDEA BANK ABP, FILIAL I SVERIGE, Bank Address: Kungsgatan 20, 58102, Linkoping, Sweden, 
-                                Account Number (IBAN): SE97 9500 0099 6026 0733 3628, Swift Code (BICkod): NDEASESS</li>
-                            @else <!-- IAAM -->
-                                <li><strong>Wire Transfer Instructions:</strong> Bank Account Name: International Association of Advanced Materials, 
-                                Bank Name: Nordea Bank AB, Bank Address: Kungsgatan 20, 58102, Linkoping, Sweden, 
-                                Account Number (IBAN): SE789500 0099604208192288, Swift Code (BICkod): NDEASESS</li>
-                            @endif
-                            <li><strong>Online Payment:</strong> The payment gateway weblink is https://gateway.iaamonline.org/. We accept online 
-                            payment by Credit & Debit cards.</li>
-                        </ul>
-                    </div>
-                    
-                    <!-- Footer -->
-                    <div class="footer-info text-center mt-5">
-                        <p class="mb-1">This is a Computer-Generated Invoice.</p>
-                        <p class="mb-3">If you have any questions about this invoice, please feel free contact us.</p>
-                        
-                        <p class="mb-1">International Association of Advanced Materials</p>
-                        <p class="mb-1">Gammalkilsvägen 18, Ulrika 59053, Sweden</p>
-                        <p class="mb-1">Tel: (+46) 1331-2424, E-mail: contact@iaamonline.org</p>
-                        <p class="mb-0">Website: www.iaamonline.org</p>
-                    </div>
                 </div>
             </div>
         </div>
