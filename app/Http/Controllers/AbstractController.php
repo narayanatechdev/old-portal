@@ -709,15 +709,15 @@ class AbstractController extends Controller
             'data_protection' => 'nullable'
         ]);
 
-            $existingAbstract = AbstractSubmission::where('user_id', Auth::id())
-                ->where('event_id', $request->event_id)
-                ->first();
+        $existingAbstract = AbstractSubmission::where('user_id', Auth::id())
+            ->where('event_id', $request->event_id)
+            ->first();
 
-            if ($existingAbstract) {
-            return redirect()->back()
-                ->withInput()
-                ->with('error', 'You have already submitted an abstract for this event. Your Abstract Submission number is: ' . $existingAbstract->registernumber . '. Please go to "Manage Abstract Submission" to view or edit your submission.');
-            }
+        // if ($existingAbstract) {
+        // return redirect()->back()
+        //     ->withInput()
+        //     ->with('error', 'You have already submitted an abstract for this event. Your Abstract Submission number is: ' . $existingAbstract->registernumber . '. Please go to "Manage Abstract Submission" to view or edit your submission.');
+        // }
 
         // if ($validated->fails()) {
         //     $data = $this->loadFormData($request->input('subject_area_id'));
@@ -754,10 +754,13 @@ class AbstractController extends Controller
 
         $oldnumber = $existingSubmission ? $existingSubmission->registernumber : "";
 
-        $submission = AbstractSubmission::create([
-            'registernumber' => $request->registernumber,
-            'user_id' => $user->id,
-            'event_id' => $request->event_id,
+          $submission = AbstractSubmission::updateOrCreate(
+            [
+                'registernumber' => $registernumber,
+                'user_id'        => $user->id,
+                'event_id'       => $request->event_id,
+            ],
+            [
             'subject_area_id' => $request->subject_area_id,
             'research_field_id' => $request->research_field_id,
             'mode_id' => $request->mode_id,
