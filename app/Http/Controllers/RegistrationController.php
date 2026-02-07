@@ -628,11 +628,11 @@ class RegistrationController extends Controller
             ]);
         } else {
             $string = $latestSubmission->registernumber;
-            $totalString = strlen($string);
-            $num = $totalString - 3;
-            $rest = substr($string, -4, $num);
-            $newNumber = $rest + 1;
-            $request->registernumber = env('ABSTRACT_NEXT_NUMBER','AMC-A').$newNumber;
+            // $totalString = strlen($string);
+            // $num = $totalString - 3;
+            // $rest = substr($string, -4, $num);
+            //$newNumber = $rest + 1;
+            $request->registernumber = $string;
         }
         $registerNumber=$request->registernumber;
         /* ---------------------------------------------
