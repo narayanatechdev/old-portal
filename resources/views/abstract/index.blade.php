@@ -385,8 +385,7 @@
                                                 {{ $abstract->registrations->total_price }} {{ $abstract->registrations->currency_type }}  <!-- Default case for other currencies -->
                                             @endif
                                         </td>
-                                        <td>{{ $abstract->registrations->sendinvoicedate }}</td>
-                                        
+                                       
                                         <td>
                                            
                                            {{ $abstract->registrations->duedate }}
