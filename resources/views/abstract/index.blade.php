@@ -305,7 +305,7 @@
                                                 <i class="fa fa-edit"></i> Edit
                                             </a>
                                         </td>
-                                        <td>{{ html_entity_decode(strip_tags($abstract->abstract_title)) }}</td>
+                                        <td>{{ $abstract->abstract_title }}</td>
                                         <td>{{ optional($abstract->mode)->title ?? 'No Mode' }}</td>
                                         <td>{{ optional($abstract->topicCongress)->title ?? 'No Topic' }}</td>
                                         <td>{{ optional($abstract->theme)->title ?? 'No Theme' }}</td>
