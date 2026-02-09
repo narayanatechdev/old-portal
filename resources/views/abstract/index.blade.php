@@ -211,6 +211,8 @@
                                         <th>Status</th>
                                         <th>Status Date</th>
                                         <th>Sub Date</th>
+                                        <th>Registration Date</th>
+                                        <th>Registration Fee</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -369,6 +371,18 @@
                                          <td>{{ optional($abstract->status)->name ?? 'No Status' }}</td>
                                         <td>{{ $abstract->statusdate }}</td>
                                         <td>{{ $abstract->created_at }}</td>
+                                        <td>{{ $abstract->created_at }}</td>
+                                        <td>
+                                            @if ($abstract->currency_type == 'USD')
+                                                ${{ $abstract->total_price }}
+                                            @elseif ($abstract->currency_type == 'EUR')
+                                                €{{ $abstract->total_price }}
+                                            @elseif ($abstract->currency_type == 'GBP')
+                                                £{{ $abstract->total_price }}
+                                            @else
+                                                {{ $abstract->total_price }} {{ $abstract->currency_type }}  <!-- Default case for other currencies -->
+                                            @endif
+                                        </td>
                                     </tr>
                                     @endforeach
                                 </tbody>
