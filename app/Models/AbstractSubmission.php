@@ -58,6 +58,10 @@ class AbstractSubmission extends Model
          return $this->belongsTo(ResearchField::class);
      }
 
+    public function registrations()
+    {
+        return $this->hasMany(Registration::class, 'abstract_submission_id');
+    }
 
     protected $fillable = [
         'registernumber',
