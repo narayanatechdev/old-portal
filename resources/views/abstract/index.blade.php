@@ -371,16 +371,16 @@
                                          <td>{{ optional($abstract->status)->name ?? 'No Status' }}</td>
                                         <td>{{ $abstract->statusdate }}</td>
                                         <td>{{ $abstract->created_at }}</td>
-                                        <td>{{ $abstract->created_at }}</td>
+                                        <td>{{ $abstract->registrations->created_at }}</td>
                                         <td>
-                                            @if ($abstract->currency_type == 'USD')
-                                                ${{ $abstract->total_price }}
-                                            @elseif ($abstract->currency_type == 'EUR')
-                                                €{{ $abstract->total_price }}
-                                            @elseif ($abstract->currency_type == 'GBP')
-                                                £{{ $abstract->total_price }}
+                                            @if ($abstract->registrations->currency_type == 'USD')
+                                                ${{ $abstract->registrations->total_price }}
+                                            @elseif ($abstract->registrations->currency_type == 'EUR')
+                                                €{{ $abstract->registrations->total_price }}
+                                            @elseif ($abstract->registrations->currency_type == 'GBP')
+                                                £{{ $abstract->registrations->total_price }}
                                             @else
-                                                {{ $abstract->total_price }} {{ $abstract->currency_type }}  <!-- Default case for other currencies -->
+                                                {{ $abstract->registrations->total_price }} {{ $abstract->registrations->currency_type }}  <!-- Default case for other currencies -->
                                             @endif
                                         </td>
                                     </tr>
