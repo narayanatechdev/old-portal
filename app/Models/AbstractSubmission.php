@@ -60,9 +60,10 @@ class AbstractSubmission extends Model
 
     public function registrations()
     {
-        return $this->hasMany(Registration::class, 'abstract_submission_id');
+        return $this->hasOne(Registration::class, 'abstract_submission_id');
     }
 
+    
     protected $fillable = [
         'registernumber',
         'user_id',
