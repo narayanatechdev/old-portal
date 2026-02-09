@@ -326,7 +326,7 @@ class AbstractController extends Controller
         $statuses = Status::all();
 
         // Build the query for abstract submissions with relationships
-        $abstracts = AbstractSubmission::with(['event', 'user', 'topicCongress', 'theme', 'mode', 'status']);
+        $abstracts = AbstractSubmission::with(['event', 'user', 'topicCongress', 'theme', 'mode', 'status','registrations']);
 
         // Apply the event filter if an event is selected
         if ($request->has('event_id') && $request->event_id != '') {
