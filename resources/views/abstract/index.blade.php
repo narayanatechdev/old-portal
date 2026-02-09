@@ -235,14 +235,7 @@
                                                     @else
                                                     <a class="dropdown-item disabled">No Graphical Abstract File</a>
                                                     @endif
-                                                    <div class="dropdown-divider"></div>
-                                                    @if ($abstract->biography_file)
-                                                    <a class="dropdown-item"
-                                                        href="{{ route('download.file', ['type' => 'biography', 'id' => $abstract->id]) }}">Download
-                                                        Biography</a>
-                                                    @else
-                                                    <a class="dropdown-item disabled">No Biography File</a>
-                                                    @endif
+                                
                                                     <div class="dropdown-divider"></div>
 
                                                     @if ($abstract->abstract_file)
