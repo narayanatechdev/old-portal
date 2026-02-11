@@ -1013,7 +1013,7 @@ class RegistrationController extends Controller
         Storage::disk('public')->exists($filePath),
         storage_path('app/public/'.$filePath)
             );
-        return Storage::disk('public')->download($filePath);
+       // return Storage::disk('public')->download($filePath);
     }
 
 }
