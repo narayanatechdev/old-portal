@@ -718,13 +718,13 @@
                                     <h6 class="fw-semibold mb-3">Accompanying Person 1 Details</h6>
                                     <div class="row g-3">
                                         <div class="col-md-6">
-                                            <input type="text" name="accompany_first_name_1" class="form-control" placeholder="First Name">
+                                            <input type="text" name="accompany_first_name_1" class="form-control accompany-field" placeholder="First Name">
                                         </div>
                                         <div class="col-md-6">
-                                            <input type="text" name="accompany_last_name_1" class="form-control" placeholder="Last Name">
+                                            <input type="text" name="accompany_last_name_1" class="form-control accompany-field" placeholder="Last Name">
                                         </div>
                                         <div class="col-md-6">
-                                            <select name="accompany_gender_1" class="form-select">
+                                            <select name="accompany_gender_1" class="form-select accompany-field">
                                                 <option value="">Select Gender</option>
                                                 <option>Male</option>
                                                 <option>Female</option>
@@ -732,10 +732,10 @@
                                             </select>
                                         </div>
                                         <div class="col-md-6">
-                                            <input type="date" name="accompany_dob_1" class="form-control" placeholder="Date of Birth">
+                                            <input type="date" name="accompany_dob_1" class="form-control accompany-field" placeholder="Date of Birth">
                                         </div>
                                         <div class="col-md-6">
-                                            <select name="accompany_nationality_1" class="form-select">
+                                            <select name="accompany_nationality_1" class="form-select accompany-field">
                                                 <option value="">Select Nationality</option>
                                                 {{-- <option>India</option>
                                                 <option>United Kingdom</option>
@@ -748,7 +748,7 @@
                                             </select>
                                         </div>
                                         <div class="col-md-6">
-                                            <select name="accompany_meal_1" class="form-select">
+                                            <select name="accompany_meal_1" class="form-select accompany-field">
                                                 <option value="">Meal Preference</option>
                                                 <option value="Vegetarian">Vegetarian</option>
                                                 <option value="Vegan">Vegan</option>
@@ -1339,10 +1339,15 @@ const addAccompanyBtn = document.getElementById('addAccompanyBtn');
 
 
 document.getElementById("accompanyToggle").addEventListener("change", function () {
+
     accompanyContainer.classList.toggle('d-none', !accompanyToggle.checked);
+
     const section = document.getElementById("accompanyContainer");
     const familyDiv = document.getElementById('family'); //
     const accFamily = document.getElementById('accommodationType3');
+
+    toggleAccompanyRequired(this.checked);
+
     if (this.checked) {
         syncMainToursToFirstAccompany();
         section.style.display = "block";
@@ -1951,6 +1956,26 @@ function syncMainToursToFirstAccompany() {
 }
 
 
+function toggleAccompanyRequired(isRequired) {
+
+    document.querySelectorAll('#accompanyContainer input, #accompanyContainer select, #accompanyContainer textarea')
+        .forEach(field => {
+
+            // Skip dinner & optional tours
+            if (
+                field.type === "checkbox" ||
+                field.name?.includes("tour") ||
+                field.name?.includes("dinner")
+            ) return;
+
+            if (isRequired) {
+                field.setAttribute("data-required", "1");
+            } else {
+                field.removeAttribute("data-required");
+                field.classList.remove("is-invalid");
+            }
+        });
+}
 
 
 </script>
