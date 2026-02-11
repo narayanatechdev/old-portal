@@ -997,10 +997,7 @@ class RegistrationController extends Controller
     public function bankReceipt($id)
     {
          $registration = Registration::findOrFail($id);
-        // 🔒 Security check (important)
-        if (auth()->id() != $registration->user_id && !auth()->user()->is_admin) {
-            abort(403);
-        }
+        
 
         $filePath = $registration->bank_receipt; 
 

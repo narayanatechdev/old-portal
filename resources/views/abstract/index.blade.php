@@ -446,7 +446,7 @@
                                                         </a>
                                                     @endif --}}
                                                     @if(!empty($abstract->registrations->bank_receipt_path))
-                                                        <a href="{{ asset('storage/'.$abstract->registrations->bank_receipt_path) }}"
+                                                        <a href="{{ route('registration.bankReceipt', $abstract->registrations->id) }}"
                                                         target="_blank"
                                                         class="btn btn-secondary btn-sm mt-1">
                                                             <i class="fa fa-eye"></i> View Bank Receipt
