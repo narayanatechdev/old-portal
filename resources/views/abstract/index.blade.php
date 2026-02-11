@@ -480,7 +480,81 @@
         </div>
     </section>
 </div>
+<!-- User Details Modal -->
+<div class="modal fade" id="dueDateModal" tabindex="-1" role="dialog" aria-labelledby="dueDateModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="dueDateModalLabel">Update Due Date</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="due-date-alert-container"></div>
+                <div class="form-group">
+                    <label for="newDueDate">New Due Date:</label>
+                    <input type="date" class="form-control" id="newDueDate" required>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary" onclick="submitDueDateUpdate()">Submit</button>
+            </div>
+        </div>
+    </div>
+</div>
 
+<!-- Payment Action Modal -->
+<div class="modal fade" id="paymentActionModal" tabindex="-1" role="dialog" aria-labelledby="paymentActionModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="paymentActionModalLabel">Update Payment Status</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>Please select the new payment status:</p>
+                <div class="btn-group-vertical w-100">
+                    <button class="btn btn-warning mb-2" onclick="updatePaymentStatus('pending')">Mark as Pending</button>
+                    <button class="btn btn-success mb-2" onclick="updatePaymentStatus('confirmed')">Mark as Confirmed</button>
+                    <button class="btn btn-danger" onclick="askCancelReason()">Mark as Cancelled</button>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- Cancel Reason Modal -->
+<div class="modal fade" id="cancelReasonModal" tabindex="-1" role="dialog" aria-labelledby="cancelReasonModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="cancelReasonModalLabel">Provide Cancellation Reason</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <!-- Alert messages will be added here -->
+                <div id="modal-alert-container"></div>
+                <div class="form-group">
+                    <label for="cancelReasonInput">Reason:</label>
+                    <textarea class="form-control" id="cancelReasonInput" rows="3"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary" onclick="submitCancelReason()">Submit</button>
+            </div>
+        </div>
+    </div>
+</div>
 
 
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
