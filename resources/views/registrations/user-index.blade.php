@@ -938,6 +938,8 @@
 
                                 <div id="review-prepost-list"></div>
 
+                                <div class="review-divider"></div>
+
                                 <!-- STEP 5 -->
                                 <div class="review-row"><span>Sub Total</span> <strong class="review-subtotal">€0</strong></div>
                                 <div class="review-row"><span>Administrative & Processing Fee (8%)</span> <strong class="review-adminfee">€0</strong></div>
