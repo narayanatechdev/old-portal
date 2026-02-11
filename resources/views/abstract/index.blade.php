@@ -480,4 +480,184 @@
         </div>
     </section>
 </div>
+
+
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- Bootstrap 4 JS -->
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js"></script>
+    <!-- FontAwesome for icons -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/js/all.min.js"></script>
+
+    <script>
+        let abstractId;  // To store the ID of the current abstract
+        
+        // Due Date Modal functionality
+        let currentDueDateId;
+        function openDueDateModal(id, currentDate) {
+            currentDueDateId = id;
+            $('#newDueDate').val(currentDate);
+            $('#dueDateModal').modal('show');
+        }
+        
+        function submitDueDateUpdate() {
+            const newDate = $('#newDueDate').val();
+            if(!newDate) {
+                $('#due-date-alert-container').html(`
+                    <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                        Please select a date.
+                        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                `);
+                return;
+            }
+            
+            $.ajax({
+                url: '{{ route("updateDueDate") }}',
+                type: 'POST',
+                data: {
+                    id: currentDueDateId,
+                    dueDate: newDate,
+                    _token: '{{ csrf_token() }}'
+                },
+                success: function(response) {
+                    $('#dueDateModal').modal('hide');
+                    showAlert('Due date updated successfully', 'success');
+                    scrollToTop();
+                    setTimeout(function() {
+                        location.reload();
+                    }, 3000);
+                },
+                error: function(xhr) {
+                    $('#dueDateModal').modal('hide');
+                    showAlert('Error updating due date', 'danger');
+                    scrollToTop();
+                    setTimeout(function() {
+                        location.reload();
+                    }, 3000);
+                }
+            });
+        }
+        
+        // Payment Status functionality
+        function showPaymentModal(id) {
+            abstractId = id;  // Store the ID when the modal is triggered
+            $('#paymentActionModal').modal('show');  // Show the modal
+        }
+    
+        function updatePaymentStatus(status) {
+            // Hide the modal
+            $('#paymentActionModal').modal('hide');
+            
+            // Call updateStatus with the appropriate numeric status
+            if (status === 'pending') {
+                updateStatus(abstractId, 0);
+            } else if (status === 'confirmed') {
+                updateStatus(abstractId, 1);
+            }
+        }
+    
+        function askCancelReason() {
+            $('#paymentActionModal').modal('hide');
+            $('#cancelReasonModal').modal('show');
+        }
+    
+        function submitCancelReason() {
+            var reason = $('#cancelReasonInput').val().trim(); // Get and trim the input value
+            if (reason.length === 0) {
+                showModalAlert('Please provide a reason for cancellation.', 'warning');
+            } else {
+                // Hide the modal
+                $('#cancelReasonModal').modal('hide');
+                
+                // Update status to "Cancelled" (2)
+                updateStatus(abstractId, 2, reason);
+            }
+        }
+    
+        function showModalAlert(message, type) {
+            $('#modal-alert-container').empty();
+            // Create a new alert element
+            const alertHtml = `
+                <div class="alert alert-${type} alert-dismissible fade show" role="alert">
+                    ${message}
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+            `;
+            // Add the alert to the modal body
+            $('#modal-alert-container').append(alertHtml);
+        }
+    
+        function showAlert(message, type) {
+            // Remove any existing alerts
+            $('#alert-container').empty();
+            
+            // Create a new alert
+            const alertHtml = `
+                <div class="alert alert-${type} alert-dismissible fade show" role="alert">
+                    ${message}
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+            `;
+            $('#alert-container').append(alertHtml);
+        }
+    
+        function updateStatus(id, newStatus, reason = null) {
+            // Determine which status string to send based on the numeric value
+            let statusString;
+            if (newStatus === 1) {
+                statusString = 'received';
+            } else if (newStatus === 2) {
+                statusString = 'canceled';
+            } else {
+                // For pending (0) or any other status, we need to update the backend to handle it
+                // For now, we'll just use a generic string
+                statusString = 'pending';
+            }
+    
+            $.ajax({
+                url: '{{ route('paymentStatus') }}',
+                type: 'POST',
+                data: {
+                    id: id,
+                    status: statusString,
+                    reason: reason,
+                    _token: '{{ csrf_token() }}'
+                },
+                success: function(response) {
+                    showAlert('Payment status updated successfully', 'success');
+                    scrollToTop();
+                    setTimeout(function() {
+                        location.reload();
+                    }, 3000);
+                },
+                error: function(xhr) {
+                    showAlert('Error updating payment status', 'danger');
+                    scrollToTop();
+                    setTimeout(function() {
+                        location.reload();
+                    }, 3000);
+                }
+            });
+        }
+        
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        $(document).ready(function() {
+            // Scroll to top when the page is loaded
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            // Initialize tooltips if using Bootstrap 4+
+            $('[data-toggle="tooltip"]').tooltip();
+        });
+    </script>
+
 @endsection
