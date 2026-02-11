@@ -239,4 +239,6 @@ Route::put('/abstracts/{id}/revoke', [AbstractController::class, 'revoke'])->nam
 Route::post('/membership/submit', [MembershipFormController::class, 'store'])->name('membership.store');
 Route::get('/membership/confirmation/{reference_id}', [MembershipFormController::class, 'confirmation'])->name('membership.confirmation');
 Route::post('/bank-transfer', [StripeController::class, 'storeBankTransfer'])->name('bank-transfer.store');
+Route::get('/bank-receipt/{id}',[RegistrationController::class, 'bankReceipt'])->name('registration.bankReceipt');
+
 require __DIR__.'/auth.php';

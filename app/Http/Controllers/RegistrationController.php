@@ -993,4 +993,26 @@ class RegistrationController extends Controller
             'prepost'          => json_decode($registration->prepost_details, true) ?? [],
         ]);
     }
+
+    public function bankReceipt($id)
+    {
+        $registration = Registration::findOrFail($id);
+
+        // Security check (important)
+        if(auth()->id() != $registration->user_id){
+            abort(403);
+        }
+
+        $path = storage_path('app/bank_receipts/' . $registration->bank_receipt);
+
+        if (!file_exists($path)) {
+            abort(404);
+        }
+
+        return response()->file($path, [
+            'Content-Type' => 'application/pdf',
+            'Content-Disposition' => 'inline'
+        ]);
+    }
+
 }

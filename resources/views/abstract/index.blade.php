@@ -397,7 +397,7 @@
                                             </td>
                                         
                                             <td>
-                                                @if ($abstract->registrations->status == 0)
+                                                {{-- @if ($abstract->registrations->status == 0)
                                                     <span class="badge badge-warning">Pending</span>
                                                 @elseif ($abstract->registrations->status == 1)
                                                     <span class="badge badge-success">Confirmed</span>
@@ -409,6 +409,50 @@
                                                 @endif
                                                 <br/>
                                                 <button class="btn btn-info btn-sm mt-1" onclick="showPaymentModal({{ $abstract->registrations->id }})">
+                                                    Update Status
+                                                </button> --}}
+                                                {{-- STATUS DISPLAY --}}
+                                                @if ($abstract->registrations->status == 0)
+
+                                                    <span class="badge badge-warning">Pending</span>
+
+                                                @elseif ($abstract->registrations->status == 1)
+
+                                                    <span class="badge badge-success">Confirmed</span>
+
+                                                @elseif ($abstract->registrations->status == 2)
+
+                                                    <span class="badge badge-danger">Cancelled</span>
+
+                                                    @if(!empty($abstract->registrations->cancel_reason))
+                                                        <i class="fas fa-info-circle text-muted"
+                                                        data-toggle="tooltip"
+                                                        title="Reason: {{ $abstract->registrations->cancel_reason }}">
+                                                        </i>
+                                                    @endif
+
+                                                @elseif ($abstract->registrations->status == 3)
+
+                                                    <span class="badge badge-primary">Pending Verification</span>
+
+                                                    <br/>
+
+                                                    {{-- Download Bank Receipt --}}
+                                                    @if(!empty($abstract->registrations->bank_receipt))
+                                                        <a href="{{ route('registration.bankReceipt', $abstract->registrations->id) }}"
+                                                        class="btn btn-secondary btn-sm mt-1"
+                                                        target="_blank">
+                                                            <i class="fa fa-download"></i> Download Bank Receipt
+                                                        </a>
+                                                    @endif
+
+                                                @endif
+
+                                                <br/>
+
+                                                {{-- UPDATE STATUS BUTTON --}}
+                                                <button class="btn btn-info btn-sm mt-1"
+                                                        onclick="showPaymentModal({{ $abstract->registrations->id }})">
                                                     Update Status
                                                 </button>
                                             </td>
