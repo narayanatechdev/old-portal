@@ -930,6 +930,13 @@
                                 <div id="review-accompanying-list"></div>
 
                                 <div class="review-divider"></div>
+                                
+                                <h5 class="fw-bold mb-2">
+                                    Pre & Post Conference Bookings
+                                    <button class="btn btn-link btn-sm edit-step-btn" data-step="4">✏️ Edit</button>
+                                </h5>
+
+                                <div id="review-prepost-list"></div>
 
                                 <!-- STEP 5 -->
                                 <div class="review-row"><span>Sub Total</span> <strong class="review-subtotal">€0</strong></div>
@@ -1798,6 +1805,63 @@ function updateReviewPage() {
     document.querySelector('.review-subtotal').innerText = document.querySelector('.summary-subtotal-txt').innerText;
     document.querySelector('.review-adminfee').innerText = document.querySelector('.summary-adminfee-txt').innerText;
     document.querySelector('.review-grandtotal').innerText = document.querySelector('.summary-total-txt').innerText;
+
+        /* ===============================
+    PRE & POST BOOKINGS (STEP 4)
+    =============================== */
+
+    let prepostHTML = "";
+
+    // Hotel Before
+    const hotelBefore = document.getElementById("nightBefore");
+    if (hotelBefore?.checked) {
+        prepostHTML += `
+            <div class="review-row">
+                <span>Hotel Before</span>
+                <strong>€${hotelBefore.dataset.price}</strong>
+            </div>
+        `;
+    }
+
+    // Hotel After
+    const hotelAfter = document.getElementById("nightAfter");
+    if (hotelAfter?.checked) {
+        prepostHTML += `
+            <div class="review-row">
+                <span>Hotel After</span>
+                <strong>€${hotelAfter.dataset.price}</strong>
+            </div>
+        `;
+    }
+
+    // Airport → Hotel
+    const airportToHotel = document.getElementById("airportToHotel");
+    if (airportToHotel?.checked) {
+        prepostHTML += `
+            <div class="review-row">
+                <span>Airport to Hotel</span>
+                <strong>€${airportToHotel.dataset.price}</strong>
+            </div>
+        `;
+    }
+
+    // Hotel → Airport
+    const hotelToAirport = document.getElementById("hotelToAirport");
+    if (hotelToAirport?.checked) {
+        prepostHTML += `
+            <div class="review-row">
+                <span>Hotel to Airport</span>
+                <strong>€${hotelToAirport.dataset.price}</strong>
+            </div>
+        `;
+    }
+
+    // If none selected
+    if (prepostHTML === "") {
+        prepostHTML = `<div class="text-muted">No pre/post bookings selected</div>`;
+    }
+
+    document.getElementById("review-prepost-list").innerHTML = prepostHTML;
 }
 
 document.getElementById('finalSubmitBtn').addEventListener('click', function () {
