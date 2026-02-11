@@ -1001,18 +1001,14 @@ class RegistrationController extends Controller
 
         $filePath = $registration->bank_receipt; 
 
-         dd(
-        $filePath,
-        Storage::disk('public')->exists($filePath),
-        storage_path('app/public/'.$filePath)
-            );
+        
         // Example: bank-receipts/file.jpg
 
         if (!Storage::disk('public')->exists($filePath)) {
             abort(404, 'File not found');
         }
         
-       // return Storage::disk('public')->download($filePath);
+       return Storage::disk('public')->download($filePath);
     }
 
 }
