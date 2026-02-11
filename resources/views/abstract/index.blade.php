@@ -438,11 +438,18 @@
                                                     <br/>
 
                                                     {{-- Download Bank Receipt --}}
-                                                    @if(!empty($abstract->registrations->bank_receipt_path))
+                                                    {{-- @if(!empty($abstract->registrations->bank_receipt_path))
                                                         <a href="{{ route('registration.bankReceipt', $abstract->registrations->id) }}"
                                                         class="btn btn-secondary btn-sm mt-1"
                                                         target="_blank">
                                                             <i class="fa fa-download"></i> Download Bank Receipt
+                                                        </a>
+                                                    @endif --}}
+                                                    @if(!empty($abstract->registrations->bank_receipt_path))
+                                                        <a href="{{ asset('storage/'.$abstract->registrations->bank_receipt_path) }}"
+                                                        target="_blank"
+                                                        class="btn btn-secondary btn-sm mt-1">
+                                                            <i class="fa fa-eye"></i> View Bank Receipt
                                                         </a>
                                                     @endif
 

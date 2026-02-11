@@ -996,23 +996,19 @@ class RegistrationController extends Controller
 
     public function bankReceipt($id)
     {
-        $registration = Registration::findOrFail($id);
-
-        // Security check (important)
-        if(auth()->id() != $registration->user_id){
+         $registration = Registration::findOrFail($id);
+        // 🔒 Security check (important)
+        if (auth()->id() != $registration->user_id && !auth()->user()->is_admin) {
             abort(403);
         }
 
-        $path = storage_path('app/bank_receipts/' . $registration->bank_receipt);
+        $filePath = $registration->bank_receipt; 
+        // Example: bank-receipts/file.jpg
 
-        if (!file_exists($path)) {
-            abort(404);
+        if (!Storage::disk('public')->exists($filePath)) {
+            abort(404, 'File not found');
         }
-
-        return response()->file($path, [
-            'Content-Type' => 'application/pdf',
-            'Content-Disposition' => 'inline'
-        ]);
+        return Storage::disk('public')->download($filePath);
     }
 
 }
