@@ -999,7 +999,7 @@ class RegistrationController extends Controller
          $registration = Registration::findOrFail($id);
         
 
-        $filePath = $registration->bank_receipt; 
+        $filePath = $registration->bank_receipt_path; 
 
         
         // Example: bank-receipts/file.jpg  
