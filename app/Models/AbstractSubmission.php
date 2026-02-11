@@ -85,6 +85,7 @@ class AbstractSubmission extends Model
         'copyright',
         'author_attend',
         'data_protection',
+        'acknowledgement'
     ];
 
     public function scopeFilter(Builder $query, array $filters)

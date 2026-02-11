@@ -395,7 +395,10 @@
                         @enderror
                     </div>
                 </div>
-
+                <div class="form-section">
+                    <h2>Acknowledgement</h2>
+                     <textarea id="acknowledgement" name="acknowledgement" required placeholder="Enter your Acknowledgement" class="@error('acknowledgement') is-invalid @enderror">{{ old('acknowledgement') }}</textarea>
+                </div>
                 <div class="form-section">
                     <h2>Graphical Abstract</h2>
                     

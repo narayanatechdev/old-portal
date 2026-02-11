@@ -762,6 +762,7 @@ class AbstractController extends Controller
             'authors' => json_encode([
                 'authors' => $this->processAuthorsData($validated['authors'],$request)
             ]),
+            'acknowledgement'=>$request->acknowledgement,
             'abstract_file' => $abstractFile,
             'status_id' => $request->status,
             'copyright' => $request->copyright,
