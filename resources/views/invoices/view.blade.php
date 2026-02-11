@@ -40,6 +40,13 @@
                         />
                     </div>
 
+                    <iframe 
+                        src="https://docs.google.com/gview?url={{ urlencode(route('registration.invoice',$registration->id)) }}&embedded=true"
+                        width="100%" 
+                        height="900px">
+                    </iframe>
+
+
                     {{-- <embed src="{{ route('registration.invoice', [$registration->id, 'type' => 'view']) }}#toolbar=0&navpanes=0"
                         type="application/pdf"
                         width="100%"
