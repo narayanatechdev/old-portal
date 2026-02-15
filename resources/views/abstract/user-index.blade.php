@@ -258,6 +258,9 @@
             color: #666;
             margin-top: 5px;
         }
+        .ck-editor__editable {
+            min-height: 120px;
+        }
     </style>
 
     <div class="container">
@@ -972,19 +975,42 @@
         console.error(error);
     });
 
-     CKEDITOR.replace('abstract', {
-        toolbar: [
-            { name: 'clipboard', items: ['Undo','Redo'] },
-            { name: 'basicstyles', items: ['Bold','Italic','Underline','Strike','Superscript','Subscript'] },
-            { name: 'paragraph', items: ['NumberedList','BulletedList','-','Outdent','Indent'] },
-            { name: 'insert', items: ['Link','Unlink'] },
-            { name: 'styles', items: ['Format'] },
-            { name: 'tools', items: ['Maximize'] }
-        ],
-        removePlugins: 'elementspath',
-        resize_enabled: false,
-        height: 120
-    });
+    //  CKEDITOR.replace('abstract', {
+    //     toolbar: [
+    //         { name: 'clipboard', items: ['Undo','Redo'] },
+    //         { name: 'basicstyles', items: ['Bold','Italic','Underline','Strike','Superscript','Subscript'] },
+    //         { name: 'paragraph', items: ['NumberedList','BulletedList','-','Outdent','Indent'] },
+    //         { name: 'insert', items: ['Link','Unlink'] },
+    //         { name: 'styles', items: ['Format'] },
+    //         { name: 'tools', items: ['Maximize'] }
+    //     ],
+    //     removePlugins: 'elementspath',
+    //     resize_enabled: false,
+    //     height: 120
+    // });
+
+    ClassicEditor
+        .create(document.querySelector('#abstract'), {
+            toolbar: [
+                'undo','redo',
+                '|',
+                'bold','italic','underline','strikethrough',
+                'superscript','subscript',
+                '|',
+                'numberedList','bulletedList',
+                'outdent','indent',
+                '|',
+                'link',
+                '|',
+                'heading'
+            ],
+            link: {
+                defaultProtocol: 'https://'
+            }
+        })
+        .catch(error => {
+            console.error(error);
+        });
     
     </script>
 @endsection
