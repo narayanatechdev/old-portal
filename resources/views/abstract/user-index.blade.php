@@ -751,7 +751,7 @@
         }
         
         // Update word counts
-        document.getElementById('title').addEventListener('input', function() {
+        document.getElementById('abstract_title').addEventListener('input', function() {
             const count = this.value.length;
             this.nextElementSibling.textContent = `${count}/50`;
         });
