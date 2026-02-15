@@ -384,7 +384,7 @@
                     </div>
                     
                     <div class="form-group required">
-                        <label for="keywords">Keywords (max 5)</label>
+                        <label for="keywords required">Keywords (max 5)</label>
                         <input type="text" id="keyword1" name="keywords[0]" placeholder="Keyword 1" class="mb-2" value="{{ old('keywords.0') }}">
                         <input type="text" id="keyword2" name="keywords[1]" placeholder="Keyword 2" class="mb-2" value="{{ old('keywords.1') }}">
                         <input type="text" id="keyword3" name="keywords[2]" placeholder="Keyword 3" class="mb-2" value="{{ old('keywords.2') }}">
@@ -395,8 +395,8 @@
                         @enderror
                     </div>
                 </div>
-                <div class="form-section required">
-                    <h2>Acknowledgement</h2>
+                <div class="form-section">
+                    <h2 class="required">Acknowledgement</h2>
                      <textarea id="acknowledgement" name="acknowledgement" required placeholder="Enter your Acknowledgement" class="@error('acknowledgement') is-invalid @enderror">{{ old('acknowledgement') }}</textarea>
                 </div>
                 <div class="form-section">
