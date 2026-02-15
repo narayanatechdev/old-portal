@@ -313,14 +313,14 @@
 
                  <div class="row mb-3">
                                         <div class="col-md-6">
-                                            <label for="session" class="form-label">Congress Topic</label>
+                                            <label for="session" class="form-label required">Congress Topic</label>
                                             <select class="form-control" id="topic_id" name="topic_congress_id"
                                                 onchange="fetchThemes()" required>
                                                 <option value="0">Please Select Here</option>
                                             </select>
                                         </div>
                                         <div class="col-md-6">
-                                            <label for="session" class="form-label">Congress Session</label>
+                                            <label for="session" class="form-label required">Congress Session</label>
                                             <select class="form-control" id="theme_id" name="theme_id" required>
                                                 <option value="0">Please Select</option>
                                             </select>
@@ -383,7 +383,7 @@
                         @enderror
                     </div>
                     
-                    <div class="form-group">
+                    <div class="form-group required">
                         <label for="keywords">Keywords (max 5)</label>
                         <input type="text" id="keyword1" name="keywords[0]" placeholder="Keyword 1" class="mb-2" value="{{ old('keywords.0') }}">
                         <input type="text" id="keyword2" name="keywords[1]" placeholder="Keyword 2" class="mb-2" value="{{ old('keywords.1') }}">
@@ -395,7 +395,7 @@
                         @enderror
                     </div>
                 </div>
-                <div class="form-section">
+                <div class="form-section required">
                     <h2>Acknowledgement</h2>
                      <textarea id="acknowledgement" name="acknowledgement" required placeholder="Enter your Acknowledgement" class="@error('acknowledgement') is-invalid @enderror">{{ old('acknowledgement') }}</textarea>
                 </div>
@@ -427,7 +427,7 @@
                 </div>
                 
                 <div class="container mt-4">
-                <h4 class="mb-4">Authors</h4>
+                <h4 class="mb-4 required">Authors</h4>
 
                 <div id="authors-container">
                 @php
@@ -437,7 +437,7 @@
                 @foreach ($oldAuthors as $index => $author)
                 <div class="author-container border rounded p-3 mb-4" id="author-{{ $index }}">
                 <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h5>Author {{ $index + 1 }}</h5>
+                    <h5 class="required">Author {{ $index + 1 }}</h5>
                     @if ($index > 0)
                         <button type="button" class="btn btn-danger btn-sm" onclick="removeAuthor({{ $index }})">Remove</button>
                     @endif
@@ -542,7 +542,6 @@
                     </div>
                     
                     <div class="note">
-                        <h4>Acknowledgement</h4>
                         <p>After you click 'Submit' you will receive an acknowledgement email with a reference number for the submission. Please note this email may sometimes get filtered to the spam/junk folder or be blocked entirely by your organization's firewall.</p>
                         <p>Automated acknowledgement emails will be sent for both incomplete as well as complete submissions. Please read the acknowledgement email carefully to check if any mandatory questions have been left unanswered. If this is the case, please log back into the submissions form and complete all mandatory fields.</p>
                     </div>
