@@ -383,8 +383,8 @@
                         @enderror
                     </div>
                     
-                    <div class="form-group required">
-                        <label for="keywords required">Keywords (max 5)</label>
+                    <div class="form-group">
+                        <label for="keywords" class="required">Keywords (max 5)</label>
                         <input type="text" id="keyword1" name="keywords[0]" placeholder="Keyword 1" class="mb-2" value="{{ old('keywords.0') }}">
                         <input type="text" id="keyword2" name="keywords[1]" placeholder="Keyword 2" class="mb-2" value="{{ old('keywords.1') }}">
                         <input type="text" id="keyword3" name="keywords[2]" placeholder="Keyword 3" class="mb-2" value="{{ old('keywords.2') }}">
