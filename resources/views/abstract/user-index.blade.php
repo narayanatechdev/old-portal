@@ -1,5 +1,7 @@
 @extends('layouts.afterlogin')
-<script src="https://cdn.ckeditor.com/4.25.1-lts/standard/ckeditor.js"></script>
+{{-- <script src="https://cdn.ckeditor.com/4.25.1-lts/standard/ckeditor.js"></script> --}}
+<script src="https://cdn.ckeditor.com/ckeditor5/41.0.0/classic/ckeditor.js"></script>
+
 @section('content')
     <title>IAAM Abstract Submission Form</title>
     <style>
@@ -926,18 +928,48 @@
         });
     });
      
-      CKEDITOR.replace('abstract_title', {
-        toolbar: [
-            { name: 'clipboard', items: ['Undo','Redo'] },
-            { name: 'basicstyles', items: ['Bold','Italic','Underline','Strike','Superscript','Subscript'] },
-            { name: 'paragraph', items: ['NumberedList','BulletedList','-','Outdent','Indent'] },
-            { name: 'insert', items: ['Link','Unlink'] },
-            { name: 'styles', items: ['Format'] },
-            { name: 'tools', items: ['Maximize'] }
-        ],
-        removePlugins: 'elementspath',
-        resize_enabled: false,
-        height: 120
+    //   CKEDITOR.replace('abstract_title', {
+    //     toolbar: [
+    //         { name: 'clipboard', items: ['Undo','Redo'] },
+    //         { name: 'basicstyles', items: ['Bold','Italic','Underline','Strike','Superscript','Subscript'] },
+    //         { name: 'paragraph', items: ['NumberedList','BulletedList','-','Outdent','Indent'] },
+    //         { name: 'insert', items: ['Link','Unlink'] },
+    //         { name: 'styles', items: ['Format'] },
+    //         { name: 'tools', items: ['Maximize'] }
+    //     ],
+    //     removePlugins: 'elementspath',
+    //     resize_enabled: false,
+    //     height: 120
+    // });
+
+    ClassicEditor
+    .create(document.querySelector('#abstract_title'), {
+        toolbar: {
+            items: [
+                'undo','redo',
+                '|',
+                'bold','italic','underline','strikethrough',
+                'superscript','subscript',
+                '|',
+                'numberedList','bulletedList',
+                'outdent','indent',
+                '|',
+                'link',
+                '|',
+                'heading',
+                '|',
+                'fullscreen'
+            ]
+        },
+        link: {
+            defaultProtocol: 'https://'
+        }
+    })
+    .then(editor => {
+        console.log('Editor ready', editor);
+    })
+    .catch(error => {
+        console.error(error);
     });
 
      CKEDITOR.replace('abstract', {
