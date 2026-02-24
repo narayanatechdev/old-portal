@@ -30,7 +30,9 @@
                     </div>
                     <div style="background:#fff;">
                         <div id="pdf-viewer" class="pdf-viewer">
-                            <div id="pdf-loading" class="text-muted small" style="padding:12px;">Loading PDF...</div>
+                            <div id="pdf-loading" class="text-muted small" style="padding:12px;">
+        <span class="pdf-spinner" aria-hidden="true"></span> Loading PDF...
+    </div>
                             <div id="pdf-error" class="text-danger small d-none" style="padding:12px;"></div>
                             <a id="pdf-fallback" class="d-none" href="{{ route('registration.invoice', $registration->id) }}" target="_blank" rel="noopener">Open PDF</a>
                         </div>
@@ -312,6 +314,23 @@ document.getElementById('payNowButton').addEventListener('click', function () {
 </div>
 
 <style>
+    /* PDF Viewer */
+    .pdf-spinner {
+        display: inline-block;
+        width: 14px;
+        height: 14px;
+        margin-right: 6px;
+        border: 2px solid #cfd8e3;
+        border-top-color: #0d6efd;
+        border-radius: 50%;
+        animation: pdfspin 0.8s linear infinite;
+        vertical-align: -2px;
+    }
+
+    @keyframes pdfspin {
+        to { transform: rotate(360deg); }
+    }
+
     /* PDF Viewer */
     .pdf-viewer canvas {
         display: block;
