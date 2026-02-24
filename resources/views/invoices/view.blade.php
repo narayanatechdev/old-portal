@@ -28,23 +28,14 @@
                             
                         </div>
                     </div>
-                
-
                     <div style="background:#fff;">
-                        <object
-                            data="{{ route('registration.invoice', [$registration->id, 'type' => 'view']) }}#toolbar=0&navpanes=0&view=FitH"
-                            type="application/pdf"
-                            width="100%"
-                            height="900px"
-                            style="border:none; background:white;"
-                        >
-                            <p class="text-muted small" style="padding:12px;">
-                                PDF cannot be displayed.
-                                <a href="{{ route('registration.invoice', $registration->id) }}" target="_blank" rel="noopener">Open PDF</a>
-                            </p>
-                        </object>
+                        <div id="pdf-viewer" class="pdf-viewer">
+                            <div id="pdf-loading" class="text-muted small" style="padding:12px;">Loading PDF...</div>
+                            <div id="pdf-error" class="text-danger small d-none" style="padding:12px;"></div>
+                            <a id="pdf-fallback" class="d-none" href="{{ route('registration.invoice', $registration->id) }}" target="_blank" rel="noopener">Open PDF</a>
+                        </div>
                     </div>
-                    {{-- <embed src="{{ route('registration.invoice', [$registration->id, 'type' => 'view']) }}#toolbar=0&navpanes=0"
+{{-- <embed src="{{ route('registration.invoice', [$registration->id, 'type' => 'view']) }}#toolbar=0&navpanes=0"
                         type="application/pdf"
                         width="100%"
                         height="900px"> --}}
@@ -321,6 +312,15 @@ document.getElementById('payNowButton').addEventListener('click', function () {
 </div>
 
 <style>
+    /* PDF Viewer */
+    .pdf-viewer canvas {
+        display: block;
+        width: 100%;
+        height: auto;
+        margin-bottom: 12px;
+        background: #fff;
+    }
+
     /* General Styles */
     body {
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -521,8 +521,68 @@ document.getElementById('payNowButton').addEventListener('click', function () {
     }
 </style>
 
+<script src="{{ asset('vendor/pdfjs/pdf.min.js') }}"></script>
 <script>
     document.addEventListener('DOMContentLoaded', function() {
+        // PDF.js rendering (self-hosted)
+        const pdfViewer = document.getElementById('pdf-viewer');
+        if (pdfViewer && window.pdfjsLib) {
+            const pdfUrl = "{{ route('registration.invoice', [$registration->id, 'type' => 'view']) }}";
+            const loadingEl = document.getElementById('pdf-loading');
+            const errorEl = document.getElementById('pdf-error');
+            const fallbackLink = document.getElementById('pdf-fallback');
+
+            pdfjsLib.GlobalWorkerOptions.workerSrc = "{{ asset('vendor/pdfjs/pdf.worker.min.js') }}";
+
+            const renderPdf = async () => {
+                try {
+                    const res = await fetch(pdfUrl, { credentials: 'same-origin' });
+                    if (!res.ok) throw new Error('Unable to load PDF');
+                    const data = await res.arrayBuffer();
+                    const pdf = await pdfjsLib.getDocument({ data }).promise;
+
+                    if (loadingEl) loadingEl.remove();
+
+                    for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+                        const page = await pdf.getPage(pageNum);
+                        const viewport = page.getViewport({ scale: 1 });
+                        const containerWidth = pdfViewer.clientWidth || viewport.width;
+                        const scale = Math.min(1.5, containerWidth / viewport.width);
+                        const scaledViewport = page.getViewport({ scale });
+
+                        const canvas = document.createElement('canvas');
+                        const context = canvas.getContext('2d');
+                        const outputScale = window.devicePixelRatio || 1;
+
+                        canvas.width = Math.floor(scaledViewport.width * outputScale);
+                        canvas.height = Math.floor(scaledViewport.height * outputScale);
+                        canvas.style.width = `${scaledViewport.width}px`;
+                        canvas.style.height = `${scaledViewport.height}px`;
+                        canvas.className = 'pdf-page';
+
+                        const renderContext = {
+                            canvasContext: context,
+                            viewport: scaledViewport,
+                            transform: outputScale !== 1 ? [outputScale, 0, 0, outputScale, 0, 0] : null,
+                        };
+
+                        await page.render(renderContext).promise;
+                        pdfViewer.appendChild(canvas);
+                    }
+                } catch (err) {
+                    if (loadingEl) loadingEl.remove();
+                    if (errorEl) {
+                        errorEl.textContent = err.message || 'PDF failed to load.';
+                        errorEl.classList.remove('d-none');
+                    }
+                    if (fallbackLink) fallbackLink.classList.remove('d-none');
+                }
+            };
+
+            renderPdf();
+        }
+
+
         // Copy text functionality
         const copyLinks = document.querySelectorAll('.copy-text');
         
