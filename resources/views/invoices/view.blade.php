@@ -31,13 +31,18 @@
                 
 
                     <div style="background:#fff;">
-                        <embed 
-                            src="{{ route('registration.invoice', [$registration->id, 'type' => 'view']) }}#toolbar=0&navpanes=0&view=FitH"
+                        <object
+                            data="{{ route('registration.invoice', [$registration->id, 'type' => 'view']) }}#toolbar=0&navpanes=0&view=FitH"
                             type="application/pdf"
                             width="100%"
                             height="900px"
                             style="border:none; background:white;"
-                        />
+                        >
+                            <p class="text-muted small" style="padding:12px;">
+                                PDF cannot be displayed.
+                                <a href="{{ route('registration.invoice', $registration->id) }}" target="_blank" rel="noopener">Open PDF</a>
+                            </p>
+                        </object>
                     </div>
                     {{-- <embed src="{{ route('registration.invoice', [$registration->id, 'type' => 'view']) }}#toolbar=0&navpanes=0"
                         type="application/pdf"
