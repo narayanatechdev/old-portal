@@ -30,8 +30,12 @@
                     </div>
                     <div style="background:#fff;">
                         <div id="pdf-viewer" class="pdf-viewer">
-                            <div id="pdf-loading" class="text-muted small" style="padding:12px;">
-        <span class="pdf-spinner" aria-hidden="true"></span> Loading PDF...
+                            <div id="pdf-loading" class="pdf-loading">
+        <span class="pdf-spinner" aria-hidden="true"></span>
+        <div class="pdf-loading-text">
+            <div class="pdf-loading-title">Rendering invoice…</div>
+            <div class="pdf-loading-subtitle">This can take a few seconds.</div>
+        </div>
     </div>
                             <div id="pdf-error" class="text-danger small d-none" style="padding:12px;"></div>
                             <a id="pdf-fallback" class="d-none" href="{{ route('registration.invoice', $registration->id) }}" target="_blank" rel="noopener">Open PDF</a>
@@ -315,16 +319,41 @@ document.getElementById('payNowButton').addEventListener('click', function () {
 
 <style>
     /* PDF Viewer */
+    .pdf-loading {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 16px;
+        margin: 12px;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #f8fafc, #eef2f7);
+        box-shadow: inset 0 1px 0 rgba(255,255,255,0.6);
+        color: #475569;
+        font-size: 13px;
+    }
+
+    .pdf-loading-title {
+        font-weight: 600;
+        color: #0f172a;
+        line-height: 1.2;
+    }
+
+    .pdf-loading-subtitle {
+        font-size: 12px;
+        color: #64748b;
+        margin-top: 2px;
+    }
+
     .pdf-spinner {
         display: inline-block;
-        width: 14px;
-        height: 14px;
-        margin-right: 6px;
-        border: 2px solid #cfd8e3;
+        width: 18px;
+        height: 18px;
+        border: 2px solid rgba(13,110,253,0.2);
         border-top-color: #0d6efd;
         border-radius: 50%;
         animation: pdfspin 0.8s linear infinite;
-        vertical-align: -2px;
+        flex: 0 0 18px;
     }
 
     @keyframes pdfspin {
