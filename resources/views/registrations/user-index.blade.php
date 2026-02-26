@@ -345,7 +345,7 @@
     <p>Please wait, saving your registration...</p>
    </div>
     <h4 class="text-center fw-semibold mb-1">IAAM Conference Registration</h4>
-    <p class="text-center text-muted mb-4">Complete your registration in 5 simple steps</p>
+    <p class="text-center text-muted mb-4">Complete your registration in 4 simple steps</p>
 
     <!-- STEP BAR -->
     <div class="stepper">
@@ -370,13 +370,7 @@
 
             <div class="step-item text-center">
                 <div class="step-circle" data-step="4"><span class="number">4</span></div>
-                <small class="text-muted d-block mt-1 step-label" data-label-for="4">Pre & Post<br>Conference Bookings</small>
-            </div>
-            <div class="step-line" data-line="4"></div>
-
-            <div class="step-item text-center">
-                <div class="step-circle" data-step="5"><span class="number">5</span></div>
-                <small class="text-muted d-block mt-1 step-label" data-label-for="5">Review &<br>Confirmation</small>
+                <small class="text-muted d-block mt-1 step-label" data-label-for="4">Review &<br>Confirmation</small>
             </div>
         </div>
     </div>
@@ -802,80 +796,8 @@
                         </div>
 
                         <!-- STEP 4 -->
-                        <div class="step-pane d-none" id="step-4">
-                            <h3 class="mb-3" style="color:#143f60;">Pre & Post Conference Bookings</h3>
-
-                            <!-- HOTEL OPTIONS -->
-                            <div class="mb-4">
-
-                                <div class="d-flex align-items-center mb-2">
-                                    <i class="bi bi-building fs-4"></i>
-                                    <h5 class="ms-2 mb-0">Hotel Options</h5>
-                                </div>
-
-                                <div class="form-check mb-1">
-                                    <input class="form-check-input prepost-opt" type="checkbox"
-                                        id="nightBefore" data-label="Hotel Before" data-price="150" name="hotelBefore">
-                                    <label class="form-check-label" for="nightBefore">
-                                        Night Before the Event (€150)
-                                    </label>
-                                </div>
-
-                                <div class="form-check mb-2">
-                                    <input class="form-check-input prepost-opt" type="checkbox"
-                                        id="nightAfter" data-label="Hotel After" data-price="150" name="hotelAfter">
-                                    <label class="form-check-label" for="nightAfter">
-                                        Night After the Event (€150)
-                                    </label>
-                                </div>
-
-                                <div class="alert alert-light py-2 small border">
-                                    <strong>Note:</strong> Hotel accommodation includes breakfast and
-                                    transportation to the Congress Venue.
-                                </div>
-                            </div>
-
-                            <!-- AIRPORT TRANSFERS -->
-                            <div class="mb-4">
-
-                                <div class="d-flex align-items-center mb-2">
-                                    <i class="bi bi-airplane fs-4"></i>
-                                    <h5 class="ms-2 mb-0">Airport Transfers</h5>
-                                </div>
-
-                                <div class="form-check mb-1">
-                                    <input class="form-check-input prepost-opt" type="checkbox"
-                                        id="airportToHotel" data-label="Airport to Hotel" data-price="40" name="airportToHotel">
-                                    <label class="form-check-label" for="airportToHotel">
-                                        From Airport to Hotel (€40)
-                                    </label>
-                                </div>
-
-                                <div class="form-check mb-2">
-                                    <input class="form-check-input prepost-opt" type="checkbox"
-                                        id="hotelToAirport" data-label="Hotel to Airport" data-price="40" name="hotelToAirport">
-                                    <label class="form-check-label" for="hotelToAirport">
-                                        From Hotel to Airport (€40)
-                                    </label>
-                                </div>
-
-                                <div class="alert alert-light py-2 small border">
-                                    <strong>Note:</strong> Private transfers are available from Arlanda Airport (ARN).
-                                    Transfer time is approximately 45 minutes.
-                                </div>
-                            </div>
-
-                            <!-- NEXT/PREV BUTTONS -->
-                            <div class="mt-4 d-flex justify-content-between">
-                                <button type="button" class="btn btn-prev prev-btn" data-prev="3">Back</button>
-                                <button type="button" class="btn btn-next next-btn" data-next="5">Next</button>
-                            </div>
-
-                        </div>
-
-                        <!-- STEP 5 -->
                        
-                         <div class="step-pane d-none" id="step-5">
+                         <div class="step-pane d-none" id="step-4">
                             <h3 class="review-section-title mb-2">Review & Confirmation</h3>
                             <p class="text-muted">Please review all information before proceeding to payment</p>
 
@@ -915,7 +837,6 @@
                                 <div class="review-row"><span>Registration</span> <strong class="review-reg">€0</strong></div>
                                 <div class="review-row"><span>Dinner (Mandatory)</span> <strong class="review-dinner">€0</strong></div>
                                 <div class="review-row"><span>Accommodation</span> <strong class="review-accommodation">€0</strong></div>
-                                <div class="review-row"><span>Airport Transfers</span> <strong class="review-airport">€0</strong></div>
 
                                 <div id="review-tours-list"></div>
 
@@ -930,17 +851,8 @@
                                 <div id="review-accompanying-list"></div>
 
                                 <div class="review-divider"></div>
-                                
-                                <h5 class="fw-bold mb-2">
-                                    Pre & Post Conference Bookings
-                                    <button class="btn btn-link btn-sm edit-step-btn" data-step="4">✏️ Edit</button>
-                                </h5>
 
-                                <div id="review-prepost-list"></div>
-
-                                <div class="review-divider"></div>
-
-                                <!-- STEP 5 -->
+                                <!-- STEP 4 -->
                                 <div class="review-row"><span>Sub Total</span> <strong class="review-subtotal">€0</strong></div>
                                 <div class="review-row"><span>Administrative & Processing Fee (8%)</span> <strong class="review-adminfee">€0</strong></div>
 
@@ -954,7 +866,7 @@
                             </div>
 
                             <div class="d-flex justify-content-between mt-4">
-                                <button type="button" class="btn btn-prev prev-btn" data-prev="4">Back</button>
+                                <button type="button" class="btn btn-prev prev-btn" data-prev="3">Back</button>
                                 <button type="button" class="btn btn-primary" id="finalSubmitBtn">Proceed to Payment</button>
                             </div>
 
@@ -1017,13 +929,7 @@
                     </li>
 
                     <div id="accompanySummary"></div>
-
-                    <div class="summary-section">
-                        <strong>Pre & Post Conference Bookings</strong><br>
-                        <div class="summary-accommodation"></div>
-                    </div>
-
-                    <div class="d-flex justify-content-between">
+<div class="d-flex justify-content-between">
                         <span>Sub Total</span>
                         <strong class="summary-subtotal-txt">€0</strong>
                     </div>
@@ -1057,35 +963,7 @@
          window.scrollTo({ top: 0, behavior: "smooth" });
     });
 });
-
-
-   const prepostOptions = document.querySelectorAll(".prepost-opt");
-  const summaryBox = document.querySelector(".registration-summary"); // main container
- const summaryAccommodation = document.querySelector(".summary-accommodation"); // inside summary
-
-function updatePrePostSummary() {
-    let html = "";
-    let total = 0;
-
-    prepostOptions.forEach(opt => {
-        if (opt.checked) {
-            let label = opt.dataset.label;
-            let price = parseInt(opt.dataset.price);
-
-            html += `${label} (€${price})<br>`;
-            total += price;
-        }
-    });
-
-    summaryAccommodation.innerHTML = html ? html : "";
-    updateSummary();
-}
-
-prepostOptions.forEach(opt => {
-    opt.addEventListener("change", updatePrePostSummary);
-});
-
-    const totalSteps = 5;
+const totalSteps = 4;
     let current = 1;
 
     const circles = Array.from(document.querySelectorAll('.step-circle'));
@@ -1793,7 +1671,6 @@ function updateReviewPage() {
     document.querySelector('.review-reg').innerText = document.querySelector('.summary-price-txt').innerText;
     document.querySelector('.review-dinner').innerText = document.querySelector('.summary-dinnertotal-txt')?.innerText || '€0';
     document.querySelector('.review-accommodation').innerText = document.querySelector('.summary-accprice-txt').innerText;
-    document.querySelector('.review-airport').innerText = document.querySelector('.summary-airporttotal-txt')?.innerText || '€0';
 
     // Tours list
     document.getElementById('review-tours-list').innerHTML =
@@ -1807,63 +1684,6 @@ function updateReviewPage() {
     document.querySelector('.review-subtotal').innerText = document.querySelector('.summary-subtotal-txt').innerText;
     document.querySelector('.review-adminfee').innerText = document.querySelector('.summary-adminfee-txt').innerText;
     document.querySelector('.review-grandtotal').innerText = document.querySelector('.summary-total-txt').innerText;
-
-        /* ===============================
-    PRE & POST BOOKINGS (STEP 4)
-    =============================== */
-
-    let prepostHTML = "";
-
-    // Hotel Before
-    const hotelBefore = document.getElementById("nightBefore");
-    if (hotelBefore?.checked) {
-        prepostHTML += `
-            <div class="review-row">
-                <span>Hotel Before</span>
-                <strong>€${hotelBefore.dataset.price}</strong>
-            </div>
-        `;
-    }
-
-    // Hotel After
-    const hotelAfter = document.getElementById("nightAfter");
-    if (hotelAfter?.checked) {
-        prepostHTML += `
-            <div class="review-row">
-                <span>Hotel After</span>
-                <strong>€${hotelAfter.dataset.price}</strong>
-            </div>
-        `;
-    }
-
-    // Airport → Hotel
-    const airportToHotel = document.getElementById("airportToHotel");
-    if (airportToHotel?.checked) {
-        prepostHTML += `
-            <div class="review-row">
-                <span>Airport to Hotel</span>
-                <strong>€${airportToHotel.dataset.price}</strong>
-            </div>
-        `;
-    }
-
-    // Hotel → Airport
-    const hotelToAirport = document.getElementById("hotelToAirport");
-    if (hotelToAirport?.checked) {
-        prepostHTML += `
-            <div class="review-row">
-                <span>Hotel to Airport</span>
-                <strong>€${hotelToAirport.dataset.price}</strong>
-            </div>
-        `;
-    }
-
-    // If none selected
-    if (prepostHTML === "") {
-        prepostHTML = `<div class="text-muted">No pre/post bookings selected</div>`;
-    }
-
-    document.getElementById("review-prepost-list").innerHTML = prepostHTML;
 }
 
 document.getElementById('finalSubmitBtn').addEventListener('click', function () {

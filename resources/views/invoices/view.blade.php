@@ -28,18 +28,20 @@
                             
                         </div>
                     </div>
-                
-
                     <div style="background:#fff;">
-                        <embed 
-                            src="{{ route('registration.invoice', [$registration->id, 'type' => 'view']) }}#toolbar=0&navpanes=0&view=FitH"
-                            type="application/pdf"
-                            width="100%"
-                            height="900px"
-                            style="border:none; background:white;"
-                        />
+                        <div id="pdf-viewer" class="pdf-viewer">
+                            <div id="pdf-loading" class="pdf-loading">
+        <span class="pdf-spinner" aria-hidden="true"></span>
+        <div class="pdf-loading-text">
+            <div class="pdf-loading-title">Rendering invoice…</div>
+            <div class="pdf-loading-subtitle">This can take a few seconds.</div>
+        </div>
+    </div>
+                            <div id="pdf-error" class="text-danger small d-none" style="padding:12px;"></div>
+                            <a id="pdf-fallback" class="d-none" href="{{ route('registration.invoice', $registration->id) }}" target="_blank" rel="noopener">Open PDF</a>
+                        </div>
                     </div>
-                    {{-- <embed src="{{ route('registration.invoice', [$registration->id, 'type' => 'view']) }}#toolbar=0&navpanes=0"
+{{-- <embed src="{{ route('registration.invoice', [$registration->id, 'type' => 'view']) }}#toolbar=0&navpanes=0"
                         type="application/pdf"
                         width="100%"
                         height="900px"> --}}
@@ -316,6 +318,57 @@ document.getElementById('payNowButton').addEventListener('click', function () {
 </div>
 
 <style>
+    /* PDF Viewer */
+    .pdf-loading {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 16px;
+        margin: 12px;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #f8fafc, #eef2f7);
+        box-shadow: inset 0 1px 0 rgba(255,255,255,0.6);
+        color: #475569;
+        font-size: 13px;
+    }
+
+    .pdf-loading-title {
+        font-weight: 600;
+        color: #0f172a;
+        line-height: 1.2;
+    }
+
+    .pdf-loading-subtitle {
+        font-size: 12px;
+        color: #64748b;
+        margin-top: 2px;
+    }
+
+    .pdf-spinner {
+        display: inline-block;
+        width: 18px;
+        height: 18px;
+        border: 2px solid rgba(13,110,253,0.2);
+        border-top-color: #0d6efd;
+        border-radius: 50%;
+        animation: pdfspin 0.8s linear infinite;
+        flex: 0 0 18px;
+    }
+
+    @keyframes pdfspin {
+        to { transform: rotate(360deg); }
+    }
+
+    /* PDF Viewer */
+    .pdf-viewer canvas {
+        display: block;
+        width: 100%;
+        height: auto;
+        margin-bottom: 12px;
+        background: #fff;
+    }
+
     /* General Styles */
     body {
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -516,8 +569,68 @@ document.getElementById('payNowButton').addEventListener('click', function () {
     }
 </style>
 
+<script src="{{ asset('vendor/pdfjs/pdf.min.js') }}"></script>
 <script>
     document.addEventListener('DOMContentLoaded', function() {
+        // PDF.js rendering (self-hosted)
+        const pdfViewer = document.getElementById('pdf-viewer');
+        if (pdfViewer && window.pdfjsLib) {
+            const pdfUrl = "{{ route('registration.invoice', [$registration->id, 'type' => 'view']) }}";
+            const loadingEl = document.getElementById('pdf-loading');
+            const errorEl = document.getElementById('pdf-error');
+            const fallbackLink = document.getElementById('pdf-fallback');
+
+            pdfjsLib.GlobalWorkerOptions.workerSrc = "{{ asset('vendor/pdfjs/pdf.worker.min.js') }}";
+
+            const renderPdf = async () => {
+                try {
+                    const res = await fetch(pdfUrl, { credentials: 'same-origin' });
+                    if (!res.ok) throw new Error('Unable to load PDF');
+                    const data = await res.arrayBuffer();
+                    const pdf = await pdfjsLib.getDocument({ data }).promise;
+
+                    if (loadingEl) loadingEl.remove();
+
+                    for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+                        const page = await pdf.getPage(pageNum);
+                        const viewport = page.getViewport({ scale: 1 });
+                        const containerWidth = pdfViewer.clientWidth || viewport.width;
+                        const scale = Math.min(1.5, containerWidth / viewport.width);
+                        const scaledViewport = page.getViewport({ scale });
+
+                        const canvas = document.createElement('canvas');
+                        const context = canvas.getContext('2d');
+                        const outputScale = window.devicePixelRatio || 1;
+
+                        canvas.width = Math.floor(scaledViewport.width * outputScale);
+                        canvas.height = Math.floor(scaledViewport.height * outputScale);
+                        canvas.style.width = `${scaledViewport.width}px`;
+                        canvas.style.height = `${scaledViewport.height}px`;
+                        canvas.className = 'pdf-page';
+
+                        const renderContext = {
+                            canvasContext: context,
+                            viewport: scaledViewport,
+                            transform: outputScale !== 1 ? [outputScale, 0, 0, outputScale, 0, 0] : null,
+                        };
+
+                        await page.render(renderContext).promise;
+                        pdfViewer.appendChild(canvas);
+                    }
+                } catch (err) {
+                    if (loadingEl) loadingEl.remove();
+                    if (errorEl) {
+                        errorEl.textContent = err.message || 'PDF failed to load.';
+                        errorEl.classList.remove('d-none');
+                    }
+                    if (fallbackLink) fallbackLink.classList.remove('d-none');
+                }
+            };
+
+            renderPdf();
+        }
+
+
         // Copy text functionality
         const copyLinks = document.querySelectorAll('.copy-text');
         
