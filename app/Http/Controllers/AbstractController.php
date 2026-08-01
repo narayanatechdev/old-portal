@@ -137,7 +137,7 @@ class AbstractController extends Controller
 
             $rest = substr($string, -4, $num);
             $newNumber = $rest + 1;
-            $request->registernumber = env('ABSTRACT_NEXT_NUMBER', 'AMC-A') . $newNumber;
+            $request->registernumber = env('ABSTRACT_NEXT_NUMBER', $events->nextNumber) . $newNumber;
         }
         $user = User::where('email_verification_token', $request->token)->firstOrFail();
 
@@ -234,7 +234,7 @@ class AbstractController extends Controller
 
             $rest = substr($string, -4, $num);
             $newNumber = $rest + 1;
-            $request->registernumber = env('ABSTRACT_NEXT_NUMBER', 'AMC-A') . $newNumber;
+            $request->registernumber = env('ABSTRACT_NEXT_NUMBER', $events->nextNumber) . $newNumber;
         }
         $user = User::where('email_verification_token', $request->token)->firstOrFail();
 
@@ -738,7 +738,7 @@ class AbstractController extends Controller
             $num = $totalString - 3;
             $rest = substr($string, -4, $num);
             $newNumber = $rest + 1;
-            $request->registernumber = env('ABSTRACT_NEXT_NUMBER', 'AMC-A') . $newNumber;
+            $request->registernumber = env('ABSTRACT_NEXT_NUMBER', $events->nextNumber) . $newNumber;
         }
 
         $user = User::where('id', auth()->id())->firstOrFail();
